@@ -116,16 +116,12 @@ export default function ResumeBuilderPage() {
 
               <button
                 onClick={handlePrint}
+                className="btn-amber-cta"
                 style={{
-                  backgroundColor: "#F59E0B",
-                  color: "#151B30",
-                  border: "none",
-                  borderRadius: 12,
                   padding: "12px 24px",
                   fontWeight: 800,
                   fontSize: 14,
                   cursor: "pointer",
-                  boxShadow: "0 4px 12px rgba(245,158,11,0.3)"
                 }}
               >
                 📄 Export / Print PDF
@@ -141,12 +137,9 @@ export default function ResumeBuilderPage() {
           {/* Left Column: Form Editor */}
           <div className="no-print" style={{ display: "flex", flexDirection: "column", gap: 24 }}>
             <div
+              className="luxury-box"
               style={{
-                backgroundColor: "#192038",
-                borderRadius: 16,
                 padding: "28px 24px",
-                border: "1.5px solid #3B4D7A",
-                boxShadow: "0 4px 16px rgba(0,0,0,0.2)"
               }}
             >
               <h2 style={{ color: "#FFFFFF", fontSize: 18, fontWeight: 800, margin: "0 0 20px" }}>
@@ -159,7 +152,8 @@ export default function ResumeBuilderPage() {
                   <input
                     value={form.name}
                     onChange={e => setForm({ ...form, name: e.target.value })}
-                    style={{ width: "100%", padding: "10px 14px", backgroundColor: "#151B30", border: "1.5px solid #3B4D7A", borderRadius: 10, color: "#FFFFFF", fontSize: 14, outline: "none" }}
+                    className="nested-box"
+                    style={{ width: "100%", padding: "10px 14px", color: "#FFFFFF", fontSize: 14, outline: "none" }}
                   />
                 </div>
 
@@ -168,7 +162,8 @@ export default function ResumeBuilderPage() {
                   <input
                     value={form.title}
                     onChange={e => setForm({ ...form, title: e.target.value })}
-                    style={{ width: "100%", padding: "10px 14px", backgroundColor: "#151B30", border: "1.5px solid #3B4D7A", borderRadius: 10, color: "#FFFFFF", fontSize: 14, outline: "none" }}
+                    className="nested-box"
+                    style={{ width: "100%", padding: "10px 14px", color: "#FFFFFF", fontSize: 14, outline: "none" }}
                   />
                 </div>
 
@@ -178,7 +173,8 @@ export default function ResumeBuilderPage() {
                     <input
                       value={form.email}
                       onChange={e => setForm({ ...form, email: e.target.value })}
-                      style={{ width: "100%", padding: "10px 14px", backgroundColor: "#151B30", border: "1.5px solid #3B4D7A", borderRadius: 10, color: "#FFFFFF", fontSize: 14, outline: "none" }}
+                      className="nested-box"
+                      style={{ width: "100%", padding: "10px 14px", color: "#FFFFFF", fontSize: 14, outline: "none" }}
                     />
                   </div>
                   <div>
@@ -186,7 +182,8 @@ export default function ResumeBuilderPage() {
                     <input
                       value={form.phone}
                       onChange={e => setForm({ ...form, phone: e.target.value })}
-                      style={{ width: "100%", padding: "10px 14px", backgroundColor: "#151B30", border: "1.5px solid #3B4D7A", borderRadius: 10, color: "#FFFFFF", fontSize: 14, outline: "none" }}
+                      className="nested-box"
+                      style={{ width: "100%", padding: "10px 14px", color: "#FFFFFF", fontSize: 14, outline: "none" }}
                     />
                   </div>
                 </div>
@@ -196,7 +193,8 @@ export default function ResumeBuilderPage() {
                   <input
                     value={form.location}
                     onChange={e => setForm({ ...form, location: e.target.value })}
-                    style={{ width: "100%", padding: "10px 14px", backgroundColor: "#151B30", border: "1.5px solid #3B4D7A", borderRadius: 10, color: "#FFFFFF", fontSize: 14, outline: "none" }}
+                    className="nested-box"
+                    style={{ width: "100%", padding: "10px 14px", color: "#FFFFFF", fontSize: 14, outline: "none" }}
                   />
                 </div>
               </div>
@@ -204,12 +202,9 @@ export default function ResumeBuilderPage() {
 
             {/* AI Summary Suggestions */}
             <div
+              className="luxury-box"
               style={{
-                backgroundColor: "#192038",
-                borderRadius: 16,
                 padding: "28px 24px",
-                border: "1.5px solid #3B4D7A",
-                boxShadow: "0 4px 16px rgba(0,0,0,0.2)"
               }}
             >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
@@ -227,12 +222,10 @@ export default function ResumeBuilderPage() {
                     key={idx}
                     type="button"
                     onClick={() => setSummaryAI(idx)}
+                    className="nested-box"
                     style={{
-                      backgroundColor: "#151B30",
-                      border: "1px solid #3B4D7A",
                       color: "#0EA5E9",
-                      borderRadius: 8,
-                      padding: "4px 10px",
+                      padding: "4px 12px",
                       fontSize: 12,
                       fontWeight: 700,
                       cursor: "pointer"
@@ -247,12 +240,10 @@ export default function ResumeBuilderPage() {
                 rows={4}
                 value={form.summary}
                 onChange={e => setForm({ ...form, summary: e.target.value })}
+                className="nested-box"
                 style={{
                   width: "100%",
                   padding: "12px 14px",
-                  backgroundColor: "#151B30",
-                  border: "1.5px solid #3B4D7A",
-                  borderRadius: 10,
                   color: "#FFFFFF",
                   fontSize: 14,
                   outline: "none",
@@ -264,12 +255,9 @@ export default function ResumeBuilderPage() {
 
             {/* Skills manager */}
             <div
+              className="luxury-box"
               style={{
-                backgroundColor: "#192038",
-                borderRadius: 16,
                 padding: "28px 24px",
-                border: "1.5px solid #3B4D7A",
-                boxShadow: "0 4px 16px rgba(0,0,0,0.2)"
               }}
             >
               <h2 style={{ color: "#FFFFFF", fontSize: 18, fontWeight: 800, margin: "0 0 14px" }}>
@@ -289,14 +277,15 @@ export default function ResumeBuilderPage() {
                       type="button"
                       onClick={() => isSelected ? removeSkill(skill) : addSkill(skill)}
                       style={{
-                        backgroundColor: isSelected ? "#0EA5E9" : "#151B30",
+                        backgroundColor: isSelected ? "#0EA5E9" : "rgba(21, 27, 48, 0.7)",
                         color: isSelected ? "#151B30" : "#F1F4F9",
-                        border: "1px solid #3B4D7A",
+                        border: isSelected ? "1px solid #0EA5E9" : "1px solid rgba(59, 77, 122, 0.5)",
                         borderRadius: 999,
                         padding: "5px 14px",
                         fontSize: 12,
                         fontWeight: 700,
-                        cursor: "pointer"
+                        cursor: "pointer",
+                        transition: "all 0.15s ease"
                       }}
                     >
                       {isSelected ? "✓ " : "+ "} {skill}
@@ -309,10 +298,9 @@ export default function ResumeBuilderPage() {
                 {form.skills.map(s => (
                   <span
                     key={s}
+                    className="nested-box"
                     style={{
-                      backgroundColor: "#151B30",
                       color: "#FFFFFF",
-                      border: "1px solid #3B4D7A",
                       borderRadius: 999,
                       padding: "4px 12px",
                       fontSize: 12,
@@ -344,12 +332,9 @@ export default function ResumeBuilderPage() {
 
             {/* Experience & Education */}
             <div
+              className="luxury-box"
               style={{
-                backgroundColor: "#192038",
-                borderRadius: 16,
                 padding: "28px 24px",
-                border: "1.5px solid #3B4D7A",
-                boxShadow: "0 4px 16px rgba(0,0,0,0.2)"
               }}
             >
               <h2 style={{ color: "#FFFFFF", fontSize: 18, fontWeight: 800, margin: "0 0 16px" }}>
@@ -365,12 +350,10 @@ export default function ResumeBuilderPage() {
                     rows={5}
                     value={form.experience}
                     onChange={e => setForm({ ...form, experience: e.target.value })}
+                    className="nested-box"
                     style={{
                       width: "100%",
                       padding: "12px 14px",
-                      backgroundColor: "#151B30",
-                      border: "1.5px solid #3B4D7A",
-                      borderRadius: 10,
                       color: "#FFFFFF",
                       fontSize: 13,
                       outline: "none",
@@ -388,16 +371,20 @@ export default function ResumeBuilderPage() {
                     rows={3}
                     value={form.education}
                     onChange={e => setForm({ ...form, education: e.target.value })}
+                    className="nested-box"
                     style={{
                       width: "100%",
                       padding: "12px 14px",
-                      backgroundColor: "#151B30",
-                      border: "1.5px solid #3B4D7A",
-                      borderRadius: 10,
                       color: "#FFFFFF",
                       fontSize: 13,
                       outline: "none",
                       resize: "vertical",
+                      lineHeight: 1.6
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
                       lineHeight: 1.6
                     }}
                   />
