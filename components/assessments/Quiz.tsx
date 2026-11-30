@@ -82,29 +82,37 @@ export function Quiz({ assessment, onComplete }: QuizProps) {
 
   return (
     <div
+      className="luxury-box"
       style={{
-        backgroundColor: "#FFFFFF",
-        borderRadius: 20,
-        border: "1.5px solid #3B4D7A",
-        boxShadow: "0 8px 30px rgba(21,27,48,0.06)",
-        overflow: "hidden"
+        overflow: "hidden",
+        position: "relative"
       }}
     >
       {/* Top Header with Progress and Timer */}
-      <div style={{ backgroundColor: "#151B30", padding: "16px 24px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+      <div
+        style={{
+          background: "linear-gradient(90deg, rgba(25, 32, 56, 0.9) 0%, rgba(21, 27, 48, 0.95) 100%)",
+          padding: "18px 26px",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          borderBottom: "1px solid rgba(59, 77, 122, 0.4)"
+        }}
+      >
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <span style={{ color: "#0EA5E9", fontWeight: 800, fontSize: 14 }}>
+          <span style={{ color: "#0EA5E9", fontWeight: 800, fontSize: 14, letterSpacing: "0.02em" }}>
             Question {currentQuestion + 1} of {assessment.questions.length}
           </span>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <span style={{ color: "#F1F4F9", fontSize: 13, opacity: 0.8 }}>Time Remaining:</span>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <span style={{ color: "#F1F4F9", fontSize: 13, opacity: 0.75 }}>Time Remaining:</span>
           <span
             style={{
-              backgroundColor: secondsLeft < 60 ? "#F59E0B" : "rgba(255,255,255,0.12)",
-              color: secondsLeft < 60 ? "#151B30" : "#FFFFFF",
+              backgroundColor: secondsLeft < 60 ? "#F59E0B" : "rgba(14, 165, 233, 0.15)",
+              color: secondsLeft < 60 ? "#151B30" : "#0EA5E9",
+              border: `1px solid ${secondsLeft < 60 ? "#F59E0B" : "rgba(14, 165, 233, 0.4)"}`,
               borderRadius: 8,
-              padding: "4px 10px",
+              padding: "4px 12px",
               fontSize: 13,
               fontWeight: 800
             }}
@@ -114,33 +122,34 @@ export function Quiz({ assessment, onComplete }: QuizProps) {
         </div>
       </div>
 
-      {/* Progress bar */}
-      <div style={{ height: 6, backgroundColor: "#F1F4F9" }}>
+      {/* Progress bar recessed slot */}
+      <div style={{ height: 6, backgroundColor: "rgba(0, 0, 0, 0.4)" }}>
         <div
           style={{
             height: "100%",
             backgroundColor: "#0EA5E9",
             width: `${progress}%`,
-            transition: "width 0.4s ease"
+            transition: "width 0.4s ease",
+            boxShadow: "0 0 10px rgba(14, 165, 233, 0.8)"
           }}
         />
       </div>
 
-      <div style={{ padding: "32px 28px" }}>
+      <div style={{ padding: "34px 30px" }}>
         {/* Question Text */}
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, marginBottom: 24 }}>
-          <h2 style={{ color: "#151B30", fontSize: 20, fontWeight: 800, margin: 0, lineHeight: 1.4 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 18, marginBottom: 26 }}>
+          <h2 style={{ color: "#FFFFFF", fontSize: 21, fontWeight: 800, margin: 0, lineHeight: 1.45, letterSpacing: "-0.01em" }}>
             {question.text}
           </h2>
           <span
             style={{
-              backgroundColor: "#F1F4F9",
-              border: "1px solid #3B4D7A",
-              color: "#151B30",
+              backgroundColor: "rgba(245, 158, 11, 0.15)",
+              border: "1px solid rgba(245, 158, 11, 0.35)",
+              color: "#F59E0B",
               borderRadius: 999,
-              padding: "4px 12px",
+              padding: "4px 14px",
               fontSize: 12,
-              fontWeight: 700,
+              fontWeight: 800,
               flexShrink: 0
             }}
           >
@@ -149,7 +158,7 @@ export function Quiz({ assessment, onComplete }: QuizProps) {
         </div>
 
         {/* Options List */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           {question.options.map((opt, idx) => {
             const isSelected = answers[question.id] === opt.text;
             return (
@@ -162,34 +171,36 @@ export function Quiz({ assessment, onComplete }: QuizProps) {
                   textAlign: "left",
                   padding: "16px 20px",
                   borderRadius: 14,
-                  border: isSelected ? "2px solid #0EA5E9" : "1.5px solid #3B4D7A",
-                  backgroundColor: isSelected ? "#F1F4F9" : "#FFFFFF",
+                  border: isSelected ? "2px solid #0EA5E9" : "1px solid rgba(59, 77, 122, 0.5)",
+                  backgroundColor: isSelected ? "rgba(14, 165, 233, 0.14)" : "rgba(21, 27, 48, 0.7)",
+                  boxShadow: isSelected ? "0 0 16px rgba(14, 165, 233, 0.25)" : "none",
                   cursor: "pointer",
                   display: "flex",
                   alignItems: "center",
-                  gap: 14,
-                  transition: "all 0.18s"
+                  gap: 16,
+                  transition: "all 0.18s ease"
                 }}
               >
                 <span
                   style={{
-                    width: 28,
-                    height: 28,
+                    width: 32,
+                    height: 32,
                     borderRadius: "50%",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    fontSize: 12,
+                    fontSize: 13,
                     fontWeight: 800,
-                    backgroundColor: isSelected ? "#0EA5E9" : "#F1F4F9",
-                    color: isSelected ? "#151B30" : "#3B4D7A",
-                    border: `1.5px solid ${isSelected ? "#0EA5E9" : "#3B4D7A"}`,
-                    flexShrink: 0
+                    backgroundColor: isSelected ? "#0EA5E9" : "rgba(59, 77, 122, 0.35)",
+                    color: isSelected ? "#151B30" : "#F1F4F9",
+                    border: `1.5px solid ${isSelected ? "#0EA5E9" : "rgba(59, 77, 122, 0.6)"}`,
+                    flexShrink: 0,
+                    transition: "all 0.18s ease"
                   }}
                 >
                   {String.fromCharCode(65 + idx)}
                 </span>
-                <span style={{ color: "#151B30", fontSize: 15, fontWeight: isSelected ? 700 : 500 }}>
+                <span style={{ color: isSelected ? "#FFFFFF" : "#F1F4F9", fontSize: 15, fontWeight: isSelected ? 700 : 500, lineHeight: 1.5 }}>
                   {opt.text}
                 </span>
               </button>
@@ -198,28 +209,32 @@ export function Quiz({ assessment, onComplete }: QuizProps) {
         </div>
 
         {/* Navigation Action */}
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 32 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 34 }}>
           <button
             type="button"
             onClick={() => setCurrentQuestion(Math.max(0, currentQuestion - 1))}
             disabled={currentQuestion === 0}
             style={{
               backgroundColor: "transparent",
-              color: currentQuestion === 0 ? "#3B4D7A" : "#151B30",
+              color: currentQuestion === 0 ? "#3B4D7A" : "#0EA5E9",
               border: "none",
               fontWeight: 700,
               fontSize: 14,
               cursor: currentQuestion === 0 ? "not-allowed" : "pointer",
-              opacity: currentQuestion === 0 ? 0.4 : 1
+              opacity: currentQuestion === 0 ? 0.35 : 1,
+              padding: "8px 12px",
+              borderRadius: 8,
+              transition: "all 0.2s"
             }}
           >
-            ← Previous
+            ← Previous Question
           </button>
 
           <Button
             onClick={handleNext}
             disabled={!answers[question.id]}
-            className="rounded-xl font-bold bg-[#F59E0B] text-[#151B30] hover:opacity-90 border-none shadow-sm px-8 py-3.5 text-sm disabled:opacity-40"
+            className="btn-amber-cta rounded-xl font-extrabold px-8 py-3.5 text-sm disabled:opacity-40"
+            style={{ cursor: answers[question.id] ? "pointer" : "not-allowed" }}
           >
             {isLast ? "Complete & Submit Assessment 🚀" : "Next Question →"}
           </Button>

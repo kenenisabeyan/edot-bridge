@@ -65,19 +65,20 @@ console.log("Component initialized successfully!");`
   };
 
   return (
-    <div style={{ backgroundColor: "#F1F4F9", minHeight: "100vh", padding: "0 0 64px" }}>
+    <div style={{ backgroundColor: "#151B30", minHeight: "100vh", padding: "0 0 80px", color: "#F1F4F9" }}>
       {/* Top sticky navigation bar */}
       <div
         style={{
           position: "sticky",
           top: 0,
           zIndex: 40,
-          backgroundColor: "#151B30",
-          borderBottom: "1.5px solid #3B4D7A",
-          padding: "14px 24px"
+          background: "linear-gradient(180deg, rgba(25, 32, 56, 0.95) 0%, rgba(21, 27, 48, 0.98) 100%)",
+          backdropFilter: "blur(20px)",
+          borderBottom: "1px solid rgba(59, 77, 122, 0.4)",
+          padding: "16px 24px"
         }}
       >
-        <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div style={{ maxWidth: 1280, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <Link
               href={`/courses/${courseId}`}
@@ -88,18 +89,22 @@ console.log("Component initialized successfully!");`
                 fontWeight: 700,
                 display: "inline-flex",
                 alignItems: "center",
-                gap: 6
+                gap: 6,
+                padding: "4px 12px",
+                borderRadius: 999,
+                backgroundColor: "rgba(14, 165, 233, 0.1)",
+                border: "1px solid rgba(14, 165, 233, 0.25)"
               }}
             >
               ← Back to Course
             </Link>
-            <span style={{ color: "rgba(255,255,255,0.3)" }}>|</span>
-            <span style={{ color: "#FFFFFF", fontSize: 14, fontWeight: 700 }}>
+            <span style={{ color: "rgba(255,255,255,0.2)" }}>|</span>
+            <span style={{ color: "#FFFFFF", fontSize: 14, fontWeight: 800 }}>
               {course.title}
             </span>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             <span
               style={{
                 backgroundColor: "rgba(255,255,255,0.08)",
@@ -119,11 +124,13 @@ console.log("Component initialized successfully!");`
                 backgroundColor: completed ? "#0EA5E9" : "#F59E0B",
                 color: "#151B30",
                 border: "none",
-                borderRadius: 8,
-                padding: "6px 14px",
-                fontSize: 12,
+                borderRadius: 10,
+                padding: "8px 18px",
+                fontSize: 12.5,
                 fontWeight: 800,
-                cursor: "pointer"
+                cursor: "pointer",
+                boxShadow: completed ? "0 0 14px rgba(14, 165, 233, 0.4)" : "0 0 14px rgba(245, 158, 11, 0.4)",
+                transition: "all 0.2s ease"
               }}
             >
               {completed ? "✓ Lesson Completed (+50 XP)" : "Mark as Completed"}
@@ -133,31 +140,37 @@ console.log("Component initialized successfully!");`
       </div>
 
       {/* Main Grid */}
-      <div style={{ maxWidth: 1200, margin: "0 auto", padding: "32px 24px 0" }}>
+      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "36px 24px 0" }}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 32 }}>
 
           {/* Left: Main Lesson Area */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 24, gridColumn: "span 2" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 28, gridColumn: "span 2" }}>
             {lesson.videoUrl && (
-              <div style={{ borderRadius: 16, overflow: "hidden", border: "1.5px solid #3B4D7A", backgroundColor: "#151B30" }}>
+              <div
+                style={{
+                  borderRadius: 20,
+                  overflow: "hidden",
+                  border: "1px solid rgba(59, 77, 122, 0.5)",
+                  backgroundColor: "#151B30",
+                  boxShadow: "0 12px 40px rgba(0, 0, 0, 0.5)"
+                }}
+              >
                 <VideoLesson videoUrl={lesson.videoUrl} title={lesson.title} />
               </div>
             )}
 
-            {/* Lesson Title & Notes */}
+            {/* Lesson Title & Notes Container */}
             <div
+              className="luxury-box"
               style={{
-                backgroundColor: "#FFFFFF",
-                borderRadius: 16,
-                padding: "32px 32px",
-                border: "1.5px solid #3B4D7A",
-                boxShadow: "0 4px 16px rgba(21,27,48,0.04)"
+                padding: "36px 36px",
+                position: "relative"
               }}
             >
-              <h1 style={{ color: "#151B30", fontSize: 26, fontWeight: 800, margin: "0 0 16px" }}>
+              <h1 style={{ color: "#FFFFFF", fontSize: 28, fontWeight: 900, margin: "0 0 16px", letterSpacing: "-0.02em" }}>
                 {lesson.title}
               </h1>
-              <div style={{ color: "#151B30", fontSize: 15, lineHeight: 1.8, margin: "0 0 24px" }}>
+              <div style={{ color: "#F1F4F9", fontSize: 16, lineHeight: 1.85, margin: "0 0 28px", opacity: 0.9 }}>
                 <p style={{ margin: 0 }}>{lesson.content}</p>
               </div>
 
@@ -169,25 +182,29 @@ console.log("Component initialized successfully!");`
 
             {/* Interactive Code Playground Tab */}
             <div
+              className="luxury-box"
               style={{
-                backgroundColor: "#151B30",
-                borderRadius: 16,
-                border: "1.5px solid #3B4D7A",
                 overflow: "hidden",
-                boxShadow: "0 8px 30px rgba(21,27,48,0.12)"
+                position: "relative"
               }}
             >
               <div
                 style={{
-                  padding: "14px 20px",
-                  borderBottom: "1px solid rgba(255,255,255,0.12)",
+                  padding: "16px 24px",
+                  borderBottom: "1px solid rgba(59, 77, 122, 0.4)",
                   display: "flex",
                   justifyContent: "space-between",
-                  alignItems: "center"
+                  alignItems: "center",
+                  background: "linear-gradient(90deg, rgba(25, 32, 56, 0.9) 0%, rgba(21, 27, 48, 0.95) 100%)"
                 }}
               >
-                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                  <span style={{ color: "#0EA5E9", fontSize: 13, fontWeight: 800 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                  <div style={{ display: "flex", gap: 6 }}>
+                    <div style={{ width: 10, height: 10, borderRadius: "50%", backgroundColor: "#EF4444" }} />
+                    <div style={{ width: 10, height: 10, borderRadius: "50%", backgroundColor: "#F59E0B" }} />
+                    <div style={{ width: 10, height: 10, borderRadius: "50%", backgroundColor: "#10B981" }} />
+                  </div>
+                  <span style={{ color: "#0EA5E9", fontSize: 13, fontWeight: 800, letterSpacing: "0.02em" }}>
                     ⚡ Hands-On Code Playground
                   </span>
                   <span style={{ color: "#F1F4F9", fontSize: 12, opacity: 0.6 }}>
@@ -196,12 +213,10 @@ console.log("Component initialized successfully!");`
                 </div>
                 <button
                   onClick={runCode}
+                  className="btn-amber-cta"
                   style={{
-                    backgroundColor: "#F59E0B",
-                    color: "#151B30",
-                    border: "none",
                     borderRadius: 8,
-                    padding: "6px 16px",
+                    padding: "7px 18px",
                     fontWeight: 800,
                     fontSize: 13,
                     cursor: "pointer"
@@ -212,23 +227,23 @@ console.log("Component initialized successfully!");`
               </div>
 
               {/* Code Editor Area */}
-              <div style={{ padding: "16px 20px" }}>
+              <div style={{ padding: "20px 24px" }}>
                 <textarea
-                  rows={8}
+                  rows={9}
                   value={code}
                   onChange={e => setCode(e.target.value)}
+                  className="nested-box"
                   style={{
                     width: "100%",
-                    fontFamily: "monospace",
-                    fontSize: 13,
-                    backgroundColor: "rgba(0,0,0,0.3)",
-                    border: "1px solid rgba(255,255,255,0.15)",
-                    borderRadius: 10,
+                    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+                    fontSize: 13.5,
+                    borderRadius: 12,
                     color: "#0EA5E9",
-                    padding: "14px 16px",
+                    padding: "16px 18px",
                     outline: "none",
                     lineHeight: 1.6,
-                    resize: "vertical"
+                    resize: "vertical",
+                    border: "1px solid rgba(14, 165, 233, 0.25)"
                   }}
                 />
               </div>
@@ -236,34 +251,34 @@ console.log("Component initialized successfully!");`
               {/* Console Output */}
               <div
                 style={{
-                  backgroundColor: "rgba(0,0,0,0.5)",
-                  padding: "12px 20px",
-                  borderTop: "1px solid rgba(255,255,255,0.1)"
+                  backgroundColor: "rgba(0,0,0,0.45)",
+                  padding: "14px 24px",
+                  borderTop: "1px solid rgba(59, 77, 122, 0.3)"
                 }}
               >
-                <p style={{ color: "#F1F4F9", fontSize: 11, fontWeight: 700, margin: "0 0 6px", textTransform: "uppercase", letterSpacing: "0.05em", opacity: 0.7 }}>
+                <p style={{ color: "#0EA5E9", fontSize: 11, fontWeight: 800, margin: "0 0 6px", textTransform: "uppercase", letterSpacing: "0.05em" }}>
                   Console Output:
                 </p>
-                <pre style={{ color: "#F1F4F9", fontSize: 12, margin: 0, fontFamily: "monospace", whiteSpace: "pre-wrap" }}>
+                <pre style={{ color: "#F1F4F9", fontSize: 12.5, margin: 0, fontFamily: "monospace", whiteSpace: "pre-wrap", opacity: 0.9 }}>
                   {consoleOutput}
                 </pre>
               </div>
             </div>
 
             {/* Navigation buttons */}
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: 8 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: 10 }}>
               {prevLesson ? (
                 <Link
                   href={`/courses/${courseId}/learn/${prevLesson.id}`}
+                  className="nested-box"
                   style={{
-                    backgroundColor: "#FFFFFF",
-                    border: "1.5px solid #3B4D7A",
-                    color: "#151B30",
-                    borderRadius: 10,
-                    padding: "12px 22px",
+                    color: "#0EA5E9",
+                    borderRadius: 12,
+                    padding: "12px 24px",
                     fontWeight: 700,
                     fontSize: 14,
-                    textDecoration: "none"
+                    textDecoration: "none",
+                    border: "1px solid rgba(14, 165, 233, 0.3)"
                   }}
                 >
                   ← Previous Lesson
@@ -273,11 +288,10 @@ console.log("Component initialized successfully!");`
               {nextLesson ? (
                 <Link
                   href={`/courses/${courseId}/learn/${nextLesson.id}`}
+                  className="btn-amber-cta"
                   style={{
-                    backgroundColor: "#F59E0B",
-                    color: "#151B30",
-                    borderRadius: 10,
-                    padding: "12px 26px",
+                    borderRadius: 12,
+                    padding: "14px 28px",
                     fontWeight: 800,
                     fontSize: 14,
                     textDecoration: "none"
@@ -291,11 +305,12 @@ console.log("Component initialized successfully!");`
                   style={{
                     backgroundColor: "#0EA5E9",
                     color: "#151B30",
-                    borderRadius: 10,
-                    padding: "12px 26px",
+                    borderRadius: 12,
+                    padding: "14px 28px",
                     fontWeight: 800,
                     fontSize: 14,
-                    textDecoration: "none"
+                    textDecoration: "none",
+                    boxShadow: "0 0 16px rgba(14, 165, 233, 0.4)"
                   }}
                 >
                   Finish Course 🎉
@@ -307,21 +322,24 @@ console.log("Component initialized successfully!");`
           {/* Right Sidebar: Course Progress & Curriculum */}
           <div>
             <div
+              className="luxury-box"
               style={{
-                backgroundColor: "#FFFFFF",
-                borderRadius: 16,
-                border: "1.5px solid #3B4D7A",
                 overflow: "hidden",
                 position: "sticky",
-                top: 80,
-                boxShadow: "0 4px 16px rgba(21,27,48,0.04)"
+                top: 88
               }}
             >
-              <div style={{ backgroundColor: "#151B30", padding: "16px 20px" }}>
-                <p style={{ color: "#0EA5E9", fontSize: 12, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.05em", margin: "0 0 2px" }}>
+              <div
+                style={{
+                  background: "linear-gradient(90deg, rgba(25, 32, 56, 0.95) 0%, rgba(21, 27, 48, 0.98) 100%)",
+                  padding: "18px 22px",
+                  borderBottom: "1px solid rgba(59, 77, 122, 0.4)"
+                }}
+              >
+                <p style={{ color: "#0EA5E9", fontSize: 12, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", margin: "0 0 4px" }}>
                   Curriculum Progress
                 </p>
-                <h4 style={{ color: "#FFFFFF", fontSize: 15, fontWeight: 800, margin: 0 }}>
+                <h4 style={{ color: "#FFFFFF", fontSize: 16, fontWeight: 800, margin: 0 }}>
                   {course.title}
                 </h4>
               </div>
@@ -339,20 +357,20 @@ console.log("Component initialized successfully!");`
                         alignItems: "center",
                         gap: 12,
                         textDecoration: "none",
-                        backgroundColor: isActive ? "#F1F4F9" : "#FFFFFF",
+                        backgroundColor: isActive ? "rgba(14, 165, 233, 0.12)" : "transparent",
                         borderLeft: isActive ? "4px solid #0EA5E9" : "4px solid transparent",
-                        borderBottom: "1px solid rgba(59,77,122,0.12)",
-                        transition: "background-color 0.15s"
+                        borderBottom: "1px solid rgba(59, 77, 122, 0.2)",
+                        transition: "all 0.18s ease"
                       }}
                     >
                       <span
                         style={{
-                          width: 26,
-                          height: 26,
+                          width: 28,
+                          height: 28,
                           borderRadius: "50%",
-                          backgroundColor: isActive ? "#0EA5E9" : "#F1F4F9",
-                          color: isActive ? "#151B30" : "#3B4D7A",
-                          border: "1px solid #3B4D7A",
+                          backgroundColor: isActive ? "#0EA5E9" : "rgba(59, 77, 122, 0.3)",
+                          color: isActive ? "#151B30" : "#F1F4F9",
+                          border: `1px solid ${isActive ? "#0EA5E9" : "rgba(59, 77, 122, 0.5)"}`,
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
@@ -365,12 +383,13 @@ console.log("Component initialized successfully!");`
                       </span>
                       <span
                         style={{
-                          color: isActive ? "#151B30" : "#3B4D7A",
-                          fontSize: 13,
-                          fontWeight: isActive ? 800 : 600,
+                          color: isActive ? "#FFFFFF" : "#F1F4F9",
+                          fontSize: 13.5,
+                          fontWeight: isActive ? 800 : 500,
                           overflow: "hidden",
                           textOverflow: "ellipsis",
-                          whiteSpace: "nowrap"
+                          whiteSpace: "nowrap",
+                          opacity: isActive ? 1 : 0.8
                         }}
                       >
                         {l.title}
