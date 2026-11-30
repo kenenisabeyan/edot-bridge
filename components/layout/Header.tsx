@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "@/lib/use-auth";
+import { CommandPalette } from "./CommandPalette";
 
 const navLinks = [
   { href: "/courses", label: "Courses", badge: "500+" },
@@ -19,7 +20,20 @@ export default function Header() {
   const { user, logout } = useAuth();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [lang, setLang] = useState<"om" | "am" | "en">("om");
+
+  // Global Cmd+K / Ctrl+K listener
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+        e.preventDefault();
+        setSearchOpen(prev => !prev);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   const langLabels = {
     om: "🇪🇹 Oromoo",
@@ -34,42 +48,46 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full backdrop-blur-xl bg-[#151B30]/90 border-b border-[#3B4D7A]/50 shadow-[0_4px_30px_rgba(0,0,0,0.3)]">
-      {/* Top glowing ambient highlight line */}
-      <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#0EA5E9]/60 to-transparent" />
+    <>
+      <CommandPalette isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
 
-      <div className="container mx-auto flex h-16 items-center justify-between px-4 max-w-7xl">
-        {/* Left: Brand Logo */}
-        <div className="flex items-center gap-6">
-          <Link
-            href="/"
-            className="flex items-center gap-3 font-extrabold text-xl tracking-tight shrink-0 group"
-          >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0EA5E9] to-[#0284C7] text-[#151B30] flex items-center justify-center font-black text-lg shadow-[0_0_20px_rgba(14,165,233,0.4)] group-hover:scale-105 transition-transform duration-200">
-              ⚡
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-white font-extrabold text-xl tracking-tight group-hover:text-white transition-colors">
-                Skill<span className="text-[#0EA5E9]">Bridge</span>
-              </span>
-              <span className="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#192038] border border-[#3B4D7A] text-[#F59E0B]">
-                2.0
-              </span>
-            </div>
-          </Link>
+      <header className="sticky top-0 z-50 w-full backdrop-blur-xl bg-[#151B30]/90 border-b border-[#3B4D7A]/50 shadow-[0_4px_30px_rgba(0,0,0,0.3)]">
+        {/* Top glowing ambient highlight line */}
+        <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#0EA5E9]/60 to-transparent" />
 
-          {/* Quick Search trigger pill */}
-          <Link
-            href="/courses"
-            className="hidden xl:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-[#192038] border border-[#3B4D7A] text-xs font-semibold text-[#F1F4F9]/70 hover:border-[#0EA5E9] hover:text-white transition-all shadow-inner"
-          >
-            <span className="text-sm">🔍</span>
-            <span>Search courses, roadmaps, jobs...</span>
-            <kbd className="px-1.5 py-0.5 rounded bg-[#151B30] border border-[#3B4D7A] text-[10px] font-mono text-[#0EA5E9]">
-              ⌘K
-            </kbd>
-          </Link>
-        </div>
+        <div className="container mx-auto flex h-16 items-center justify-between px-4 max-w-7xl">
+          {/* Left: Brand Logo */}
+          <div className="flex items-center gap-6">
+            <Link
+              href="/"
+              className="flex items-center gap-3 font-extrabold text-xl tracking-tight shrink-0 group"
+            >
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0EA5E9] to-[#0284C7] text-[#151B30] flex items-center justify-center font-black text-lg shadow-[0_0_20px_rgba(14,165,233,0.4)] group-hover:scale-105 transition-transform duration-200">
+                ⚡
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-white font-extrabold text-xl tracking-tight group-hover:text-white transition-colors">
+                  Skill<span className="text-[#0EA5E9]">Bridge</span>
+                </span>
+                <span className="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#192038] border border-[#3B4D7A] text-[#F59E0B]">
+                  2.0
+                </span>
+              </div>
+            </Link>
+
+            {/* Quick Search trigger pill */}
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="hidden xl:flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-[#192038] border border-[#3B4D7A] text-xs font-semibold text-[#F1F4F9]/70 hover:border-[#0EA5E9] hover:text-white transition-all shadow-inner cursor-pointer"
+            >
+              <span className="text-sm">🔍</span>
+              <span>Search courses, roadmaps, jobs...</span>
+              <kbd className="px-1.5 py-0.5 rounded bg-[#151B30] border border-[#3B4D7A] text-[10px] font-mono text-[#0EA5E9]">
+                ⌘K
+              </kbd>
+            </button>
+          </div>
 
         {/* Center: Desktop Nav Links */}
         <nav className="hidden lg:flex items-center gap-1">
