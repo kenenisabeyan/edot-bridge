@@ -23,12 +23,9 @@ export default function MyCoursesPage() {
           return (
             <div
               key={course.id}
+              className="luxury-box"
               style={{
-                backgroundColor: "#192038",
-                border: "1.5px solid #3B4D7A",
-                borderRadius: 20,
-                padding: "24px 28px",
-                boxShadow: "0 4px 20px rgba(0,0,0,0.2)"
+                padding: "26px 30px",
               }}
             >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 16, marginBottom: 20 }}>
@@ -43,19 +40,19 @@ export default function MyCoursesPage() {
 
                 <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                   <span
+                    className="nested-box"
                     style={{
                       fontSize: 12,
                       fontWeight: 800,
-                      padding: "4px 12px",
+                      padding: "4px 14px",
                       borderRadius: 999,
-                      backgroundColor: "#151B30",
                       color: progress === 0 ? "#F1F4F9" : progress >= 100 ? "#0EA5E9" : "#F59E0B",
-                      border: "1px solid #3B4D7A"
+                      border: `1px solid ${progress === 0 ? "rgba(59,77,122,0.5)" : progress >= 100 ? "#0EA5E9" : "#F59E0B"}`
                     }}
                   >
                     {progress === 0 ? "Not Started" : progress >= 100 ? "Completed" : "In Progress"}
                   </span>
-                  <Button asChild className="rounded-xl font-bold bg-[#F59E0B] text-[#151B30] hover:opacity-90 transition-opacity border-none px-6 py-2.5">
+                  <Button asChild className="btn-amber-cta rounded-xl font-bold px-6 py-2.5">
                     <Link href={`/courses/${course.id}`}>
                       {progress === 0 ? "Start Course →" : "Continue →"}
                     </Link>
@@ -65,16 +62,17 @@ export default function MyCoursesPage() {
 
               {/* Progress bar */}
               <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, fontWeight: 700, marginBottom: 8 }}>
-                <span style={{ color: "#F1F4F9", opacity: 0.7 }}>Progress</span>
+                <span style={{ color: "#F1F4F9", opacity: 0.75 }}>Curriculum Progress</span>
                 <span style={{ color: "#0EA5E9" }}>{progress}%</span>
               </div>
-              <div style={{ height: 8, borderRadius: 999, backgroundColor: "#151B30", overflow: "hidden", border: "1px solid #3B4D7A" }}>
+              <div style={{ height: 8, borderRadius: 999, backgroundColor: "rgba(0,0,0,0.5)", overflow: "hidden", border: "1px solid rgba(59,77,122,0.4)" }}>
                 <div
                   style={{
                     height: "100%",
                     width: `${progress}%`,
                     backgroundColor: progress >= 80 ? "#F59E0B" : "#0EA5E9",
-                    borderRadius: 999
+                    borderRadius: 999,
+                    boxShadow: progress >= 80 ? "0 0 10px rgba(245,158,11,0.7)" : "0 0 10px rgba(14,165,233,0.7)"
                   }}
                 />
               </div>
