@@ -188,6 +188,24 @@ export default function Header() {
       {/* Mobile Drawer */}
       {menuOpen && (
         <div className="lg:hidden border-t border-[#3B4D7A] bg-[#151B30] px-4 py-5 shadow-2xl">
+          {/* Quick Search in Mobile Drawer */}
+          <button
+            type="button"
+            onClick={() => {
+              setMenuOpen(false);
+              setSearchOpen(true);
+            }}
+            className="w-full mb-3 flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#192038] border border-[#3B4D7A] text-xs font-semibold text-[#F1F4F9]"
+          >
+            <span className="flex items-center gap-2">
+              <span>🔍</span>
+              <span>Search platform...</span>
+            </span>
+            <kbd className="px-1.5 py-0.5 rounded bg-[#151B30] border border-[#3B4D7A] text-[10px] font-mono text-[#0EA5E9]">
+              ⌘K
+            </kbd>
+          </button>
+
           <div className="grid grid-cols-2 gap-2 mb-4">
             {navLinks.map((l) => (
               <Link
@@ -234,5 +252,6 @@ export default function Header() {
         </div>
       )}
     </header>
+    </>
   );
 }
