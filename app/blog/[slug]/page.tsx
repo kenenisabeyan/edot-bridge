@@ -117,19 +117,20 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       </div>
 
       {/* Article Body */}
-      <div style={{ maxWidth: 760, margin: "0 auto", padding: "40px 24px 64px" }}>
+      <div style={{ maxWidth: 780, margin: "0 auto", padding: "40px 24px 64px" }}>
         <div
+          className="luxury-box"
           style={{
-            backgroundColor: "#192038", borderRadius: 16,
-            padding: "36px 40px", border: "1px solid #3B4D7A"
+            padding: "40px 44px",
           }}
         >
           {post.content.split("\n\n").map((paragraph, i) => (
             <p
               key={i}
               style={{
-                color: "#F1F4F9", fontSize: 16, lineHeight: 1.85,
-                margin: i === 0 ? 0 : "20px 0 0"
+                color: "#F1F4F9", fontSize: 16.5, lineHeight: 1.85,
+                margin: i === 0 ? 0 : "22px 0 0",
+                opacity: 0.92
               }}
             >
               {paragraph}
@@ -139,26 +140,28 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
         {/* Share + CTA */}
         <div
+          className="luxury-box-amber"
           style={{
-            marginTop: 28, backgroundColor: "#192038", borderRadius: 16,
-            padding: "28px 32px", border: "1px solid #3B4D7A",
+            marginTop: 32,
+            padding: "32px 36px",
             display: "flex", alignItems: "center", justifyContent: "space-between",
-            flexWrap: "wrap", gap: 16
+            flexWrap: "wrap", gap: 20
           }}
         >
           <div>
-            <p style={{ color: "#FFFFFF", fontWeight: 700, fontSize: 17, margin: "0 0 4px" }}>
+            <p style={{ color: "#FFFFFF", fontWeight: 800, fontSize: 18, margin: "0 0 6px" }}>
               Ready to learn and earn your verified credentials?
             </p>
-            <p style={{ color: "#F1F4F9", opacity: 0.75, fontSize: 14, margin: 0 }}>
-              Join SkillBridge today and fast-track your career with AI-guided courses.
+            <p style={{ color: "#F1F4F9", opacity: 0.8, fontSize: 14, margin: 0 }}>
+              Join SkillBridge today and fast-track your career with AI-guided courses in your language.
             </p>
           </div>
           <Link
             href="/courses"
+            className="btn-amber-cta"
             style={{
-              backgroundColor: "#F59E0B", color: "#151B30", textDecoration: "none",
-              borderRadius: 10, padding: "12px 24px", fontWeight: 800, fontSize: 14
+              borderRadius: 12, padding: "14px 28px", fontWeight: 800, fontSize: 14,
+              textDecoration: "none"
             }}
           >
             Explore Courses →
