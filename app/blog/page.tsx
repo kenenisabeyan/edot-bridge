@@ -59,12 +59,12 @@ export default function BlogPage() {
             return (
               <article
                 key={post.slug}
-                className="rounded-2xl p-7 bg-[#192038] border border-[#3B4D7A] shadow-md hover:border-[#0EA5E9] transition-all group"
+                className="luxury-box p-8 transition-all group"
               >
                 <div className="flex flex-wrap items-center gap-3 mb-4">
                   <span
-                    className="text-xs font-black px-2.5 py-0.5 rounded-full"
-                    style={{ background: tag.bg, color: tag.text }}
+                    className="nested-box text-xs font-black px-3 py-1 rounded-full"
+                    style={{ color: tag.text, border: `1px solid ${tag.text}` }}
                   >
                     {post.tag}
                   </span>
@@ -72,22 +72,30 @@ export default function BlogPage() {
                   <span className="text-xs text-[#3B4D7A]">·</span>
                   <span className="text-xs text-[#F1F4F9]/60 font-semibold">{post.readTime}</span>
                 </div>
-                <h2 className="text-xl font-extrabold text-white group-hover:text-[#0EA5E9] transition-colors mb-2 leading-snug">
+                <h2 className="text-2xl font-black text-white group-hover:text-[#0EA5E9] transition-colors mb-3 leading-snug">
                   <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                 </h2>
-                <p className="text-sm text-[#F1F4F9]/80 font-medium leading-relaxed mb-4">{post.excerpt}</p>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-full bg-[#3B4D7A] flex items-center justify-center text-white text-xs font-black">
+                <p className="text-sm text-[#F1F4F9]/80 font-medium leading-relaxed mb-6">{post.excerpt}</p>
+                <div className="flex items-center justify-between pt-4 border-t border-[#3B4D7A]/40">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-full bg-[#0EA5E9] flex items-center justify-center text-[#151B30] text-xs font-black shadow-sm">
                       {post.author.charAt(0)}
                     </div>
-                    <span className="text-xs font-bold text-[#F1F4F9]">{post.author}</span>
+                    <span className="text-xs font-bold text-white">{post.author}</span>
                   </div>
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="text-sm font-bold text-[#0EA5E9] hover:underline"
+                    className="text-xs font-extrabold text-[#0EA5E9] hover:underline flex items-center gap-1.5"
                   >
-                    Read more →
+                    <span>Read Article</span>
+                    <span>→</span>
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
                   </Link>
                 </div>
               </article>
