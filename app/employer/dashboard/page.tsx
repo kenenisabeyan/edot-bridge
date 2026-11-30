@@ -93,13 +93,14 @@ export default function EmployerDashboardPage() {
         </div>
       </div>
 
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "32px 24px 0" }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "36px 24px 0" }}>
         {/* Tab Bar */}
         <div
+          className="nested-box"
           style={{
-            display: "flex", gap: 8, backgroundColor: "#192038",
-            borderRadius: 14, padding: 6, marginBottom: 28,
-            border: "1px solid #3B4D7A", width: "fit-content"
+            display: "flex", gap: 8,
+            borderRadius: 16, padding: 6, marginBottom: 32,
+            border: "1px solid rgba(59,77,122,0.5)", width: "fit-content"
           }}
         >
           {tabs.map(tab => (
@@ -107,11 +108,12 @@ export default function EmployerDashboardPage() {
               key={tab.key}
               onClick={() => setActiveTab(tab.key)}
               style={{
-                padding: "10px 22px", borderRadius: 10, border: "none",
-                cursor: "pointer", fontWeight: 700, fontSize: 14,
-                transition: "all 0.18s",
+                padding: "10px 24px", borderRadius: 12, border: "none",
+                cursor: "pointer", fontWeight: 800, fontSize: 13.5,
+                transition: "all 0.18s ease",
                 backgroundColor: activeTab === tab.key ? "#0EA5E9" : "transparent",
                 color: activeTab === tab.key ? "#151B30" : "#F1F4F9",
+                boxShadow: activeTab === tab.key ? "0 0 14px rgba(14,165,233,0.3)" : "none"
               }}
             >
               {tab.emoji} {tab.label}
@@ -121,48 +123,49 @@ export default function EmployerDashboardPage() {
 
         {/* ── Tab: My Jobs ── */}
         {activeTab === "jobs" && (
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
             {jobs.map(job => (
               <div
                 key={job.id}
+                className="luxury-box"
                 style={{
-                  backgroundColor: "#192038", borderRadius: 14,
-                  padding: "20px 24px", border: "1px solid #3B4D7A",
+                  padding: "24px 28px",
                   display: "flex", alignItems: "center", justifyContent: "space-between",
-                  flexWrap: "wrap", gap: 14
+                  flexWrap: "wrap", gap: 16
                 }}
               >
                 <div>
-                  <h3 style={{ color: "#FFFFFF", fontWeight: 700, fontSize: 17, margin: "0 0 6px" }}>
+                  <h3 style={{ color: "#FFFFFF", fontWeight: 800, fontSize: 18, margin: "0 0 8px" }}>
                     {job.title}
                   </h3>
-                  <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-                    <span style={{ color: "#F1F4F9", opacity: 0.7, fontSize: 13 }}>📅 Posted: {job.posted}</span>
-                    <span style={{ color: "#F1F4F9", opacity: 0.7, fontSize: 13 }}>📍 {job.location}</span>
+                  <div style={{ display: "flex", gap: 14, flexWrap: "wrap", alignItems: "center" }}>
+                    <span style={{ color: "#F1F4F9", opacity: 0.75, fontSize: 13 }}>📅 Posted: {job.posted}</span>
+                    <span style={{ color: "#F1F4F9", opacity: 0.75, fontSize: 13 }}>📍 {job.location}</span>
                     <span
+                      className="nested-box"
                       style={{
-                        backgroundColor: "#151B30", color: "#0EA5E9",
-                        border: "1px solid #3B4D7A",
-                        borderRadius: 999, padding: "2px 10px", fontSize: 12, fontWeight: 600
+                        color: "#0EA5E9",
+                        borderRadius: 999, padding: "3px 12px", fontSize: 12, fontWeight: 700,
+                        border: "1px solid rgba(14,165,233,0.3)"
                       }}
                     >
                       {job.type}
                     </span>
                   </div>
                 </div>
-                <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
                   <div style={{ textAlign: "center" }}>
-                    <p style={{ color: "#F59E0B", fontWeight: 800, fontSize: 22, margin: 0 }}>
+                    <p style={{ color: "#F59E0B", fontWeight: 900, fontSize: 24, margin: 0 }}>
                       {job.applicants}
                     </p>
-                    <p style={{ color: "#F1F4F9", opacity: 0.7, fontSize: 11, margin: 0 }}>Applicants</p>
+                    <p style={{ color: "#F1F4F9", opacity: 0.7, fontSize: 11, margin: 0, textTransform: "uppercase", fontWeight: 700 }}>Applicants</p>
                   </div>
                   <button
+                    className="btn-amber-cta"
                     style={{
-                      backgroundColor: "#F59E0B", color: "#151B30",
-                      border: "none", borderRadius: 10,
-                      padding: "10px 20px", fontWeight: 700,
-                      fontSize: 14, cursor: "pointer"
+                      borderRadius: 10,
+                      padding: "10px 22px", fontWeight: 800,
+                      fontSize: 13, cursor: "pointer"
                     }}
                   >
                     View Applicants
@@ -172,13 +175,14 @@ export default function EmployerDashboardPage() {
             ))}
             {jobs.length === 0 && (
               <div
+                className="luxury-box"
                 style={{
-                  backgroundColor: "#192038", borderRadius: 14, padding: 40,
-                  border: "1px solid #3B4D7A", textAlign: "center"
+                  padding: 48,
+                  textAlign: "center"
                 }}
               >
-                <p style={{ color: "#FFFFFF", fontSize: 16, fontWeight: 600 }}>No jobs posted yet.</p>
-                <p style={{ color: "#F1F4F9", opacity: 0.7, fontSize: 14 }}>Click "Post a Job" to get started.</p>
+                <p style={{ color: "#FFFFFF", fontSize: 18, fontWeight: 800 }}>No jobs posted yet.</p>
+                <p style={{ color: "#F1F4F9", opacity: 0.75, fontSize: 14 }}>Click "Post a Job" to get started.</p>
               </div>
             )}
           </div>
@@ -186,94 +190,97 @@ export default function EmployerDashboardPage() {
 
         {/* ── Tab: Post a Job ── */}
         {activeTab === "post" && (
-          <div style={{ maxWidth: 600 }}>
+          <div style={{ maxWidth: 640 }}>
             <div
+              className="luxury-box"
               style={{
-                backgroundColor: "#192038", borderRadius: 16,
-                padding: "32px 32px", border: "1px solid #3B4D7A"
+                padding: "36px 36px",
               }}
             >
-              <h2 style={{ color: "#FFFFFF", fontSize: 20, fontWeight: 800, margin: "0 0 24px" }}>
-                Post a New Job
+              <h2 style={{ color: "#FFFFFF", fontSize: 22, fontWeight: 900, margin: "0 0 24px" }}>
+                Post a New Tech Role
               </h2>
 
               {posted && (
                 <div
+                  className="nested-box"
                   style={{
-                    backgroundColor: "#151B30", border: "1.5px solid #0EA5E9",
-                    borderRadius: 10, padding: "12px 16px", marginBottom: 20
+                    border: "1px solid #0EA5E9",
+                    padding: "14px 18px", marginBottom: 20,
+                    background: "rgba(14,165,233,0.1)"
                   }}
                 >
-                  <p style={{ color: "#0EA5E9", fontWeight: 600, fontSize: 14, margin: 0 }}>
-                    ✓ Job posted successfully!
+                  <p style={{ color: "#0EA5E9", fontWeight: 700, fontSize: 14, margin: 0 }}>
+                    ✓ Job posted successfully! Verified talent can now apply.
                   </p>
                 </div>
               )}
 
               <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
                 <div>
-                  <label style={{ color: "#F1F4F9", fontSize: 13, fontWeight: 600, display: "block", marginBottom: 6 }}>
+                  <label style={{ color: "#F1F4F9", fontSize: 12.5, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em", display: "block", marginBottom: 6 }}>
                     Job Title *
                   </label>
                   <input
-                    placeholder="e.g. Senior React Developer"
+                    placeholder="e.g. Full-Stack React Engineer"
                     value={newJob.title}
                     onChange={(e) => setNewJob({ ...newJob, title: e.target.value })}
+                    className="nested-box"
                     style={{
-                      width: "100%", padding: "10px 14px",
-                      backgroundColor: "#151B30", border: "1.5px solid #3B4D7A",
-                      borderRadius: 10, color: "#FFFFFF", fontSize: 14,
+                      width: "100%", padding: "12px 16px",
+                      color: "#FFFFFF", fontSize: 13.5,
                       outline: "none", boxSizing: "border-box"
                     }}
                   />
                 </div>
 
                 <div>
-                  <label style={{ color: "#F1F4F9", fontSize: 13, fontWeight: 600, display: "block", marginBottom: 6 }}>
-                    Job Description
+                  <label style={{ color: "#F1F4F9", fontSize: 12.5, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em", display: "block", marginBottom: 6 }}>
+                    Job Scope & Requirements
                   </label>
                   <textarea
-                    placeholder="Describe the role, requirements, and what you offer..."
+                    placeholder="Describe technical stack, responsibilities, and verified skills needed..."
                     rows={5}
                     value={newJob.description}
                     onChange={(e) => setNewJob({ ...newJob, description: e.target.value })}
+                    className="nested-box"
                     style={{
-                      width: "100%", padding: "10px 14px",
-                      backgroundColor: "#151B30", border: "1.5px solid #3B4D7A",
-                      borderRadius: 10, color: "#FFFFFF", fontSize: 14,
-                      outline: "none", resize: "vertical", boxSizing: "border-box"
+                      width: "100%", padding: "12px 16px",
+                      color: "#FFFFFF", fontSize: 13.5,
+                      outline: "none", resize: "vertical", boxSizing: "border-box",
+                      lineHeight: 1.6
                     }}
                   />
                 </div>
 
                 <div>
-                  <label style={{ color: "#F1F4F9", fontSize: 13, fontWeight: 600, display: "block", marginBottom: 6 }}>
+                  <label style={{ color: "#F1F4F9", fontSize: 12.5, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em", display: "block", marginBottom: 6 }}>
                     Location
                   </label>
                   <input
                     placeholder="e.g. Addis Ababa or Remote"
                     value={newJob.location}
                     onChange={(e) => setNewJob({ ...newJob, location: e.target.value })}
+                    className="nested-box"
                     style={{
-                      width: "100%", padding: "10px 14px",
-                      backgroundColor: "#151B30", border: "1.5px solid #3B4D7A",
-                      borderRadius: 10, color: "#FFFFFF", fontSize: 14,
+                      width: "100%", padding: "12px 16px",
+                      color: "#FFFFFF", fontSize: 13.5,
                       outline: "none", boxSizing: "border-box"
                     }}
                   />
                 </div>
 
                 <div>
-                  <label style={{ color: "#F1F4F9", fontSize: 13, fontWeight: 600, display: "block", marginBottom: 6 }}>
+                  <label style={{ color: "#F1F4F9", fontSize: 12.5, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em", display: "block", marginBottom: 6 }}>
                     Employment Type
                   </label>
                   <select
                     value={newJob.type}
                     onChange={(e) => setNewJob({ ...newJob, type: e.target.value })}
+                    className="nested-box"
                     style={{
-                      width: "100%", padding: "10px 14px",
-                      backgroundColor: "#151B30", border: "1.5px solid #3B4D7A",
-                      borderRadius: 10, color: "#FFFFFF", fontSize: 14,
+                      width: "100%", padding: "12px 16px",
+                      color: "#FFFFFF", fontSize: 13.5,
                       outline: "none", cursor: "pointer"
                     }}
                   >
@@ -287,14 +294,14 @@ export default function EmployerDashboardPage() {
 
                 <button
                   onClick={postJob}
+                  className="btn-amber-cta"
                   style={{
-                    backgroundColor: "#F59E0B", color: "#151B30",
-                    border: "none", borderRadius: 10, padding: "14px 0",
-                    fontWeight: 800, fontSize: 16, cursor: "pointer",
+                    padding: "14px 0",
+                    fontWeight: 800, fontSize: 14, cursor: "pointer",
                     marginTop: 8
                   }}
                 >
-                  🚀 Post Job
+                  🚀 Publish Verified Role
                 </button>
               </div>
             </div>
@@ -305,14 +312,13 @@ export default function EmployerDashboardPage() {
         {activeTab === "candidates" && (
           <div>
             <div
+              className="luxury-box"
               style={{
-                backgroundColor: "#192038", borderRadius: 14,
-                padding: "20px 24px", marginBottom: 20,
-                border: "1px solid #3B4D7A"
+                padding: "20px 26px", marginBottom: 24,
               }}
             >
-              <p style={{ color: "#F1F4F9", fontSize: 15, margin: 0 }}>
-                🔍 Browse candidates with verified SkillBridge certificates and real assessment scores.
+              <p style={{ color: "#F1F4F9", fontSize: 15, margin: 0, fontWeight: 600 }}>
+                🔍 Browse candidates holding cryptographically verified SkillBridge certificates and proctored scores.
               </p>
             </div>
 
@@ -320,59 +326,63 @@ export default function EmployerDashboardPage() {
               {mockCandidates.map(candidate => (
                 <div
                   key={candidate.id}
+                  className="luxury-box"
                   style={{
-                    backgroundColor: "#192038", borderRadius: 14,
-                    padding: "22px 24px", border: "1px solid #3B4D7A",
+                    padding: "24px 28px",
                     display: "flex", alignItems: "center", justifyContent: "space-between",
-                    flexWrap: "wrap", gap: 14
+                    flexWrap: "wrap", gap: 16
                   }}
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
                     <div
                       style={{
-                        width: 48, height: 48, borderRadius: "50%",
-                        backgroundColor: "#3B4D7A", color: "#F1F4F9",
+                        width: 52, height: 52, borderRadius: "50%",
+                        backgroundColor: "#0EA5E9", color: "#151B30",
                         display: "flex", alignItems: "center", justifyContent: "center",
-                        fontWeight: 700, fontSize: 18, flexShrink: 0
+                        fontWeight: 900, fontSize: 18, flexShrink: 0,
+                        boxShadow: "0 0 16px rgba(14,165,233,0.35)"
                       }}
                     >
                       {candidate.name[0]}
                     </div>
                     <div>
-                      <h3 style={{ color: "#FFFFFF", fontWeight: 700, fontSize: 16, margin: "0 0 6px" }}>
+                      <h3 style={{ color: "#FFFFFF", fontWeight: 800, fontSize: 17, margin: "0 0 6px" }}>
                         {candidate.name}
                       </h3>
                       <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                         {candidate.skills.map(skill => (
                           <span
                             key={skill}
+                            className="nested-box"
                             style={{
-                              backgroundColor: "#151B30", border: "1px solid #3B4D7A",
                               color: "#0EA5E9", borderRadius: 999,
-                              padding: "2px 10px", fontSize: 12, fontWeight: 600
+                              padding: "2px 12px", fontSize: 12, fontWeight: 700,
+                              border: "1px solid rgba(14,165,233,0.3)"
                             }}
                           >
-                            {skill}
+                            ✓ {skill}
                           </span>
                         ))}
                       </div>
                     </div>
                   </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
                     <div style={{ textAlign: "right" }}>
-                      <p style={{ color: "#F59E0B", fontSize: 13, fontWeight: 600, margin: "0 0 2px" }}>
+                      <p style={{ color: "#F59E0B", fontSize: 13, fontWeight: 700, margin: "0 0 2px" }}>
                         🏆 {candidate.cert}
                       </p>
-                      <p style={{ color: "#0EA5E9", fontSize: 20, fontWeight: 800, margin: 0 }}>
+                      <p style={{ color: "#0EA5E9", fontSize: 22, fontWeight: 900, margin: 0 }}>
                         {candidate.score}%
                       </p>
                     </div>
                     <button
+                      className="nested-box"
                       style={{
-                        backgroundColor: "#0EA5E9", color: "#151B30",
-                        border: "none", borderRadius: 10,
-                        padding: "10px 20px", fontWeight: 700,
-                        fontSize: 14, cursor: "pointer"
+                        color: "#0EA5E9",
+                        borderRadius: 10,
+                        padding: "10px 22px", fontWeight: 800,
+                        fontSize: 13, cursor: "pointer",
+                        border: "1px solid rgba(14,165,233,0.4)"
                       }}
                     >
                       Contact
