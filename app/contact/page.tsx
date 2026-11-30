@@ -16,19 +16,19 @@ export default function ContactPage() {
       <section className="py-16 px-4 bg-[#151B30]">
         <div className="container mx-auto max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Contact info */}
-          <div className="space-y-6">
+          <div className="space-y-4">
             {[
-              { icon: "📧", label: "Email", value: "hello@skillbridge.com", href: "mailto:hello@skillbridge.com" },
+              { icon: "📧", label: "Direct Email", value: "hello@skillbridge.com", href: "mailto:hello@skillbridge.com" },
               { icon: "🌍", label: "Headquarters", value: "Addis Ababa, Ethiopia", href: null },
-              { icon: "🐦", label: "Twitter / X", value: "@SkillBridgeHQ", href: "https://x.com" },
+              { icon: "🐦", label: "Official X", value: "@SkillBridgeHQ", href: "https://x.com" },
               { icon: "💼", label: "LinkedIn", value: "SkillBridge Platform", href: "https://linkedin.com" },
             ].map((item) => (
-              <div key={item.label} className="flex items-start gap-4 p-5 rounded-2xl bg-[#192038] border border-[#3B4D7A] shadow-md">
-                <div className="w-11 h-11 rounded-xl bg-[#151B30] border border-[#3B4D7A] flex items-center justify-center text-xl shrink-0">
+              <div key={item.label} className="luxury-box p-5 flex items-start gap-4">
+                <div className="w-11 h-11 rounded-xl bg-[#151B30] border border-[#3B4D7A] flex items-center justify-center text-xl shrink-0 shadow-inner">
                   {item.icon}
                 </div>
                 <div>
-                  <p className="text-xs font-black text-[#0EA5E9] uppercase tracking-widest mb-0.5">{item.label}</p>
+                  <p className="text-xs font-black text-[#0EA5E9] uppercase tracking-wider mb-0.5">{item.label}</p>
                   {item.href ? (
                     <a href={item.href} className="font-bold text-white hover:text-[#0EA5E9] transition-colors">{item.value}</a>
                   ) : (
@@ -40,36 +40,36 @@ export default function ContactPage() {
           </div>
 
           {/* Contact form */}
-          <div className="rounded-2xl bg-[#192038] border border-[#3B4D7A] shadow-lg p-7">
-            <h2 className="text-xl font-extrabold text-white mb-5">Send a Message</h2>
+          <div className="luxury-box p-8">
+            <h2 className="text-2xl font-black text-white mb-6">Send a Message</h2>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-bold text-[#F1F4F9] mb-1.5">Your Name</label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#F1F4F9]/80 mb-1.5">Your Name</label>
                 <input
                   type="text"
-                  placeholder="Kenenisa Bekele"
-                  className="w-full px-4 py-3 rounded-xl border border-[#3B4D7A] bg-[#151B30] text-[#F1F4F9] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] focus:border-transparent transition-all placeholder:text-[#3B4D7A]"
+                  placeholder="Kenenisa Beyan"
+                  className="nested-box w-full px-4 py-3 text-white text-xs font-semibold placeholder:text-[#F1F4F9]/40 focus:outline-none focus:border-[#0EA5E9] transition-all"
                 />
               </div>
               <div>
-                <label className="block text-sm font-bold text-[#F1F4F9] mb-1.5">Email Address</label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#F1F4F9]/80 mb-1.5">Email Address</label>
                 <input
                   type="email"
-                  placeholder="you@example.com"
-                  className="w-full px-4 py-3 rounded-xl border border-[#3B4D7A] bg-[#151B30] text-[#F1F4F9] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] focus:border-transparent transition-all placeholder:text-[#3B4D7A]"
+                  placeholder="developer@skillbridge.com"
+                  className="nested-box w-full px-4 py-3 text-white text-xs font-semibold placeholder:text-[#F1F4F9]/40 focus:outline-none focus:border-[#0EA5E9] transition-all"
                 />
               </div>
               <div>
-                <label className="block text-sm font-bold text-[#F1F4F9] mb-1.5">Message</label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#F1F4F9]/80 mb-1.5">Message</label>
                 <textarea
                   rows={4}
-                  placeholder="Tell us how we can help..."
-                  className="w-full px-4 py-3 rounded-xl border border-[#3B4D7A] bg-[#151B30] text-[#F1F4F9] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] focus:border-transparent transition-all placeholder:text-[#3B4D7A] resize-none"
+                  placeholder="Tell us how we can help or collaborate..."
+                  className="nested-box w-full px-4 py-3 text-white text-xs font-semibold placeholder:text-[#F1F4F9]/40 focus:outline-none focus:border-[#0EA5E9] transition-all resize-none leading-relaxed"
                 />
               </div>
               <button
                 type="button"
-                className="w-full py-3 rounded-xl font-extrabold text-sm bg-[#F59E0B] text-[#151B30] hover:opacity-95 transition-opacity shadow-md border-none cursor-pointer"
+                className="btn-amber-cta w-full py-3.5 rounded-xl font-black text-xs transition-opacity shadow-md cursor-pointer"
               >
                 Send Message →
               </button>
