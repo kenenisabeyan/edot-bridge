@@ -96,23 +96,19 @@ export default function DashboardPage() {
         {statCards.map((s) => (
           <div
             key={s.label}
+            className="luxury-box"
             style={{
-              backgroundColor: "#192038",
-              border: "1.5px solid #3B4D7A",
-              borderRadius: 18,
               padding: 22,
-              boxShadow: "0 4px 16px rgba(0,0,0,0.2)"
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
               <span style={{ fontSize: 24 }}>{s.icon}</span>
               <span
+                className="nested-box"
                 style={{
                   fontSize: 10,
                   fontWeight: 800,
                   padding: "3px 8px",
-                  borderRadius: 999,
-                  backgroundColor: "#151B30",
                   color: s.color,
                   border: `1px solid ${s.color}`,
                   textTransform: "uppercase"
@@ -121,10 +117,10 @@ export default function DashboardPage() {
                 {s.label}
               </span>
             </div>
-            <div style={{ fontSize: 30, fontWeight: 900, color: "#FFFFFF", marginBottom: 2 }}>
+            <div style={{ fontSize: 32, fontWeight: 900, color: "#FFFFFF", marginBottom: 2 }}>
               {"getValue" in s ? s.getValue(mockCourses) : s.value}
             </div>
-            <div style={{ fontSize: 12, color: "#F1F4F9", opacity: 0.7, marginBottom: 14 }}>{s.sub}</div>
+            <div style={{ fontSize: 12, color: "#F1F4F9", opacity: 0.75, marginBottom: 14 }}>{s.sub}</div>
             <Link href={s.href} style={{ fontSize: 12, fontWeight: 800, color: s.color, textDecoration: "none" }}>
               {s.cta}
             </Link>
@@ -134,15 +130,12 @@ export default function DashboardPage() {
 
       {/* Learning Progress */}
       <div
+        className="luxury-box"
         style={{
-          backgroundColor: "#192038",
-          border: "1.5px solid #3B4D7A",
-          borderRadius: 20,
-          padding: 28,
-          boxShadow: "0 4px 20px rgba(0,0,0,0.2)"
+          padding: "30px 28px",
         }}
       >
-        <h2 style={{ color: "#FFFFFF", fontSize: 18, fontWeight: 800, margin: "0 0 20px" }}>
+        <h2 style={{ color: "#FFFFFF", fontSize: 20, fontWeight: 900, margin: "0 0 20px" }}>
           Active Course Progress
         </h2>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
@@ -154,13 +147,14 @@ export default function DashboardPage() {
                   <span style={{ color: "#FFFFFF", fontWeight: 700 }}>{c.title}</span>
                   <span style={{ color: pct > 60 ? "#0EA5E9" : "#F59E0B", fontWeight: 800 }}>{pct}%</span>
                 </div>
-                <div style={{ height: 8, borderRadius: 999, backgroundColor: "#151B30", overflow: "hidden", border: "1px solid #3B4D7A" }}>
+                <div style={{ height: 8, borderRadius: 999, backgroundColor: "rgba(0,0,0,0.5)", overflow: "hidden", border: "1px solid rgba(59,77,122,0.4)" }}>
                   <div
                     style={{
                       height: "100%",
                       width: `${pct}%`,
                       backgroundColor: pct > 60 ? "#0EA5E9" : "#F59E0B",
-                      borderRadius: 999
+                      borderRadius: 999,
+                      boxShadow: pct > 60 ? "0 0 10px rgba(14,165,233,0.7)" : "0 0 10px rgba(245,158,11,0.7)"
                     }}
                   />
                 </div>
@@ -174,12 +168,9 @@ export default function DashboardPage() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 24 }}>
         {/* Recent Activity */}
         <div
+          className="luxury-box"
           style={{
-            backgroundColor: "#192038",
-            border: "1.5px solid #3B4D7A",
-            borderRadius: 20,
-            padding: 28,
-            boxShadow: "0 4px 20px rgba(0,0,0,0.2)"
+            padding: "28px 26px",
           }}
         >
           <h2 style={{ color: "#FFFFFF", fontSize: 18, fontWeight: 800, margin: "0 0 20px" }}>
@@ -200,12 +191,9 @@ export default function DashboardPage() {
 
         {/* Recommended Courses */}
         <div
+          className="luxury-box"
           style={{
-            backgroundColor: "#192038",
-            border: "1.5px solid #3B4D7A",
-            borderRadius: 20,
-            padding: 28,
-            boxShadow: "0 4px 20px rgba(0,0,0,0.2)"
+            padding: "28px 26px",
           }}
         >
           <h2 style={{ color: "#FFFFFF", fontSize: 18, fontWeight: 800, margin: "0 0 20px" }}>
@@ -216,15 +204,15 @@ export default function DashboardPage() {
               <Link
                 key={i}
                 href={r.href}
+                className="nested-box"
                 style={{
                   display: "flex",
                   alignItems: "center",
                   gap: 14,
                   padding: "12px 16px",
                   borderRadius: 14,
-                  backgroundColor: "#151B30",
-                  border: "1px solid #3B4D7A",
-                  textDecoration: "none"
+                  textDecoration: "none",
+                  border: "1px solid rgba(59,77,122,0.4)"
                 }}
               >
                 <div
