@@ -105,13 +105,6 @@ export default function MyPortfolioPage() {
           </div>
         </div>
       </div>
-                  <span className="text-sm text-[#F1F4F9] font-medium">{proj}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }
