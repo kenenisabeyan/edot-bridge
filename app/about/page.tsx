@@ -99,14 +99,6 @@ export default function AboutPage() {
           </a>
         </div>
       </section>
-          <a
-            href="/register"
-            className="inline-flex items-center px-8 py-3.5 rounded-xl font-extrabold text-base bg-[#F59E0B] text-[#151B30] hover:opacity-95 transition-opacity shadow-lg"
-          >
-            Get Started Free →
-          </a>
-        </div>
-      </section>
     </div>
   );
 }

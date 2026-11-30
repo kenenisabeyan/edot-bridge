@@ -96,13 +96,6 @@ export default function BlogPage() {
           })}
         </div>
       </section>
-                  </Link>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </section>
     </div>
   );
 }
