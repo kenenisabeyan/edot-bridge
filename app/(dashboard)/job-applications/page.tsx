@@ -32,12 +32,9 @@ export default function JobApplicationsPage() {
           return (
             <div
               key={job.id}
+              className="luxury-box"
               style={{
-                backgroundColor: "#192038",
-                border: "1.5px solid #3B4D7A",
-                borderRadius: 20,
                 padding: "24px 28px",
-                boxShadow: "0 4px 20px rgba(0,0,0,0.2)",
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
@@ -58,11 +55,11 @@ export default function JobApplicationsPage() {
               </div>
 
               <span
+                className="nested-box"
                 style={{
-                  backgroundColor: "#151B30",
                   color: s.text,
-                  border: `1.5px solid ${s.text}`,
-                  padding: "6px 14px",
+                  border: `1px solid ${s.text}`,
+                  padding: "6px 16px",
                   borderRadius: 999,
                   fontSize: 12,
                   fontWeight: 800
@@ -75,16 +72,15 @@ export default function JobApplicationsPage() {
         })}
 
         <div
+          className="luxury-box"
           style={{
-            backgroundColor: "#192038",
-            border: "1.5px dashed #3B4D7A",
-            borderRadius: 18,
-            padding: 24,
+            border: "1.5px dashed rgba(59, 77, 122, 0.6)",
+            padding: 28,
             textAlign: "center",
             marginTop: 12
           }}
         >
-          <p style={{ color: "#F1F4F9", fontSize: 14, margin: "0 0 10px", opacity: 0.85 }}>
+          <p style={{ color: "#F1F4F9", fontSize: 14, margin: "0 0 12px", opacity: 0.85 }}>
             🚀 Want more verified employer matches? Keep your certificates and portfolio updated.
           </p>
           <Link
