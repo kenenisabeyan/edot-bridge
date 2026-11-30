@@ -385,12 +385,6 @@ export default function ResumeBuilderPage() {
                 </div>
               </div>
             </div>
-                      lineHeight: 1.6
-                    }}
-                  />
-                </div>
-              </div>
-            </div>
           </div>
 
           {/* Right Column: Live Resume Preview Paper */}
