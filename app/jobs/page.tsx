@@ -108,7 +108,7 @@ export default function JobsPage() {
               <span className="text-xs font-bold text-[#F1F4F9]/70">Sort By:</span>
               <select
                 value={sortBy}
-                onChange={e => setSortBy(e.target.value as any)}
+                onChange={e => setSortBy(e.target.value as "newest" | "salary")}
                 className="px-3.5 py-2.5 rounded-xl bg-[#151B30] border border-[#3B4D7A]/60 text-xs font-bold text-white focus:outline-none focus:border-[#0EA5E9] cursor-pointer"
               >
                 <option value="newest">📅 Newest First</option>
@@ -171,7 +171,7 @@ export default function JobsPage() {
         {filteredJobs.length === 0 ? (
           <div className="p-16 text-center luxury-box">
             <p className="text-lg font-bold text-white mb-2">No jobs match your selected criteria.</p>
-            <p className="text-sm text-[#F1F4F9]/70 mb-4">Try relaxing your search terms or selecting 'All' skills.</p>
+            <p className="text-sm text-[#F1F4F9]/70 mb-4">Try relaxing your search terms or selecting &apos;All&apos; skills.</p>
             <button
               onClick={() => { setSearch(""); setSelectedType("All"); setSelectedSkill("All"); }}
               className="btn-amber-cta px-5 py-2.5 rounded-xl text-xs font-black"

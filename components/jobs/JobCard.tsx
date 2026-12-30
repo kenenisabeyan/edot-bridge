@@ -5,13 +5,15 @@ import { Job } from "@/lib/mock-data/jobs";
 
 export function JobCard({ job }: { job: Job }) {
   const matchScores: Record<string, number> = {
+    job1: 96,
+    job2: 92,
+    job3: 89,
     "1": 96,
     "2": 92,
     "3": 89,
-    "4": 94,
-    "5": 91,
   };
   const matchScore = matchScores[job.id] || 93;
+  const isEthSalary = (job.salaryMin || 0) >= 10000;
 
   return (
     <div className="master-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between shadow-2xl group overflow-hidden">
@@ -47,7 +49,9 @@ export function JobCard({ job }: { job: Job }) {
         <div className="nested-box p-3.5 flex flex-wrap items-center gap-3 mb-6 text-xs">
           {job.salaryMin && job.salaryMax ? (
             <span className="font-extrabold text-[#F59E0B]">
-              💰 ${job.salaryMin.toLocaleString()} – ${job.salaryMax.toLocaleString()} / yr
+              💰 {isEthSalary
+                ? `ETB ${job.salaryMin.toLocaleString()} – ${job.salaryMax.toLocaleString()} / mo`
+                : `$${job.salaryMin.toLocaleString()} – $${job.salaryMax.toLocaleString()} / yr`}
             </span>
           ) : (
             <span className="font-extrabold text-[#F59E0B]">

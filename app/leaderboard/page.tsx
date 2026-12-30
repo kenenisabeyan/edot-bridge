@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import Link from "next/link";
 
 const leaderboardData = [
   { rank: 1, name: "Almaz Teshager", title: "Full-Stack Dev", points: 2850, streak: 14, badges: 12, tier: "Diamond", color: "#0EA5E9" },

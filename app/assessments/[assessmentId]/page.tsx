@@ -1,49 +1,35 @@
 "use client";
-import { notFound, useRouter } from "next/navigation";
+import { useState, use } from "react";
+import { notFound } from "next/navigation";
 import { mockAssessments } from "@/lib/mock-data/assessments";
 import { Quiz } from "@/components/assessments/Quiz";
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-
-interface ReviewItem {
-  question: string;
-  chosen: string;
-  correct: string;
-  isCorrect: boolean;
-}
+import type { QuizReviewItem } from "@/types";
 
 export default function AssessmentPage({ params }: { params: Promise<{ assessmentId: string }> }) {
-  const [assessmentId, setAssessmentId] = useState<string | null>(null);
-  const [result, setResult] = useState<{ score: number; passed: boolean; review: ReviewItem[] } | null>(null);
+  const { assessmentId } = use(params);
+  const [result, setResult] = useState<{
+    score: number;
+    passed: boolean;
+    review: QuizReviewItem[];
+    certCode: string;
+  } | null>(null);
   const [showReview, setShowReview] = useState(false);
-  const router = useRouter();
 
-  params.then(p => setAssessmentId(p.assessmentId));
-  const assessment = assessmentId ? mockAssessments.find(a => a.id === assessmentId) : null;
-
-  if (assessmentId && !assessment) return notFound();
-  if (!assessment) return (
-    <div style={{ backgroundColor: "#151B30", minHeight: "100vh", padding: "64px 24px", color: "#F1F4F9" }}>
-      <div style={{ maxWidth: 720, margin: "0 auto", textAlign: "center" }}>
-        <p style={{ color: "#0EA5E9", fontSize: 16, fontWeight: 700 }}>Loading assessment environment...</p>
-      </div>
-    </div>
-  );
+  const assessment = mockAssessments.find((a) => a.id === assessmentId);
+  if (!assessment) return notFound();
 
   if (result) {
-    const certCode = `SB-${assessment.id.toUpperCase()}-${Math.floor(100000 + Math.random() * 900000)}`;
-
     return (
       <div style={{ backgroundColor: "#151B30", minHeight: "100vh", padding: "56px 24px 80px", color: "#F1F4F9" }}>
         <div style={{ maxWidth: 720, margin: "0 auto" }}>
-          {/* Result Card */}
           <div
             className="luxury-box"
             style={{
               padding: "48px 40px",
               textAlign: "center",
-              position: "relative"
+              position: "relative",
             }}
           >
             <div style={{ fontSize: 60, marginBottom: 16 }}>{result.passed ? "🏆" : "📚"}</div>
@@ -71,7 +57,7 @@ export default function AssessmentPage({ params }: { params: Promise<{ assessmen
                   flexDirection: "column",
                   alignItems: "center",
                   justifyContent: "center",
-                  boxShadow: result.passed ? "0 0 24px rgba(245, 158, 11, 0.35)" : "0 4px 16px rgba(0,0,0,0.4)"
+                  boxShadow: result.passed ? "0 0 24px rgba(245, 158, 11, 0.35)" : "0 4px 16px rgba(0,0,0,0.4)",
                 }}
               >
                 <span style={{ color: result.passed ? "#F59E0B" : "#FFFFFF", fontSize: 40, fontWeight: 900 }}>
@@ -92,7 +78,7 @@ export default function AssessmentPage({ params }: { params: Promise<{ assessmen
                   marginBottom: 36,
                   textAlign: "left",
                   border: "1px solid rgba(245, 158, 11, 0.35)",
-                  background: "linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(21, 27, 48, 0.9) 100%)"
+                  background: "linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(21, 27, 48, 0.9) 100%)",
                 }}
               >
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
@@ -107,10 +93,10 @@ export default function AssessmentPage({ params }: { params: Promise<{ assessmen
                       borderRadius: 6,
                       padding: "2px 8px",
                       fontWeight: 800,
-                      fontSize: 12
+                      fontSize: 12,
                     }}
                   >
-                    ID: {certCode}
+                    ID: {result.certCode}
                   </span>
                 </div>
                 <p style={{ color: "#FFFFFF", fontWeight: 800, fontSize: 18, margin: "0 0 6px" }}>
@@ -130,6 +116,7 @@ export default function AssessmentPage({ params }: { params: Promise<{ assessmen
                 </Button>
               ) : (
                 <button
+                  type="button"
                   onClick={() => setResult(null)}
                   className="btn-amber-cta"
                   style={{
@@ -137,7 +124,7 @@ export default function AssessmentPage({ params }: { params: Promise<{ assessmen
                     padding: "14px 28px",
                     fontWeight: 800,
                     fontSize: 14,
-                    cursor: "pointer"
+                    cursor: "pointer",
                   }}
                 >
                   🔄 Retake Assessment
@@ -145,6 +132,7 @@ export default function AssessmentPage({ params }: { params: Promise<{ assessmen
               )}
 
               <button
+                type="button"
                 onClick={() => setShowReview(!showReview)}
                 className="nested-box"
                 style={{
@@ -154,14 +142,13 @@ export default function AssessmentPage({ params }: { params: Promise<{ assessmen
                   fontWeight: 700,
                   fontSize: 14,
                   cursor: "pointer",
-                  border: "1px solid rgba(59, 77, 122, 0.5)"
+                  border: "1px solid rgba(59, 77, 122, 0.5)",
                 }}
               >
                 {showReview ? "Hide Answer Breakdown" : "Review Answers 🔍"}
               </button>
             </div>
 
-            {/* Detailed Answer Review */}
             {showReview && (
               <div style={{ marginTop: 32, textAlign: "left", display: "flex", flexDirection: "column", gap: 16 }}>
                 <h3 style={{ color: "#FFFFFF", fontSize: 18, fontWeight: 800, margin: "0 0 10px" }}>
@@ -174,7 +161,7 @@ export default function AssessmentPage({ params }: { params: Promise<{ assessmen
                     style={{
                       borderRadius: 14,
                       border: `1.5px solid ${item.isCorrect ? "rgba(14, 165, 233, 0.5)" : "rgba(245, 158, 11, 0.4)"}`,
-                      padding: "18px 20px"
+                      padding: "18px 20px",
                     }}
                   >
                     <p style={{ color: "#FFFFFF", fontWeight: 700, fontSize: 14.5, margin: "0 0 10px", lineHeight: 1.4 }}>
@@ -202,13 +189,12 @@ export default function AssessmentPage({ params }: { params: Promise<{ assessmen
 
   return (
     <div style={{ backgroundColor: "#151B30", minHeight: "100vh", padding: "0 0 80px", color: "#F1F4F9" }}>
-      {/* Header */}
       <div
         style={{
           background: "linear-gradient(180deg, rgba(25, 32, 56, 0.95) 0%, rgba(21, 27, 48, 0.98) 100%)",
           borderBottom: "1px solid rgba(59, 77, 122, 0.4)",
           padding: "48px 24px 36px",
-          position: "relative"
+          position: "relative",
         }}
       >
         <div style={{ maxWidth: 840, margin: "0 auto" }}>
@@ -226,7 +212,7 @@ export default function AssessmentPage({ params }: { params: Promise<{ assessmen
               padding: "6px 14px",
               borderRadius: 999,
               backgroundColor: "rgba(14, 165, 233, 0.1)",
-              border: "1px solid rgba(14, 165, 233, 0.25)"
+              border: "1px solid rgba(14, 165, 233, 0.25)",
             }}
           >
             ← Back to Assessments
@@ -239,7 +225,7 @@ export default function AssessmentPage({ params }: { params: Promise<{ assessmen
                 borderRadius: 999,
                 padding: "4px 14px",
                 fontSize: 12,
-                fontWeight: 800
+                fontWeight: 800,
               }}
             >
               Passing Score: {assessment.passingScore}%
@@ -257,11 +243,13 @@ export default function AssessmentPage({ params }: { params: Promise<{ assessmen
         </div>
       </div>
 
-      {/* Main Container */}
       <div style={{ maxWidth: 840, margin: "0 auto", padding: "40px 24px 0" }}>
         <Quiz
           assessment={assessment}
-          onComplete={(score, passed, review) => setResult({ score, passed, review })}
+          onComplete={(score, passed, review) => {
+            const certCode = `SB-${assessment.id.toUpperCase()}-${Date.now().toString(36).slice(-6).toUpperCase()}`;
+            setResult({ score, passed, review, certCode });
+          }}
         />
       </div>
     </div>

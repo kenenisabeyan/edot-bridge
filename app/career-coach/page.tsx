@@ -131,6 +131,7 @@ export default function CareerCoachPage() {
   const [loading, setLoading] = useState(false);
   const [activeMode, setActiveMode] = useState<"general" | "interview" | "roadmap">("general");
   const chatEndRef = useRef<HTMLDivElement>(null);
+  const msgCounterRef = useRef(1);
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -140,8 +141,9 @@ export default function CareerCoachPage() {
     const query = (textToSend || input).trim();
     if (!query || loading) return;
 
+    const userMsgId = `user-${msgCounterRef.current++}`;
     const userMessage: Message = {
-      id: Date.now().toString(),
+      id: userMsgId,
       role: "user",
       content: query,
       timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
@@ -157,11 +159,11 @@ export default function CareerCoachPage() {
 
       if (q.includes("react") || q.includes("assessment") || q.includes("exam") || q.includes("score")) {
         responseData = mockResponses.react;
-      } else if (q.includes("interview") || q.includes("question") || q.includes("techcorp")) {
+      } else if (activeMode === "interview" || q.includes("interview") || q.includes("question") || q.includes("techcorp")) {
         responseData = mockResponses.interview;
       } else if (q.includes("salary") || q.includes("money") || q.includes("rate") || q.includes("etb") || q.includes("compensation")) {
         responseData = mockResponses.salary;
-      } else {
+      } else if (activeMode !== "roadmap") {
         responseData = {
           reply: `That is an excellent career goal. In modern engineering, building verifiable proof of work is what sets top candidates apart.
 
@@ -178,8 +180,9 @@ What specific skill or role would you like to master first?`,
         };
       }
 
+      const botMsgId = `assistant-${msgCounterRef.current++}`;
       const botMessage: Message = {
-        id: (Date.now() + 1).toString(),
+        id: botMsgId,
         role: "assistant",
         content: responseData.reply,
         timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
@@ -216,14 +219,14 @@ What specific skill or role would you like to master first?`,
 
             {/* Mode Switcher */}
             <div className="flex gap-1.5 p-1.5 rounded-2xl bg-[#151B30] border border-[#3B4D7A] shadow-inner self-start sm:self-auto">
-              {[
+              {([
                 { id: "general", label: "Advisor" },
                 { id: "interview", label: "Interview" },
                 { id: "roadmap", label: "Roadmap" }
-              ].map(mode => (
+              ] as const).map(mode => (
                 <button
                   key={mode.id}
-                  onClick={() => setActiveMode(mode.id as any)}
+                  onClick={() => setActiveMode(mode.id)}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     activeMode === mode.id
                       ? "bg-[#F59E0B] text-[#151B30] font-black shadow-sm"

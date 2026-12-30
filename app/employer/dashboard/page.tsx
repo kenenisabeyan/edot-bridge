@@ -182,7 +182,7 @@ export default function EmployerDashboardPage() {
                 }}
               >
                 <p style={{ color: "#FFFFFF", fontSize: 18, fontWeight: 800 }}>No jobs posted yet.</p>
-                <p style={{ color: "#F1F4F9", opacity: 0.75, fontSize: 14 }}>Click "Post a Job" to get started.</p>
+                <p style={{ color: "#F1F4F9", opacity: 0.75, fontSize: 14 }}>Click &ldquo;Post a Job&rdquo; to get started.</p>
               </div>
             )}
           </div>

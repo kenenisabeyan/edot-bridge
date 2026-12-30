@@ -4,27 +4,10 @@ import { notFound } from "next/navigation";
 import { mockCourses } from "@/lib/mock-data/courses";
 import { VideoLesson } from "@/components/courses/VideoLesson";
 import { TranslationButton } from "@/components/courses/TranslationButton";
+import { useLocalStorage } from "@/hooks/useLocalStorage";
 import Link from "next/link";
 
-export default function LessonPage({
-  params,
-}: {
-  params: Promise<{ courseId: string; lessonId: string }>;
-}) {
-  const { courseId, lessonId } = use(params);
-
-  const course = mockCourses.find((c) => c.id === courseId);
-  if (!course) return notFound();
-
-  const lessonIndex = course.lessons.findIndex((l) => l.id === lessonId);
-  if (lessonIndex === -1) return notFound();
-  const lesson = course.lessons[lessonIndex];
-  const prevLesson = course.lessons[lessonIndex - 1];
-  const nextLesson = course.lessons[lessonIndex + 1];
-
-  // Interactive Code Playground State
-  const [code, setCode] = useState(
-`// Interactive Lesson Playground
+const DEFAULT_PLAYGROUND_CODE = `// Interactive Lesson Playground
 // Try modifying the component below:
 function WelcomeGreeting({ name }) {
   return (
@@ -35,23 +18,50 @@ function WelcomeGreeting({ name }) {
   );
 }
 
-console.log("Component initialized successfully!");`
-  );
+console.log("Component initialized successfully!");`;
+
+export default function LessonPage({
+  params,
+}: {
+  params: Promise<{ courseId: string; lessonId: string }>;
+}) {
+  const { courseId, lessonId } = use(params);
+
+  const [code, setCode] = useState(DEFAULT_PLAYGROUND_CODE);
   const [consoleOutput, setConsoleOutput] = useState<string>("Ready to execute code.");
-  const [completed, setCompleted] = useState(false);
+  const [completedLessons, setCompletedLessons] = useLocalStorage<string[]>(
+    "skillbridge_completed_lessons",
+    []
+  );
+
+  const course = mockCourses.find((c) => c.id === courseId);
+  if (!course) return notFound();
+
+  const lessonIndex = course.lessons.findIndex((l) => l.id === lessonId);
+  if (lessonIndex === -1) return notFound();
+  const lesson = course.lessons[lessonIndex];
+  const prevLesson = course.lessons[lessonIndex - 1];
+  const nextLesson = course.lessons[lessonIndex + 1];
+
+  const lessonKey = `${courseId}:${lessonId}`;
+  const completed = completedLessons.includes(lessonKey);
+
+  const toggleCompleted = () => {
+    setCompletedLessons((prev) =>
+      prev.includes(lessonKey)
+        ? prev.filter((item) => item !== lessonKey)
+        : [...prev, lessonKey]
+    );
+  };
 
   const runCode = () => {
     try {
       const logs: string[] = [];
-      const customConsole = {
-        log: (...args: any[]) => logs.push(args.map(a => typeof a === "object" ? JSON.stringify(a) : String(a)).join(" "))
-      };
-      // Evaluate safe string logs
       logs.push("Executing playground script...");
       if (code.includes("console.log")) {
         const matches = code.match(/console\.log\((.*?)\)/g);
         if (matches) {
-          matches.forEach(m => {
+          matches.forEach((m) => {
             const inner = m.replace("console.log(", "").replace(")", "").replace(/['"]/g, "");
             logs.push(`> ${inner}`);
           });
@@ -59,8 +69,9 @@ console.log("Component initialized successfully!");`
       }
       logs.push("✓ Execution complete (0 errors).");
       setConsoleOutput(logs.join("\n"));
-    } catch (e: any) {
-      setConsoleOutput(`Error: ${e.message}`);
+    } catch (e: unknown) {
+      const message = e instanceof Error ? e.message : "Unknown execution error";
+      setConsoleOutput(`Error: ${message}`);
     }
   };
 
@@ -119,7 +130,7 @@ console.log("Component initialized successfully!");`
               Lesson {lessonIndex + 1} of {course.lessons.length}
             </span>
             <button
-              onClick={() => setCompleted(!completed)}
+              onClick={toggleCompleted}
               style={{
                 backgroundColor: completed ? "#0EA5E9" : "#F59E0B",
                 color: "#151B30",

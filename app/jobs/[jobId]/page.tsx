@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { mockJobs } from "@/lib/mock-data/jobs";
+import { OneClickApplyButton } from "@/components/jobs/OneClickApplyButton";
 
 export default async function JobDetailPage({ params }: { params: Promise<{ jobId: string }> }) {
   const { jobId } = await params;
@@ -204,22 +205,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ jobI
           </div>
 
           {/* Action CTA */}
-          <button
-            className="btn-amber-cta"
-            style={{
-              width: "100%",
-              padding: "18px 28px",
-              fontSize: 16,
-              fontWeight: 800,
-              cursor: "pointer",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 10
-            }}
-          >
-            <span>⚡</span> One-Click Apply with SkillBridge Portfolio
-          </button>
+          <OneClickApplyButton jobId={job.id} jobTitle={job.title} company={job.company} />
         </div>
 
         {/* Back Link */}

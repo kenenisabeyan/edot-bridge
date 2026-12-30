@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 
 interface CommandItem {
   id: string;
@@ -48,8 +47,8 @@ const commandItems: CommandItem[] = [
     id: "a1",
     category: "Assessments",
     title: "React Fundamentals Assessment",
-    subtitle: "Earn verified digital credential (Passing: 80%)",
-    href: "/assessments/a1",
+    subtitle: "Earn verified digital credential (Passing: 70%)",
+    href: "/assessments/assess-1",
     icon: "🏆",
     badge: "Certified"
   },
@@ -138,9 +137,8 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
 
   useEffect(() => {
     if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 50);
-      setQuery("");
-      setSelectedIndex(0);
+      const timer = setTimeout(() => inputRef.current?.focus(), 50);
+      return () => clearTimeout(timer);
     }
   }, [isOpen]);
 
@@ -153,7 +151,15 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
     );
   });
 
+  const handleClose = () => {
+    setQuery("");
+    setSelectedIndex(0);
+    onClose();
+  };
+
   const handleSelect = (item: CommandItem) => {
+    setQuery("");
+    setSelectedIndex(0);
     onClose();
     router.push(item.href);
   };
@@ -170,7 +176,7 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
       handleSelect(filteredItems[selectedIndex]);
     } else if (e.key === "Escape") {
       e.preventDefault();
-      onClose();
+      handleClose();
     }
   };
 
@@ -190,7 +196,7 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
         justifyContent: "center",
         padding: "80px 16px 24px"
       }}
-      onClick={onClose}
+      onClick={handleClose}
     >
       <div
         className="luxury-box"

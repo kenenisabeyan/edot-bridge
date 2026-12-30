@@ -136,7 +136,7 @@ export function InteractiveTranslationDemo() {
               <code>
                 <span className="text-[#0EA5E9]">{activeSnippet.codeComment}</span>{"\n"}
                 <span className="text-[#F59E0B]">const</span> [count, setCount] = <span className="text-[#F59E0B]">useState</span>(0);{"\n\n"}
-                <span className="text-[#3B4D7A]">// Native event handler</span>{"\n"}
+                <span className="text-[#3B4D7A]">{"// Native event handler"}</span>{"\n"}
                 <span className="text-[#0EA5E9]">function</span> <span className="text-white">increment</span>() &#123;{"\n"}
                 {"  "}setCount((prev) =&gt; prev + 1);{"\n"}
                 &#125;{"\n\n"}

@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function AboutPage() {
   return (
     <div className="bg-[#151B30] min-h-screen text-[#F1F4F9]">
@@ -91,12 +93,12 @@ export default function AboutPage() {
         <div className="container mx-auto max-w-2xl">
           <h2 className="text-3xl font-black text-white mb-4">Ready to start your journey?</h2>
           <p className="text-[#F1F4F9]/80 font-medium mb-8">Join thousands of learners bridging their skills to high-paying employment.</p>
-          <a
+          <Link
             href="/courses"
             className="btn-amber-cta inline-flex items-center px-8 py-4 rounded-xl text-sm font-black shadow-lg"
           >
             Explore Courses & Curricula →
-          </a>
+          </Link>
         </div>
       </section>
     </div>

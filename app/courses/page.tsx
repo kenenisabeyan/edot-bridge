@@ -1,14 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { CourseCard } from "@/components/courses/CourseCard";
-
-interface Course {
-  id: string;
-  title: string;
-  description: string;
-  thumbnail: string;
-  lessons: any[];
-}
+import type { Course } from "@/lib/mock-data/courses";
 
 const categories = ["All", "Frontend", "Full-Stack", "Backend & APIs", "Data & AI", "Mobile"];
 

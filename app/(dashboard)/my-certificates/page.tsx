@@ -1,16 +1,7 @@
 "use client";
 import { useState } from "react";
-import { mockCertificates } from "@/lib/mock-data/certificates";
+import { mockCertificates, type Certificate } from "@/lib/mock-data/certificates";
 import Link from "next/link";
-
-interface Certificate {
-  id: string;
-  userId: string;
-  skillName: string;
-  score: number;
-  issueDate: string;
-  verificationId: string;
-}
 
 export default function MyCertificatesPage() {
   const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
@@ -91,7 +82,7 @@ export default function MyCertificatesPage() {
                     </span>
                     <span className="text-xs text-white/30">•</span>
                     <span className="text-xs text-[#F1F4F9]/70 font-semibold">
-                      Issued: {cert.issueDate}
+                      Issued: {cert.issuedAt}
                     </span>
                   </div>
                   <p className="text-xs text-[#F1F4F9]/60 font-semibold mt-1 font-mono">
@@ -268,7 +259,7 @@ export default function MyCertificatesPage() {
                     {selectedCert.verificationId}
                   </p>
                   <p style={{ color: "#F1F4F9", fontSize: 12, margin: 0, opacity: 0.7 }}>
-                    Issued on {selectedCert.issueDate}
+                    Issued on {selectedCert.issuedAt}
                   </p>
                 </div>
               </div>

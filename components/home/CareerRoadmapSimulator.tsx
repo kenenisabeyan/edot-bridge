@@ -153,7 +153,7 @@ export function CareerRoadmapSimulator() {
               🛡️ Guaranteed Placement Pathway
             </p>
             <p className="text-xs text-white leading-relaxed font-medium">
-              Achieve 90%+ on this path's proctored assessments to unlock direct recruiter intro calls without resume filtering.
+              Achieve 90%+ on this path&apos;s proctored assessments to unlock direct recruiter intro calls without resume filtering.
             </p>
           </div>
         </div>

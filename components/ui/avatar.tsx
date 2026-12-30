@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 
 export function Avatar({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
@@ -11,7 +12,7 @@ export function Avatar({ children, className = "" }: { children: React.ReactNode
 }
 
 export function AvatarImage({ src, alt = "" }: { src: string; alt?: string }) {
-  return <img src={src} alt={alt} className="aspect-square h-full w-full object-cover" />;
+  return <Image src={src} alt={alt} width={40} height={40} unoptimized className="aspect-square h-full w-full object-cover" />;
 }
 
 export function AvatarFallback({ children, className = "" }: { children: React.ReactNode; className?: string }) {

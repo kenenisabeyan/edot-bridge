@@ -180,7 +180,7 @@ export default function Home() {
 
           {/* Subheading */}
           <p className="text-base sm:text-xl text-[#F1F4F9]/85 max-w-3xl mx-auto mb-10 leading-relaxed font-medium">
-            The world's first AI-powered multilingual EdTech ecosystem. Access industry curriculum translated in real time, build proven projects in your browser, earn cryptographic certificates, and match directly with top hiring companies.
+            The world&apos;s first AI-powered multilingual EdTech ecosystem. Access industry curriculum translated in real time, build proven projects in your browser, earn cryptographic certificates, and match directly with top hiring companies.
           </p>
 
           {/* Action CTAs */}
@@ -266,7 +266,7 @@ export default function Home() {
 
                   <pre className="font-mono-code text-xs sm:text-sm text-[#F1F4F9] leading-relaxed overflow-x-auto py-2">
                     <span className="text-[#0EA5E9]">{currentDemo.codeComment}</span>{"\n"}
-                    <span className="text-[#F59E0B]">import</span> {"{ useState }"} <span className="text-[#F59E0B]">from</span> <span className="text-[#10B981]">"react"</span>;{"\n\n"}
+                    <span className="text-[#F59E0B]">import</span> {"{ useState }"} <span className="text-[#F59E0B]">from</span> <span className="text-[#10B981]">&quot;react&quot;</span>;{"\n\n"}
                     {currentDemo.codeSnippet}
                   </pre>
                 </div>

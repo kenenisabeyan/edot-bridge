@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import Link from "next/link";
 
 const availableSkillTags = [
   "React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS",
@@ -27,7 +26,6 @@ export default function ResumeBuilderPage() {
   });
 
   const [activeTheme, setActiveTheme] = useState<"navy" | "minimal" | "slate">("navy");
-  const [copied, setCopied] = useState(false);
 
   const addSkill = (skill: string) => {
     if (!form.skills.includes(skill)) {
@@ -408,14 +406,14 @@ export default function ResumeBuilderPage() {
                 Print Preview Palette:
               </span>
               <div style={{ display: "flex", gap: 8 }}>
-                {[
+                {([
                   { id: "navy", label: "Midnight Navy" },
                   { id: "slate", label: "Slate Accent" },
                   { id: "minimal", label: "Clean Minimal" }
-                ].map(th => (
+                ] as const).map(th => (
                   <button
                     key={th.id}
-                    onClick={() => setActiveTheme(th.id as any)}
+                    onClick={() => setActiveTheme(th.id)}
                     style={{
                       backgroundColor: activeTheme === th.id ? "#0EA5E9" : "#151B30",
                       color: activeTheme === th.id ? "#151B30" : "#F1F4F9",

@@ -98,12 +98,13 @@ export function SelectContent({ className, children, ...props }: React.HTMLAttri
 export function SelectItem({ className, value, children, ...props }: { value: string } & React.HTMLAttributes<HTMLDivElement>) {
   const context = React.useContext(SelectContext);
   const selected = context.value === value;
+  const registerLabel = context.registerLabel;
 
   React.useEffect(() => {
-    if (context.registerLabel && typeof children === "string") {
-      context.registerLabel(value, children);
+    if (registerLabel && typeof children === "string") {
+      registerLabel(value, children);
     }
-  }, [value, children, context.registerLabel]);
+  }, [value, children, registerLabel]);
 
   const handleClick = () => {
     if (context.onValueChange) {

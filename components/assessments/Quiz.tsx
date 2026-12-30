@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Assessment } from "@/lib/mock-data/assessments";
 
@@ -14,10 +14,41 @@ export function Quiz({ assessment, onComplete }: QuizProps) {
   const [submitted, setSubmitted] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(300); // 5 min timer
 
+  const question = assessment.questions[currentQuestion];
+  const isLast = currentQuestion === assessment.questions.length - 1;
+  const progress = ((currentQuestion + 1) / assessment.questions.length) * 100;
+
+  const handleSubmit = useCallback(() => {
+    let totalPoints = 0;
+    let earnedPoints = 0;
+    const reviewData: { question: string; chosen: string; correct: string; isCorrect: boolean }[] = [];
+
+    assessment.questions.forEach((q) => {
+      totalPoints += q.points;
+      const userAnswer = answers[q.id] || "No answer selected";
+      const correctOption = q.options.find((opt) => opt.isCorrect);
+      const isCorrect = correctOption ? userAnswer === correctOption.text : false;
+      if (isCorrect) {
+        earnedPoints += q.points;
+      }
+      reviewData.push({
+        question: q.text,
+        chosen: userAnswer,
+        correct: correctOption?.text || "",
+        isCorrect,
+      });
+    });
+
+    const score = totalPoints > 0 ? Math.round((earnedPoints / totalPoints) * 100) : 0;
+    const passed = score >= assessment.passingScore;
+    setSubmitted(true);
+    onComplete(score, passed, reviewData);
+  }, [answers, assessment.passingScore, assessment.questions, onComplete]);
+
   useEffect(() => {
     if (submitted) return;
     const interval = setInterval(() => {
-      setSecondsLeft(prev => {
+      setSecondsLeft((prev) => {
         if (prev <= 1) {
           clearInterval(interval);
           handleSubmit();
@@ -27,41 +58,10 @@ export function Quiz({ assessment, onComplete }: QuizProps) {
       });
     }, 1000);
     return () => clearInterval(interval);
-  }, [submitted, answers, currentQuestion]);
-
-  const question = assessment.questions[currentQuestion];
-  const isLast = currentQuestion === assessment.questions.length - 1;
-  const progress = ((currentQuestion + 1) / assessment.questions.length) * 100;
+  }, [submitted, handleSubmit]);
 
   const handleAnswer = (value: string) => {
     setAnswers({ ...answers, [question.id]: value });
-  };
-
-  const handleSubmit = () => {
-    let totalPoints = 0;
-    let earnedPoints = 0;
-    const reviewData: { question: string; chosen: string; correct: string; isCorrect: boolean }[] = [];
-
-    assessment.questions.forEach(q => {
-      totalPoints += q.points;
-      const userAnswer = answers[q.id] || "No answer selected";
-      const correctOption = q.options.find(opt => opt.isCorrect);
-      const isCorrect = correctOption ? userAnswer === correctOption.text : false;
-      if (isCorrect) {
-        earnedPoints += q.points;
-      }
-      reviewData.push({
-        question: q.text,
-        chosen: userAnswer,
-        correct: correctOption?.text || "",
-        isCorrect
-      });
-    });
-
-    const score = Math.round((earnedPoints / totalPoints) * 100);
-    const passed = score >= assessment.passingScore;
-    setSubmitted(true);
-    onComplete(score, passed, reviewData);
   };
 
   const handleNext = () => {

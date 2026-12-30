@@ -118,7 +118,7 @@ export default function DashboardPage() {
               </span>
             </div>
             <div style={{ fontSize: 32, fontWeight: 900, color: "#FFFFFF", marginBottom: 2 }}>
-              {"getValue" in s ? s.getValue(mockCourses) : s.value}
+              {"getValue" in s && s.getValue ? s.getValue(mockCourses) : s.value}
             </div>
             <div style={{ fontSize: 12, color: "#F1F4F9", opacity: 0.75, marginBottom: 14 }}>{s.sub}</div>
             <Link href={s.href} style={{ fontSize: 12, fontWeight: 800, color: s.color, textDecoration: "none" }}>

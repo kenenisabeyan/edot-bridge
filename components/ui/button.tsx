@@ -25,7 +25,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const classes = `${baseStyles} ${variants[variant]} ${sizes[size]} ${className || ""}`;
 
     if (asChild && React.isValidElement(props.children)) {
-      const child = props.children as React.ReactElement<any>;
+      const child = props.children as React.ReactElement<{ className?: string; children?: React.ReactNode } & Record<string, unknown>>;
       return React.cloneElement(child, {
         className: `${classes} ${child.props.className || ""}`,
         ref,

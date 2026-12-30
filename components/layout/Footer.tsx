@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FooterDispatchForm } from "./FooterDispatchForm";
 
 const footerLinks = {
   Platform: [
@@ -63,18 +64,7 @@ export default function Footer() {
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
-              <input
-                type="email"
-                placeholder="Enter your developer email..."
-                className="nested-box px-4 py-3.5 text-xs text-white placeholder:text-[#F1F4F9]/40 outline-none w-full sm:w-72 border-[#3B4D7A]/70 focus:border-[#0EA5E9] transition-all"
-              />
-              <button
-                className="btn-amber-cta px-6 py-3.5 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer shadow-lg"
-              >
-                Join 12,000+ Learners →
-              </button>
-            </div>
+            <FooterDispatchForm />
           </div>
         </div>
 
@@ -158,7 +148,7 @@ export default function Footer() {
               All Systems Operational (99.98% Uptime)
             </span>
             <span className="hidden sm:inline-flex text-[#F1F4F9]/50 font-mono">
-              // low-bandwidth edge network active
+              {"// low-bandwidth edge network active"}
             </span>
           </div>
 
