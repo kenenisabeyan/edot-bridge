@@ -139,7 +139,7 @@ function CourseTrackArtwork({ course }: { course: Course }) {
       )}
 
       <div className="relative z-10 flex items-center justify-between">
-        <span className="inline-flex items-center gap-1.5 rounded-md border border-[#3B4D7A] bg-[#192038]/90 px-2.5 py-1 text-[11px] font-semibold tracking-wider text-[#0EA5E9]">
+        <span className="inline-flex items-center gap-1.5 rounded-md border border-[#3B4D7A]/35 bg-[#12182B]/90 px-2.5 py-1 text-[11px] font-semibold tracking-wider text-[#0EA5E9]">
           {isPython ? (
             <IconCpu className="h-3.5 w-3.5" />
           ) : isJs ? (

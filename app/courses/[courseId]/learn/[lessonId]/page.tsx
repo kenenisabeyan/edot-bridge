@@ -74,7 +74,7 @@ export default function LessonPlayerPage({
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Top IDE Control Bar */}
-      <div className="luxury-box mb-8 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-8 flex flex-col gap-4 border-b border-[#3B4D7A]/24 pb-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-col gap-1.5">
           <Link
             href={`/courses/${course.id}`}
@@ -84,12 +84,12 @@ export default function LessonPlayerPage({
             {course.title}
           </Link>
           <div className="flex flex-wrap items-center gap-3">
-            <span className="rounded-md border border-[#3B4D7A] bg-[#151B30] px-2.5 py-0.5 text-xs font-bold tabular-nums text-[#0EA5E9]">
-              Module {String(currentIndex + 1).padStart(2, "0")} /{" "}
+            <span className="rounded border border-[#3B4D7A]/32 bg-[#12182B] px-2.5 py-0.5 font-mono text-xs font-bold tabular-nums text-[#0EA5E9]">
+              Module {String(currentIndex + 1).padStart(2, "0")}/
               {String(course.lessons.length).padStart(2, "0")}
             </span>
-            <h1 className="text-xl font-bold text-white sm:text-2xl">{lesson.title}</h1>
-            <span className="inline-flex items-center gap-1 text-xs text-[#F1F4F9]/60">
+            <h1 className="sb-page-title text-xl sm:text-2xl">{lesson.title}</h1>
+            <span className="inline-flex items-center gap-1 text-xs text-[#F1F4F9]/55">
               <IconClock className="h-3.5 w-3.5 text-[#0EA5E9]" />
               {lesson.durationMinutes} min
             </span>
@@ -97,23 +97,25 @@ export default function LessonPlayerPage({
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="hidden items-center gap-2.5 rounded-lg border border-[#3B4D7A]/70 bg-[#151B30] px-3.5 py-2 sm:flex">
-            <span className="text-xs text-[#F1F4F9]/70">Track Progress</span>
-            <div className="h-2 w-24 overflow-hidden rounded-full bg-[#3B4D7A]/50">
+          <div className="hidden items-center gap-2.5 rounded-[10px] border border-[#3B4D7A]/28 bg-[#12182B] px-3.5 py-2 sm:flex">
+            <span className="text-xs text-[#F1F4F9]/65">Progress</span>
+            <div className="h-1.5 w-24 overflow-hidden rounded-full bg-[#192038]">
               <div
                 className="h-full rounded-full bg-[#0EA5E9] transition-all"
                 style={{ width: `${trackProgress}%` }}
               />
             </div>
-            <span className="text-xs font-bold tabular-nums text-white">{trackProgress}%</span>
+            <span className="font-mono text-xs font-bold tabular-nums text-white">
+              {trackProgress}%
+            </span>
           </div>
 
           <button
             type="button"
             onClick={toggleCompletion}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ${
+            className={`h-10 px-4 text-xs ${
               isCompleted
-                ? "border border-[#0EA5E9] bg-[#0EA5E9]/15 text-[#0EA5E9]"
+                ? "btn-cyan-outline border-[#0EA5E9]/70 text-[#0EA5E9]"
                 : "btn-amber-cta"
             }`}
           >
@@ -137,24 +139,24 @@ export default function LessonPlayerPage({
           />
 
           {/* Lesson Conceptual Brief + Takeaways */}
-          <article className="luxury-box p-6 sm:p-8">
-            <div className="mb-4 flex items-center gap-2 border-b border-[#3B4D7A]/60 pb-3 text-xs font-semibold uppercase tracking-wider text-[#0EA5E9]">
+          <article className="sb-panel p-6 sm:p-7">
+            <div className="mb-4 flex items-center gap-2 border-b border-[#3B4D7A]/22 pb-3 text-xs font-semibold uppercase tracking-wider text-[#0EA5E9]">
               <IconBookOpen className="h-4 w-4" />
               {ui.lesson.conceptsTitle}
             </div>
 
-            <p className="text-base leading-relaxed text-[#F1F4F9]">{activeContent}</p>
+            <p className="text-base leading-relaxed text-[#F1F4F9]/90">{activeContent}</p>
 
             {/* Key Architectural Takeaways */}
-            <div className="mt-6 space-y-2 border-t border-[#3B4D7A]/60 pt-5">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#F1F4F9]/65">
+            <div className="mt-6 space-y-2 border-t border-[#3B4D7A]/22 pt-5">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
                 Engineering Takeaways
               </div>
               <ul className="space-y-2">
                 {lesson.keyTakeaways.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2.5 text-sm leading-relaxed text-[#F1F4F9]/85"
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-[#F1F4F9]/80"
                   >
                     <IconCheck className="mt-1 h-3.5 w-3.5 shrink-0 text-[#0EA5E9]" />
                     <span>{item}</span>
@@ -164,8 +166,8 @@ export default function LessonPlayerPage({
             </div>
 
             {/* Syntax Pattern Example */}
-            <div className="mt-6 rounded-xl border border-[#3B4D7A] bg-[#151B30] p-4">
-              <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-[#F1F4F9]/80">
+            <div className="sb-well mt-6 p-4">
+              <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-[#F1F4F9]/75">
                 <IconCode className="h-4 w-4 text-[#F59E0B]" />
                 Reference Pattern
               </div>
@@ -191,7 +193,7 @@ export default function LessonPlayerPage({
             {prevLesson ? (
               <Link
                 href={`/courses/${course.id}/learn/${prevLesson.id}`}
-                className="btn-cyan-outline inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
+                className="btn-cyan-outline h-10 px-4 text-xs"
               >
                 <IconArrowLeft className="h-4 w-4" />
                 Previous: {prevLesson.title}
@@ -203,7 +205,7 @@ export default function LessonPlayerPage({
             {nextLesson ? (
               <Link
                 href={`/courses/${course.id}/learn/${nextLesson.id}`}
-                className="btn-amber-cta inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
+                className="btn-amber-cta h-10 px-5 text-xs"
               >
                 Next: {nextLesson.title}
                 <IconArrowRight className="h-4 w-4" />
@@ -211,7 +213,7 @@ export default function LessonPlayerPage({
             ) : (
               <Link
                 href={`/assessments/${course.assessmentId}`}
-                className="btn-amber-cta inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
+                className="btn-amber-cta h-10 px-5 text-xs"
               >
                 Sit Track Exam &amp; Mint Certificate
                 <IconAward className="h-4 w-4" />
@@ -222,17 +224,17 @@ export default function LessonPlayerPage({
 
         {/* Sticky Module Outline Sidebar */}
         <aside className="lg:col-span-4">
-          <div className="luxury-box sticky top-24 p-6">
-            <div className="flex items-center justify-between border-b border-[#3B4D7A]/60 pb-3.5">
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-white">
+          <div className="sb-workbench sticky top-24">
+            <div className="flex items-center justify-between border-b border-[#3B4D7A]/24 bg-[#12182B] px-5 py-4">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-white">
                 Module Outline
               </h2>
-              <span className="text-xs font-medium tabular-nums text-[#0EA5E9]">
+              <span className="font-mono text-xs font-semibold tabular-nums text-[#0EA5E9]">
                 {completedInTrack}/{course.lessons.length} Done
               </span>
             </div>
 
-            <nav className="mt-4 space-y-2">
+            <nav className="divide-y divide-[#3B4D7A]/20">
               {course.lessons.map((item, idx) => {
                 const active = item.id === lesson.id;
                 const done = completedLessons.includes(`${course.id}:${item.id}`);
@@ -240,49 +242,49 @@ export default function LessonPlayerPage({
                   <Link
                     key={item.id}
                     href={`/courses/${course.id}/learn/${item.id}`}
-                    className={`flex items-center justify-between gap-3 rounded-xl border p-3.5 transition-colors ${
+                    className={`flex items-center justify-between gap-3 px-5 py-3.5 transition-colors ${
                       active
-                        ? "border-[#0EA5E9] bg-[#0EA5E9]/10 text-white"
-                        : "border-[#3B4D7A]/60 bg-[#151B30]/75 text-[#F1F4F9]/80 hover:border-[#0EA5E9]/60 hover:text-white"
+                        ? "border-l-2 border-[#0EA5E9] bg-[#192038] text-white"
+                        : "text-[#F1F4F9]/75 hover:bg-[#161D33] hover:text-white"
                     }`}
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <span
-                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-xs font-bold tabular-nums ${
+                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded font-mono text-[11px] font-bold tabular-nums ${
                           done
                             ? "bg-[#0EA5E9] text-[#151B30]"
                             : active
-                              ? "border border-[#0EA5E9] text-[#0EA5E9]"
-                              : "border border-[#3B4D7A] text-[#F1F4F9]/65"
+                              ? "border border-[#0EA5E9]/70 text-[#0EA5E9]"
+                              : "border border-[#3B4D7A]/35 text-[#F1F4F9]/60"
                         }`}
                       >
                         {done ? <IconCheck className="h-3.5 w-3.5" /> : idx + 1}
                       </span>
                       <div className="min-w-0">
                         <div className="truncate text-sm font-medium">{item.title}</div>
-                        <div className="text-[11px] text-[#F1F4F9]/55">
+                        <div className="text-[11px] text-[#F1F4F9]/50">
                           {item.durationMinutes} min · Browser Lab
                         </div>
                       </div>
                     </div>
 
                     {item.videoUrl && (
-                      <IconPlay className="h-3.5 w-3.5 shrink-0 text-[#F1F4F9]/55" />
+                      <IconPlay className="h-3.5 w-3.5 shrink-0 text-[#F1F4F9]/50" />
                     )}
                   </Link>
                 );
               })}
             </nav>
 
-            <div className="mt-6 border-t border-[#3B4D7A]/60 pt-4">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/60">
+            <div className="border-t border-[#3B4D7A]/24 bg-[#12182B] p-5">
+              <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#F1F4F9]/55">
                 Skills Verified by Track Exam
               </div>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {course.skillsUnlocked.map((s) => (
                   <span
                     key={s}
-                    className="rounded border border-[#3B4D7A] bg-[#151B30] px-2 py-0.5 text-[11px] font-medium text-[#0EA5E9]"
+                    className="rounded border border-[#3B4D7A]/32 bg-[#161D33] px-2 py-0.5 text-[11px] font-medium text-[#0EA5E9]"
                   >
                     {s}
                   </span>
@@ -290,7 +292,7 @@ export default function LessonPlayerPage({
               </div>
               <Link
                 href={`/assessments/${course.assessmentId}`}
-                className="btn-cyan-outline mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold"
+                className="btn-cyan-outline mt-4 h-9 w-full text-xs"
               >
                 <IconAward className="h-3.5 w-3.5 text-[#F59E0B]" />
                 Go to Track Exam

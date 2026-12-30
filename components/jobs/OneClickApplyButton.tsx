@@ -93,7 +93,7 @@ export function OneClickApplyButton({ jobId, jobTitle, company }: OneClickApplyB
           value={coverLetter}
           onChange={(e) => setCoverLetter(e.target.value)}
           placeholder={`Highlight relevant production work for ${company}...`}
-          className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] p-3 text-xs leading-relaxed text-white placeholder:text-[#F1F4F9]/45 focus:border-[#0EA5E9] focus:outline-none"
+          className="sb-input p-3 text-xs leading-relaxed"
         />
       )}
 
@@ -101,7 +101,7 @@ export function OneClickApplyButton({ jobId, jobTitle, company }: OneClickApplyB
         type="button"
         disabled={submitting}
         onClick={handleSubmit}
-        className="btn-amber-cta flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold disabled:opacity-60"
+        className="btn-amber-cta h-11 w-full disabled:opacity-60"
       >
         <IconSend className="h-4 w-4" />
         {submitting ? "Transmitting Profile..." : "Apply with Verified Profile"}

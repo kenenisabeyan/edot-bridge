@@ -141,13 +141,13 @@ export default function AssessmentDetailPage({
       ) : (
         <div className="space-y-6">
           {/* Score & Credential Summary */}
-          <section className="luxury-box p-7 sm:p-9">
+          <section className="sb-panel p-7 sm:p-8">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-6">
                 <ScoreGaugeRing score={result.score} passed={result.passed} />
                 <div>
                   <span
-                    className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold ${
+                    className={`inline-flex items-center gap-1.5 rounded px-2.5 py-0.5 text-xs font-semibold ${
                       result.passed
                         ? "bg-[#0EA5E9] text-[#151B30]"
                         : "bg-[#F59E0B] text-[#151B30]"
@@ -160,7 +160,7 @@ export default function AssessmentDetailPage({
                       ? "Verified Proficiency Confirmed"
                       : `Requires ${assessment.passingScore}% to Mint Certificate`}
                   </h2>
-                  <p className="mt-1 text-sm text-[#F1F4F9]/75">
+                  <p className="mt-1 text-sm text-[#F1F4F9]/70">
                     {result.passed
                       ? "Your result is recorded in your SkillBridge credential ledger."
                       : "Review missed concepts below and retake cleanly whenever ready."}
@@ -170,11 +170,13 @@ export default function AssessmentDetailPage({
             </div>
 
             {result.verificationId && (
-              <div className="mt-6 flex flex-col gap-4 rounded-xl border border-[#3B4D7A] bg-[#151B30] p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="mt-6 flex flex-col gap-4 border-t border-[#3B4D7A]/22 pt-5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-3">
                   <IconAward className="h-5 w-5 shrink-0 text-[#F59E0B]" />
                   <div>
-                    <div className="text-xs text-[#F1F4F9]/65">Public Verification ID</div>
+                    <div className="text-[11px] uppercase tracking-wider text-[#F1F4F9]/55">
+                      Public Verification ID
+                    </div>
                     <div className="font-mono text-sm font-bold text-white">
                       {result.verificationId}
                     </div>
@@ -183,14 +185,11 @@ export default function AssessmentDetailPage({
                 <div className="flex flex-wrap gap-2.5">
                   <Link
                     href={`/verify/${result.verificationId}`}
-                    className="btn-cyan-outline rounded-lg px-3.5 py-2 text-xs font-semibold"
+                    className="btn-cyan-outline h-9 px-3.5 text-xs"
                   >
                     Inspect Public Record
                   </Link>
-                  <Link
-                    href="/my-certificates"
-                    className="btn-amber-cta inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold"
-                  >
+                  <Link href="/my-certificates" className="btn-amber-cta h-9 px-4 text-xs">
                     View My Certificates
                     <IconArrowRight className="h-3.5 w-3.5" />
                   </Link>
@@ -199,38 +198,35 @@ export default function AssessmentDetailPage({
             )}
 
             {!result.passed && (
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-6 flex flex-wrap gap-3 border-t border-[#3B4D7A]/22 pt-5">
                 <button
                   type="button"
                   onClick={handleRetake}
-                  className="btn-amber-cta inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
+                  className="btn-amber-cta h-10 px-5 text-xs"
                 >
                   Retake Assessment
                   <IconArrowRight className="h-4 w-4" />
                 </button>
-                <Link
-                  href="/courses"
-                  className="btn-cyan-outline inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
-                >
+                <Link href="/courses" className="btn-cyan-outline h-10 px-5 text-xs">
                   Study Curriculum First
                 </Link>
               </div>
             )}
           </section>
 
-          {/* Diagnostic Question Review */}
-          <section className="luxury-box p-7 sm:p-9">
-            <h3 className="border-b border-[#3B4D7A]/60 pb-3.5 text-base font-semibold text-white">
+          {/* Diagnostic Question Review Seam List */}
+          <section className="sb-workbench">
+            <h3 className="border-b border-[#3B4D7A]/24 bg-[#12182B] px-6 py-4 text-sm font-semibold uppercase tracking-wider text-white">
               Question-by-Question Breakdown
             </h3>
-            <div className="mt-4 space-y-3">
+            <div className="divide-y divide-[#3B4D7A]/22">
               {result.review.map((item, idx) => (
                 <div
                   key={item.question}
-                  className="nested-box flex flex-col gap-2 p-4 sm:flex-row sm:items-start sm:justify-between"
+                  className="flex flex-col gap-2 px-6 py-4 sm:flex-row sm:items-start sm:justify-between"
                 >
                   <div className="space-y-1">
-                    <div className="text-xs font-semibold tabular-nums text-[#F1F4F9]/60">
+                    <div className="font-mono text-xs font-semibold tabular-nums text-[#F1F4F9]/55">
                       Item {String(idx + 1).padStart(2, "0")}
                     </div>
                     <div className="text-sm font-medium text-white">{item.question}</div>
@@ -248,7 +244,7 @@ export default function AssessmentDetailPage({
                     </div>
                   </div>
                   <span
-                    className={`inline-flex shrink-0 items-center gap-1 rounded-md px-2.5 py-1 text-xs font-semibold ${
+                    className={`inline-flex shrink-0 items-center gap-1 rounded px-2.5 py-1 text-xs font-semibold ${
                       item.isCorrect
                         ? "border border-[#0EA5E9]/40 bg-[#0EA5E9]/10 text-[#0EA5E9]"
                         : "border border-[#F59E0B]/40 bg-[#F59E0B]/10 text-[#F59E0B]"
@@ -274,14 +270,14 @@ export default function AssessmentDetailPage({
       )}
 
       {!result && existingCert && (
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#3B4D7A] bg-[#192038] px-5 py-3.5 text-xs text-[#F1F4F9]/80">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#3B4D7A]/28 bg-[#12182B] px-5 py-3.5 text-xs text-[#F1F4F9]/75">
           <span>
             Prior passing score on record:{" "}
             <strong className="text-white">{existingCert.score}%</strong> (
             <span className="font-mono text-[#0EA5E9]">{existingCert.verificationId}</span>)
           </span>
           <Link href="/my-certificates" className="font-semibold text-[#0EA5E9] hover:text-white">
-            View Certificate
+            View Certificate →
           </Link>
         </div>
       )}

@@ -25,31 +25,29 @@ export default async function BlogArticlePage({
         Back to Journal
       </Link>
 
-      <header className="luxury-box mt-6 p-7 sm:p-9">
+      <header className="mt-6 border-b border-[#3B4D7A]/24 pb-8">
         <div className="flex flex-wrap items-center gap-3 text-xs">
-          <span className="rounded-md bg-[#0EA5E9] px-2.5 py-1 font-semibold text-[#151B30]">
+          <span className="rounded bg-[#0EA5E9] px-2.5 py-0.5 font-semibold text-[#151B30]">
             {post.category}
           </span>
-          <span className="inline-flex items-center gap-1 text-[#F1F4F9]/70">
+          <span className="inline-flex items-center gap-1 text-[#F1F4F9]/65">
             <IconClock className="h-3.5 w-3.5" />
             {post.readTime}
           </span>
-          <span className="text-[#F1F4F9]/60">
+          <span className="text-[#F1F4F9]/55">
             {post.publishedAt} · {post.author}
           </span>
         </div>
 
-        <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          {post.title}
-        </h1>
-        <p className="mt-3 text-base leading-relaxed text-[#F1F4F9]/85">{post.excerpt}</p>
+        <h1 className="sb-page-title mt-4">{post.title}</h1>
+        <p className="sb-lead mt-3">{post.excerpt}</p>
       </header>
 
-      <div className="luxury-box mt-6 space-y-6 p-7 sm:p-9">
+      <div className="mt-8 space-y-8">
         {post.sections.map((section) => (
           <section key={section.heading}>
-            <h2 className="text-xl font-semibold text-white">{section.heading}</h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-[#F1F4F9]/85 sm:text-base">
+            <h2 className="sb-section-title text-xl">{section.heading}</h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-[#F1F4F9]/82 sm:text-base">
               {section.body}
             </p>
           </section>

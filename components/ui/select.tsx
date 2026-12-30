@@ -65,8 +65,8 @@ export function SelectTrigger({
     <button
       type="button"
       onClick={() => context.setOpen?.(!context.open)}
-      className={`flex h-10 w-full cursor-pointer items-center justify-between rounded-xl border bg-[#151B30] px-3.5 py-2 text-sm text-white transition-colors focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 ${
-        context.open ? "border-[#0EA5E9]" : "border-[#3B4D7A]"
+      className={`flex h-10 w-full cursor-pointer items-center justify-between rounded-[10px] border bg-[#101629] px-3.5 py-2 text-sm text-white transition-colors focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 ${
+        context.open ? "border-[#0EA5E9]/75" : "border-[#3B4D7A]/40"
       } ${className}`}
       {...props}
     >
@@ -113,7 +113,7 @@ export function SelectContent({
 
   return (
     <div
-      className={`absolute z-50 mt-1.5 w-full min-w-[8rem] overflow-hidden rounded-xl border border-[#3B4D7A] bg-[#192038] p-1 shadow-xl ${className}`}
+      className={`absolute z-50 mt-1.5 w-full min-w-[8rem] overflow-hidden rounded-xl border border-[#3B4D7A]/35 bg-[#12182B] p-1 shadow-xl ${className}`}
       {...props}
     >
       {children}

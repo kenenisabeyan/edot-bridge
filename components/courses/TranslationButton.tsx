@@ -82,14 +82,14 @@ export function TranslationButton({
   }
 
   return (
-    <div className="rounded-xl border border-[#3B4D7A] bg-[#151B30] p-4">
+    <div className="sb-panel p-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0EA5E9]">
-          <IconGlobe className="h-4 w-4" />
-          Lesson Localization Switcher
+        <div className="sb-kicker">
+          <IconGlobe className="h-3.5 w-3.5" />
+          <span>Lesson Localization</span>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="sb-segment-bar">
           {LANGUAGES.map((lang) => {
             const active = selectedLang === lang.code;
             return (
@@ -98,10 +98,8 @@ export function TranslationButton({
                 type="button"
                 disabled={loading}
                 onClick={() => handleSelectLanguage(lang.code)}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-60 ${
-                  active
-                    ? "bg-[#0EA5E9] text-[#151B30]"
-                    : "border border-[#3B4D7A] bg-[#192038] text-[#F1F4F9]/85 hover:border-[#0EA5E9]/70 hover:text-white"
+                className={`sb-segment-item disabled:opacity-60 ${
+                  active ? "sb-segment-item-active" : "sb-segment-item-idle"
                 }`}
               >
                 {active && !loading && <IconCheck className="h-3 w-3" />}
@@ -120,7 +118,7 @@ export function TranslationButton({
       )}
 
       {!loading && statusMessage && (
-        <div className="mt-2.5 text-xs text-[#F1F4F9]/70">{statusMessage}</div>
+        <div className="mt-2.5 text-xs text-[#F1F4F9]/65">{statusMessage}</div>
       )}
 
       {errorMessage && (

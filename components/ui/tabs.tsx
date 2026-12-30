@@ -53,7 +53,7 @@ export function TabsList({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={`inline-flex h-11 items-center justify-center rounded-xl border border-[#3B4D7A] bg-[#151B30] p-1 ${className}`}
+      className={`sb-segment-bar ${className}`}
       {...props}
     >
       {children}

@@ -79,28 +79,28 @@ export function Quiz({ assessment, onComplete }: QuizProps) {
   }
 
   return (
-    <div className="luxury-box p-6 sm:p-9">
+    <div className="sb-workbench p-6 sm:p-8">
       {/* Evaluation Status Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#3B4D7A]/60 pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#3B4D7A]/24 pb-5">
         <div className="flex items-center gap-3">
-          <span className="inline-flex items-center gap-1.5 rounded-md border border-[#3B4D7A] bg-[#151B30] px-3 py-1 text-xs font-bold tabular-nums text-[#0EA5E9]">
+          <span className="inline-flex items-center gap-1.5 rounded border border-[#3B4D7A]/32 bg-[#12182B] px-3 py-1 font-mono text-xs font-bold tabular-nums text-[#0EA5E9]">
             <IconTerminal className="h-3.5 w-3.5" />
-            Question {String(currentIndex + 1).padStart(2, "0")} /{" "}
+            Question {String(currentIndex + 1).padStart(2, "0")}/
             {String(assessment.questions.length).padStart(2, "0")}
           </span>
-          <span className="text-xs font-medium text-[#F1F4F9]/65">
+          <span className="text-xs font-medium text-[#F1F4F9]/60">
             {currentQuestion.points} pts · {currentQuestion.type}
           </span>
         </div>
 
-        <div className="inline-flex items-center gap-2 rounded-lg border border-[#3B4D7A]/80 bg-[#151B30] px-3 py-1.5 font-mono text-xs font-semibold tabular-nums text-white">
+        <div className="inline-flex items-center gap-2 rounded-lg border border-[#3B4D7A]/32 bg-[#12182B] px-3 py-1.5 font-mono text-xs font-semibold tabular-nums text-white">
           <IconClock className="h-3.5 w-3.5 text-[#0EA5E9]" />
           {formatSeconds(elapsedSeconds)}
         </div>
       </div>
 
       {/* Deterministic Step Bar */}
-      <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-[#151B30]">
+      <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-[#12182B]">
         <div
           className="h-full rounded-full bg-[#0EA5E9] transition-all duration-300"
           style={{ width: `${progressPct}%` }}
@@ -113,13 +113,13 @@ export function Quiz({ assessment, onComplete }: QuizProps) {
       </h2>
 
       {currentQuestion.codeSnippet && (
-        <pre className="mt-4 overflow-x-auto rounded-xl border border-[#3B4D7A] bg-[#0F1426] p-4 font-mono text-xs leading-relaxed text-[#0EA5E9]">
+        <pre className="mt-4 overflow-x-auto rounded-xl border border-[#3B4D7A]/32 bg-[#0F1426] p-4 font-mono text-xs leading-relaxed text-[#0EA5E9]">
           <code>{currentQuestion.codeSnippet}</code>
         </pre>
       )}
 
       {/* Option Selector */}
-      <div className="mt-6 space-y-3">
+      <div className="mt-6 space-y-2.5">
         {currentQuestion.options.map((opt, idx) => {
           const isSelected = selectedAnswer === opt.text;
           return (
@@ -127,18 +127,18 @@ export function Quiz({ assessment, onComplete }: QuizProps) {
               key={opt.text}
               type="button"
               onClick={() => selectOption(opt.text)}
-              className={`flex w-full items-center justify-between gap-4 rounded-xl border p-4 text-left transition-all ${
+              className={`flex w-full cursor-pointer items-center justify-between gap-4 rounded-[10px] border p-4 text-left transition-colors ${
                 isSelected
-                  ? "border-[#0EA5E9] bg-[#0EA5E9]/12 text-white shadow-[0_0_0_1px_rgba(14,165,233,0.4)]"
-                  : "border-[#3B4D7A] bg-[#151B30] text-[#F1F4F9]/85 hover:border-[#0EA5E9]/60 hover:text-white"
+                  ? "border-[#0EA5E9]/80 bg-[#0EA5E9]/12 text-white"
+                  : "border-[#3B4D7A]/30 bg-[#12182B] text-[#F1F4F9]/85 hover:border-[#0EA5E9]/60 hover:text-white"
               }`}
             >
               <div className="flex items-center gap-3.5">
                 <span
-                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-xs font-bold ${
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md font-mono text-xs font-bold ${
                     isSelected
                       ? "bg-[#0EA5E9] text-[#151B30]"
-                      : "border border-[#3B4D7A] bg-[#192038] text-[#F1F4F9]/75"
+                      : "border border-[#3B4D7A]/35 bg-[#161D33] text-[#F1F4F9]/75"
                   }`}
                 >
                   {OPTION_KEYS[idx] || idx + 1}
@@ -153,12 +153,12 @@ export function Quiz({ assessment, onComplete }: QuizProps) {
       </div>
 
       {/* Pagination Footer */}
-      <div className="mt-8 flex items-center justify-between border-t border-[#3B4D7A]/60 pt-5">
+      <div className="mt-8 flex items-center justify-between border-t border-[#3B4D7A]/24 pt-5">
         <button
           type="button"
           disabled={currentIndex === 0}
           onClick={() => setCurrentIndex((prev) => Math.max(0, prev - 1))}
-          className="btn-cyan-outline rounded-lg px-4 py-2.5 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-40"
+          className="btn-cyan-outline h-9 px-4 text-xs disabled:cursor-not-allowed disabled:opacity-40"
         >
           Previous
         </button>
@@ -167,9 +167,7 @@ export function Quiz({ assessment, onComplete }: QuizProps) {
           type="button"
           disabled={!selectedAnswer}
           onClick={handleNextOrSubmit}
-          className={`${
-            isLast ? "btn-amber-cta" : "bg-[#0EA5E9] text-[#151B30] hover:bg-[#38BDF8]"
-          } inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40`}
+          className={`${isLast ? "btn-amber-cta" : "btn-cyan-solid"} h-10 px-5 text-xs disabled:cursor-not-allowed disabled:opacity-40`}
         >
           {isLast ? "Complete & Grade Evaluation" : "Next Question"}
           <IconArrowRight className="h-4 w-4" />

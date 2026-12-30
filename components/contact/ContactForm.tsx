@@ -28,7 +28,7 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="luxury-box border-[#0EA5E9]/60 p-8 text-center">
+      <div className="sb-panel border-[#0EA5E9]/50 p-8 text-center">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#0EA5E9] text-[#151B30]">
           <IconCheck className="h-6 w-6" />
         </div>

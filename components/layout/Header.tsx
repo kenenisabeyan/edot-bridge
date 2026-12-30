@@ -226,14 +226,14 @@ export default function Header() {
                   <Link
                     href="/login"
                     onClick={() => setMenuOpen(false)}
-                    className="rounded-lg border border-[#3B4D7A] px-3 py-1.5 text-xs font-semibold text-[#F1F4F9]"
+                    className="btn-cyan-outline h-8 px-3 text-xs"
                   >
                     {ui.nav.signIn}
                   </Link>
                   <Link
                     href="/register"
                     onClick={() => setMenuOpen(false)}
-                    className="btn-amber-cta rounded-lg px-4 py-1.5 text-xs font-bold"
+                    className="btn-amber-cta h-8 px-4 text-xs"
                   >
                     {ui.nav.startFree}
                   </Link>
@@ -243,7 +243,7 @@ export default function Header() {
                   <Link
                     href={workspaceHref}
                     onClick={() => setMenuOpen(false)}
-                    className="rounded-lg bg-[#0EA5E9] px-4 py-1.5 text-xs font-bold text-[#151B30]"
+                    className="btn-cyan-solid h-8 px-4 text-xs"
                   >
                     {ui.nav.workspace}
                   </Link>
@@ -253,7 +253,7 @@ export default function Header() {
                       logout();
                       setMenuOpen(false);
                     }}
-                    className="rounded-lg border border-[#3B4D7A] px-3 py-1.5 text-xs font-semibold text-[#F1F4F9]"
+                    className="btn-cyan-outline h-8 px-3 text-xs"
                   >
                     Log out
                   </button>

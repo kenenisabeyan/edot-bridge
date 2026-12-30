@@ -13,7 +13,7 @@ export function TranslationButton({ text }: { text: string }) {
         onTranslated={(val) => setTranslated(val === text ? null : val)}
       />
       {translated && (
-        <div className="rounded-xl border border-[#3B4D7A] bg-[#192038] p-4 text-sm leading-relaxed text-[#F1F4F9]">
+        <div className="sb-panel p-4 text-sm leading-relaxed text-[#F1F4F9]">
           {translated}
         </div>
       )}

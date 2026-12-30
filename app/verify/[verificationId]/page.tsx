@@ -19,14 +19,13 @@ export default async function VerifyDetailPage({
         Verify Another ID
       </Link>
 
-      <header className="mt-5 mb-8">
-        <div className="mb-2 inline-flex items-center gap-2 rounded-md border border-[#3B4D7A] bg-[#192038] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0EA5E9]">
+      <header className="mt-5 mb-8 border-b border-[#3B4D7A]/24 pb-6">
+        <div className="sb-kicker mb-2">
           <IconShieldCheck className="h-3.5 w-3.5" />
-          Registry Inspection
+          <span>Registry Inspection</span>
         </div>
-        <h1 className="text-3xl font-bold tracking-tight text-white">
-          Credential Record{" "}
-          <span className="font-mono text-[#0EA5E9]">{verificationId}</span>
+        <h1 className="sb-page-title">
+          Credential Record <span className="font-mono text-[#0EA5E9]">{verificationId}</span>
         </h1>
       </header>
 

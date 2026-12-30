@@ -33,8 +33,8 @@ export function VideoLesson({ videoUrl, title }: { videoUrl?: string; title?: st
     : videoUrl;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#3B4D7A] bg-[#151B30]">
-      <div className="flex items-center justify-between border-b border-[#3B4D7A]/60 bg-[#192038] px-4 py-2.5">
+    <div className="sb-workbench">
+      <div className="flex items-center justify-between border-b border-[#3B4D7A]/26 bg-[#12182B] px-4 py-2.5">
         <div className="flex items-center gap-2 text-xs font-medium text-[#F1F4F9]/80">
           <span className="h-2 w-2 rounded-full bg-[#0EA5E9]" />
           <span>{title || "Guided Engineering Walkthrough"}</span>
