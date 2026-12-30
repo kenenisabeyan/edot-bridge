@@ -66,17 +66,17 @@ export function InteractiveTranslationDemo() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-[#0EA5E9] mb-1">
+          <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0EA5E9]">
             Neural Curriculum Localization
           </p>
-          <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-            Synchronized code comments & native explanations
+          <h3 className="text-lg font-bold tracking-tight text-white sm:text-xl">
+            Synchronized code comments &amp; native explanations
           </h3>
         </div>
 
-        <div className="nested-box inline-flex flex-wrap gap-1 p-1 self-start sm:self-auto">
+        <div className="sb-segment-bar self-start sm:self-auto">
           {(Object.keys(snippets) as LanguageKey[]).map((key) => {
             const item = snippets[key];
             const isActive = selectedLang === key;
@@ -88,10 +88,8 @@ export function InteractiveTranslationDemo() {
                   setSelectedLang(key);
                   setIsPlaying(false);
                 }}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all inline-flex items-center gap-1.5 cursor-pointer ${
-                  isActive
-                    ? "bg-[#0EA5E9] text-[#151B30] font-bold"
-                    : "text-[#F1F4F9]/75 hover:text-white"
+                className={`sb-segment-item ${
+                  isActive ? "sb-segment-item-active" : "sb-segment-item-idle"
                 }`}
               >
                 <span className="font-mono text-[10px] opacity-75">{item.tag}</span>
@@ -102,26 +100,28 @@ export function InteractiveTranslationDemo() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-6 nested-box p-5 flex flex-col justify-between">
+      {/* Single Framed Split Pane Connected by a Hairline Seam */}
+      <div className="grid grid-cols-1 divide-y divide-[#3B4D7A]/26 rounded-xl border border-[#3B4D7A]/28 bg-[#101629] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+        {/* Left Code Pane */}
+        <div className="flex flex-col justify-between p-5 lg:col-span-6">
           <div>
-            <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#3B4D7A]/40">
-              <div className="flex items-center gap-2 text-xs font-mono text-[#F1F4F9]/80">
+            <div className="mb-4 flex items-center justify-between border-b border-[#3B4D7A]/22 pb-3">
+              <div className="flex items-center gap-2 font-mono text-xs text-[#F1F4F9]/80">
                 <IconTerminal size={14} className="text-[#0EA5E9]" />
                 <span>CounterComponent.tsx</span>
               </div>
-              <span className="px-2 py-0.5 rounded bg-[#0EA5E9]/15 text-[#0EA5E9] text-[10px] font-bold">
+              <span className="font-mono text-[11px] font-semibold text-[#0EA5E9]">
                 React 19
               </span>
             </div>
 
-            <pre className="font-mono-code text-xs sm:text-[13px] text-[#F1F4F9] leading-relaxed overflow-x-auto">
+            <pre className="font-mono-code overflow-x-auto text-xs leading-relaxed text-[#F1F4F9] sm:text-[13px]">
               <code>
                 <span className="text-[#0EA5E9]">{activeSnippet.codeComment}</span>
                 {"\n"}
                 <span className="text-[#F59E0B]">const</span> [count, setCount] ={" "}
                 <span className="text-[#F59E0B]">useState</span>(0);{"\n\n"}
-                <span className="text-[#3B4D7A]">{"// Native event handler"}</span>
+                <span className="text-[#F1F4F9]/45">{"// Native event handler"}</span>
                 {"\n"}
                 <span className="text-[#0EA5E9]">function</span>{" "}
                 <span className="text-white">increment</span>() &#123;{"\n"}
@@ -137,55 +137,58 @@ export function InteractiveTranslationDemo() {
             </pre>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-[#3B4D7A]/35 flex items-center justify-between text-[11px] text-[#F1F4F9]/60">
-            <span>Syntax & AST preserved</span>
-            <span className="inline-flex items-center gap-1 text-[#0EA5E9] font-semibold">
+          <div className="mt-5 flex items-center justify-between border-t border-[#3B4D7A]/22 pt-3 text-[11px] text-[#F1F4F9]/60">
+            <span>Syntax &amp; AST preserved</span>
+            <span className="inline-flex items-center gap-1 font-semibold text-[#0EA5E9]">
               <IconCheck size={12} /> Synced Audio Layer
             </span>
           </div>
         </div>
 
-        <div className="lg:col-span-6 nested-box p-5 flex flex-col justify-between space-y-5">
+        {/* Right Native Explanation Pane */}
+        <div className="flex flex-col justify-between space-y-5 p-5 lg:col-span-6">
           <div>
-            <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#3B4D7A]/40">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0EA5E9] uppercase tracking-wider">
+            <div className="mb-4 flex items-center justify-between border-b border-[#3B4D7A]/22 pb-3">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#0EA5E9]">
                 <IconGlobe size={13} />
                 Localized Explanation
               </span>
-              <span className="text-[11px] font-mono text-[#F1F4F9]/60 tabular-nums">
+              <span className="font-mono text-[11px] tabular-nums text-[#F1F4F9]/55">
                 {activeSnippet.audioDuration} audio
               </span>
             </div>
 
-            <h4 className="text-base font-bold text-white mb-2">{activeSnippet.lessonTitle}</h4>
-            <p className="text-sm text-[#F1F4F9]/80 leading-relaxed mb-4">
+            <h4 className="mb-2 text-base font-semibold text-white">
+              {activeSnippet.lessonTitle}
+            </h4>
+            <p className="mb-4 text-sm leading-relaxed text-[#F1F4F9]/80">
               {activeSnippet.explanation}
             </p>
 
-            <div className="p-3.5 rounded-lg bg-[#151B30] border border-[#3B4D7A]/50 text-xs">
-              <span className="text-[#F59E0B] font-bold uppercase tracking-wider text-[10px] block mb-1">
+            <div className="border-l-2 border-[#F59E0B] pl-3.5 text-xs">
+              <span className="mb-0.5 block text-[10px] font-bold uppercase tracking-wider text-[#F59E0B]">
                 Key Takeaway
               </span>
-              <p className="text-white font-medium">{activeSnippet.keyTakeaway}</p>
+              <p className="font-medium text-white">{activeSnippet.keyTakeaway}</p>
             </div>
           </div>
 
-          <div className="p-3.5 rounded-lg bg-[#151B30] border border-[#3B4D7A]/50 flex items-center justify-between gap-4">
+          <div className="flex items-center justify-between gap-4 border-t border-[#3B4D7A]/22 pt-4">
             <button
               type="button"
               onClick={() => setIsPlaying(!isPlaying)}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#0EA5E9] text-[#151B30] text-xs font-bold hover:brightness-110 transition-all cursor-pointer shrink-0"
+              className="btn-cyan-solid h-9 shrink-0 px-3.5 text-xs"
             >
               <IconPlay size={12} />
               <span>{isPlaying ? "Pause Narration" : "Listen Native Audio"}</span>
             </button>
 
-            <div className="flex-1 flex items-center gap-1 h-6 justify-end" aria-hidden="true">
+            <div className="flex h-6 flex-1 items-center justify-end gap-1" aria-hidden="true">
               {[40, 75, 55, 90, 45, 80, 60, 85, 50, 70, 45, 65].map((h, i) => (
                 <span
                   key={i}
                   className={`w-1 rounded-full transition-all ${
-                    isPlaying ? "bg-[#0EA5E9] animate-pulse" : "bg-[#3B4D7A]"
+                    isPlaying ? "animate-pulse bg-[#0EA5E9]" : "bg-[#3B4D7A]/65"
                   }`}
                   style={{ height: `${h}%` }}
                 />

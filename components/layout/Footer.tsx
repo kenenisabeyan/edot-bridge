@@ -30,30 +30,34 @@ const footerLinks = {
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-[#151B30] text-[#F1F4F9] border-t border-[#3B4D7A]/40">
-      <div className="container mx-auto px-4 sm:px-6 py-14 max-w-7xl">
-        {/* Compact Dispatch Row */}
-        <div className="luxury-box p-6 sm:p-8 mb-14 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+    <footer className="w-full border-t border-[#3B4D7A]/25 bg-[#12182B] text-[#F1F4F9]">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        {/* Flush Dispatch Band Separated by Clean Seam */}
+        <div className="mb-12 flex flex-col justify-between gap-6 border-b border-[#3B4D7A]/25 pb-10 lg:flex-row lg:items-center">
           <div className="max-w-xl">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#0EA5E9] mb-1.5">
-              The SkillBridge Dispatch
-            </p>
-            <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight mb-1">
+            <div className="sb-kicker mb-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#0EA5E9]" />
+              <span>The SkillBridge Dispatch</span>
+            </div>
+            <h3 className="sb-section-title">
               Weekly engineering guides and direct hiring drops.
             </h3>
-            <p className="text-sm text-[#F1F4F9]/75">
-              Curated modules in Afaan Oromoo, Amharic, and English alongside open remote opportunities.
+            <p className="mt-1.5 text-sm text-[#F1F4F9]/70">
+              Curated modules in Afaan Oromoo, Amharic, Kiswahili, and English alongside open remote opportunities.
             </p>
           </div>
 
           <FooterDispatchForm />
         </div>
 
-        {/* Columns */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-10">
+        {/* Links Columns */}
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-6 lg:gap-10">
           <div className="col-span-2">
-            <Link href="/" className="inline-flex items-center gap-2.5 font-extrabold text-lg text-white tracking-tight">
-              <span className="w-8 h-8 rounded-lg bg-[#0EA5E9] flex items-center justify-center shrink-0">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-white"
+            >
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0EA5E9] text-[#151B30]">
                 <IconBrandMark size={18} />
               </span>
               <span>
@@ -61,15 +65,15 @@ export default function Footer() {
               </span>
             </Link>
 
-            <p className="mt-4 text-sm leading-relaxed text-[#F1F4F9]/75 max-w-xs">
-              Multilingual technical education, cryptographic skill verification, and direct talent placement across East Africa and beyond.
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#F1F4F9]/70">
+              Multilingual technical education, auditable skill verification, and direct talent placement across East Africa and global remote teams.
             </p>
 
-            <div className="mt-5 flex items-center gap-2 flex-wrap">
+            <div className="mt-5 flex flex-wrap items-center gap-1.5">
               {["Afaan Oromoo", "አማርኛ", "Kiswahili", "English"].map((lang) => (
                 <span
                   key={lang}
-                  className="px-2.5 py-1 rounded-md bg-[#192038] border border-[#3B4D7A]/45 text-[11px] font-medium text-[#F1F4F9]/80"
+                  className="rounded-md border border-[#3B4D7A]/28 bg-[#161D33] px-2.5 py-1 text-[11px] font-medium text-[#F1F4F9]/75"
                 >
                   {lang}
                 </span>
@@ -79,7 +83,7 @@ export default function Footer() {
 
           {Object.entries(footerLinks).map(([section, links]) => (
             <div key={section}>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">
+              <h4 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/90">
                 {section}
               </h4>
               <ul className="space-y-2.5">
@@ -87,7 +91,7 @@ export default function Footer() {
                   <li key={l.label}>
                     <Link
                       href={l.href}
-                      className="text-sm text-[#F1F4F9]/75 hover:text-[#0EA5E9] transition-colors"
+                      className="text-sm text-[#F1F4F9]/70 transition-colors hover:text-[#0EA5E9]"
                     >
                       {l.label}
                     </Link>
@@ -98,22 +102,22 @@ export default function Footer() {
           ))}
         </div>
 
-        {/* Bottom Legal & Operational Strip */}
-        <div className="mt-14 pt-6 border-t border-[#3B4D7A]/35 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F1F4F9]/65">
-          <div className="flex items-center gap-4 flex-wrap">
+        {/* Bottom Hairline Legal Bar */}
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[#3B4D7A]/22 pt-6 text-xs text-[#F1F4F9]/60 sm:flex-row">
+          <div className="flex flex-wrap items-center gap-4">
             <span>© {new Date().getFullYear()} SkillBridge Inc.</span>
             <Link
               href="/api/health"
-              className="inline-flex items-center gap-1.5 text-[#F1F4F9]/80 hover:text-[#0EA5E9] transition-colors"
+              className="inline-flex items-center gap-1.5 text-[#F1F4F9]/75 transition-colors hover:text-[#0EA5E9]"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#0EA5E9]" />
               <span>All Systems Operational</span>
             </Link>
           </div>
 
-          <div className="flex items-center gap-2 text-[#F1F4F9]/70">
+          <div className="flex items-center gap-2 text-[#F1F4F9]/65">
             <IconShieldCheck size={14} className="text-[#0EA5E9]" />
-            <span>SHA-Verified Credential Registry • Next.js 16</span>
+            <span>Verified Credential Registry · Next.js 16</span>
           </div>
         </div>
       </div>

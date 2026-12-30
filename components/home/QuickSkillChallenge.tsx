@@ -55,7 +55,8 @@ export function QuickSkillChallenge() {
   const [score, setScore] = useState(0);
   const [streak, setStreak] = useState(1);
 
-  const currentQ = challengeQuestions.find((q) => q.topic === selectedTopic) || challengeQuestions[0];
+  const currentQ =
+    challengeQuestions.find((q) => q.topic === selectedTopic) || challengeQuestions[0];
 
   const handleSelect = (idx: number) => {
     if (isAnswered) return;
@@ -79,24 +80,28 @@ export function QuickSkillChallenge() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-[#F59E0B] mb-1">
+          <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F59E0B]">
             Interactive Assessment Sample
           </p>
-          <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          <h3 className="text-lg font-bold tracking-tight text-white sm:text-xl">
             Test your readiness in 60 seconds
           </h3>
         </div>
 
-        <div className="flex items-center gap-2.5">
-          <div className="nested-box px-3.5 py-2 text-center">
-            <span className="block text-[10px] font-bold uppercase text-[#F1F4F9]/60">Score</span>
-            <span className="text-sm font-extrabold text-[#F59E0B] tabular-nums">+{score} XP</span>
+        <div className="flex items-center divide-x divide-[#3B4D7A]/26 rounded-[10px] border border-[#3B4D7A]/28 bg-[#101629]">
+          <div className="px-4 py-2 text-center">
+            <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
+              Score
+            </span>
+            <span className="text-sm font-bold tabular-nums text-[#F59E0B]">+{score} XP</span>
           </div>
-          <div className="nested-box px-3.5 py-2 text-center">
-            <span className="block text-[10px] font-bold uppercase text-[#F1F4F9]/60">Streak</span>
-            <span className="text-sm font-extrabold text-[#0EA5E9] inline-flex items-center gap-1 tabular-nums">
+          <div className="px-4 py-2 text-center">
+            <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
+              Streak
+            </span>
+            <span className="inline-flex items-center gap-1 text-sm font-bold tabular-nums text-[#0EA5E9]">
               <IconFlame size={13} />
               {streak}x
             </span>
@@ -104,16 +109,14 @@ export function QuickSkillChallenge() {
         </div>
       </div>
 
-      <div className="nested-box p-1 inline-flex gap-1">
+      <div className="sb-segment-bar">
         {(["React", "JavaScript", "Python"] as const).map((topic) => (
           <button
             key={topic}
             type="button"
             onClick={() => resetChallenge(topic)}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-              selectedTopic === topic
-                ? "bg-[#0EA5E9] text-[#151B30] font-bold"
-                : "text-[#F1F4F9]/75 hover:text-white"
+            className={`sb-segment-item ${
+              selectedTopic === topic ? "sb-segment-item-active" : "sb-segment-item-idle"
             }`}
           >
             {topic}
@@ -121,20 +124,20 @@ export function QuickSkillChallenge() {
         ))}
       </div>
 
-      <div className="nested-box p-6 space-y-5">
-        <p className="text-base font-semibold text-white leading-snug">{currentQ.question}</p>
+      <div className="space-y-5 rounded-xl border border-[#3B4D7A]/26 bg-[#101629] p-6">
+        <p className="text-base font-semibold leading-snug text-white">{currentQ.question}</p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           {currentQ.options.map((option, idx) => {
             let btnStyle =
-              "bg-[#151B30] border-[#3B4D7A]/55 text-[#F1F4F9] hover:border-[#0EA5E9] hover:bg-[#192038]";
+              "bg-[#161D33] border-[#3B4D7A]/32 text-[#F1F4F9]/90 hover:border-[#0EA5E9]/60 hover:text-white";
             if (isAnswered) {
               if (idx === currentQ.correctAnswer) {
-                btnStyle = "bg-[#0EA5E9]/15 border-[#0EA5E9] text-white font-semibold";
+                btnStyle = "bg-[#0EA5E9]/14 border-[#0EA5E9]/70 text-white font-semibold";
               } else if (idx === selectedOption) {
-                btnStyle = "bg-[#F59E0B]/15 border-[#F59E0B] text-[#F59E0B]";
+                btnStyle = "bg-[#F59E0B]/14 border-[#F59E0B]/70 text-[#F59E0B]";
               } else {
-                btnStyle = "bg-[#151B30]/50 border-[#3B4D7A]/30 text-[#F1F4F9]/40";
+                btnStyle = "bg-[#151B30]/50 border-[#3B4D7A]/20 text-[#F1F4F9]/40";
               }
             }
 
@@ -144,9 +147,9 @@ export function QuickSkillChallenge() {
                 type="button"
                 disabled={isAnswered}
                 onClick={() => handleSelect(idx)}
-                className={`p-3.5 rounded-xl border text-left text-xs sm:text-sm font-medium transition-all flex items-start gap-3 cursor-pointer ${btnStyle}`}
+                className={`flex cursor-pointer items-start gap-3 rounded-[10px] border p-3.5 text-left text-xs font-medium transition-colors sm:text-sm ${btnStyle}`}
               >
-                <span className="w-5 h-5 rounded-md bg-[#192038] border border-[#3B4D7A]/60 flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5 font-mono">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-[#3B4D7A]/40 bg-[#12182B] font-mono text-[10px] font-bold">
                   {String.fromCharCode(65 + idx)}
                 </span>
                 <span>{option}</span>
@@ -156,28 +159,25 @@ export function QuickSkillChallenge() {
         </div>
 
         {isAnswered && (
-          <div className="p-4 rounded-xl bg-[#151B30] border border-[#3B4D7A]/60 text-xs sm:text-sm">
+          <div className="border-l-2 border-[#0EA5E9] pl-4 text-xs sm:text-sm">
             <p
-              className={`font-bold mb-1 inline-flex items-center gap-1.5 ${
+              className={`mb-1 inline-flex items-center gap-1.5 font-bold ${
                 isCorrect ? "text-[#0EA5E9]" : "text-[#F59E0B]"
               }`}
             >
               {isCorrect && <IconCheck size={14} />}
               {isCorrect ? "Correct — +50 XP earned" : "Incorrect — review concept below"}
             </p>
-            <p className="text-[#F1F4F9]/85 leading-relaxed">{currentQ.explanation}</p>
+            <p className="leading-relaxed text-[#F1F4F9]/80">{currentQ.explanation}</p>
           </div>
         )}
       </div>
 
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-1">
-        <span className="text-xs text-[#F1F4F9]/65">
-          Pass timed proctored exams at 70%+ to earn public verification IDs.
+      <div className="flex flex-col items-center justify-between gap-4 border-t border-[#3B4D7A]/22 pt-4 sm:flex-row">
+        <span className="text-xs text-[#F1F4F9]/60">
+          Pass timed assessments at 70%+ to mint public verification IDs.
         </span>
-        <Link
-          href="/assessments"
-          className="btn-amber-cta px-5 py-2.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5"
-        >
+        <Link href="/assessments" className="btn-amber-cta h-10 px-5">
           <span>Take Full Assessment</span>
           <IconArrowRight size={13} />
         </Link>

@@ -11,6 +11,7 @@ interface CareerPathData {
   demand: string;
   skills: string[];
   firstCourse: string;
+  courseHref: string;
   description: string;
 }
 
@@ -22,6 +23,7 @@ const careerData: Record<string, CareerPathData> = {
     demand: "High • 850+ remote roles",
     skills: ["HTML5 / CSS3", "TypeScript", "React 19", "Next.js", "Tailwind CSS"],
     firstCourse: "Frontend Development with React",
+    courseHref: "/courses/1",
     description:
       "Design responsive user interfaces, master React component systems, and build high-performance client applications.",
   },
@@ -31,7 +33,8 @@ const careerData: Record<string, CareerPathData> = {
     duration: "12 weeks (12 hrs/week)",
     demand: "Critical • 1,200+ open roles",
     skills: ["Next.js App Router", "Node.js", "PostgreSQL / Prisma", "JWT Auth", "REST APIs"],
-    firstCourse: "JavaScript Fundamentals",
+    firstCourse: "JavaScript Fundamentals & Async Runtime",
+    courseHref: "/courses/3",
     description:
       "Architect end-to-end applications from relational PostgreSQL schemas to responsive frontend workflows.",
   },
@@ -42,8 +45,9 @@ const careerData: Record<string, CareerPathData> = {
     demand: "Fastest Growth • +500% YoY",
     skills: ["Python", "Pandas & NumPy", "OpenAI SDK", "SQL Analytics", "Prompt Architecture"],
     firstCourse: "Python for Data Science",
+    courseHref: "/courses/2",
     description:
-      "Build intelligent automation pipelines, integrate language models cleanly, and transform raw datasets into product insights.",
+      "Build intelligent automation pipelines, clean noisy tabular data, and ship analytics dashboards.",
   },
 };
 
@@ -53,17 +57,17 @@ export function CareerRoadmapSimulator() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-[#0EA5E9] mb-1">
-            Role & Compensation Simulator
+          <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0EA5E9]">
+            Role &amp; Compensation Simulator
           </p>
-          <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          <h3 className="text-lg font-bold tracking-tight text-white sm:text-xl">
             Estimate timeline, stack, and market compensation
           </h3>
         </div>
 
-        <div className="nested-box inline-flex gap-1 p-1 self-start sm:self-auto">
+        <div className="sb-segment-bar self-start sm:self-auto">
           {[
             { id: "frontend", label: "Frontend" },
             { id: "fullstack", label: "Full-Stack" },
@@ -73,10 +77,8 @@ export function CareerRoadmapSimulator() {
               key={item.id}
               type="button"
               onClick={() => setSelectedRole(item.id)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                selectedRole === item.id
-                  ? "bg-[#0EA5E9] text-[#151B30] font-bold"
-                  : "text-[#F1F4F9]/75 hover:text-white"
+              className={`sb-segment-item ${
+                selectedRole === item.id ? "sb-segment-item-active" : "sb-segment-item-idle"
               }`}
             >
               {item.label}
@@ -85,27 +87,28 @@ export function CareerRoadmapSimulator() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-7 nested-box p-6 flex flex-col justify-between">
+      {/* Unified Split Dossier With Vertical Seam */}
+      <div className="grid grid-cols-1 divide-y divide-[#3B4D7A]/26 rounded-xl border border-[#3B4D7A]/28 bg-[#101629] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+        <div className="flex flex-col justify-between p-6 lg:col-span-7">
           <div>
-            <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#3B4D7A]/40 text-xs">
-              <span className="font-bold uppercase tracking-wider text-[#0EA5E9]">
+            <div className="mb-4 flex items-center justify-between border-b border-[#3B4D7A]/22 pb-3 text-xs">
+              <span className="font-semibold uppercase tracking-wider text-[#0EA5E9]">
                 Target Track
               </span>
               <span className="font-semibold text-[#F59E0B]">{active.demand}</span>
             </div>
 
-            <h4 className="text-xl font-bold text-white mb-2">{active.role}</h4>
-            <p className="text-sm text-[#F1F4F9]/80 leading-relaxed mb-5">{active.description}</p>
+            <h4 className="mb-2 text-xl font-bold text-white">{active.role}</h4>
+            <p className="mb-5 text-sm leading-relaxed text-[#F1F4F9]/80">{active.description}</p>
 
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#F1F4F9]/60 mb-2.5">
+            <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
               Core Stack Covered
             </p>
-            <div className="flex flex-wrap gap-2 mb-6">
+            <div className="mb-6 flex flex-wrap gap-1.5">
               {active.skills.map((skill) => (
                 <span
                   key={skill}
-                  className="px-2.5 py-1 rounded-md bg-[#151B30] border border-[#3B4D7A]/55 text-xs font-medium text-[#F1F4F9]"
+                  className="rounded-md border border-[#3B4D7A]/32 bg-[#161D33] px-2.5 py-1 text-xs font-medium text-[#F1F4F9]/90"
                 >
                   {skill}
                 </span>
@@ -113,48 +116,45 @@ export function CareerRoadmapSimulator() {
             </div>
           </div>
 
-          <div className="p-3.5 rounded-lg bg-[#151B30] border border-[#3B4D7A]/55 flex items-center justify-between gap-4">
+          <div className="flex items-center justify-between gap-4 border-t border-[#3B4D7A]/22 pt-4">
             <div>
-              <p className="text-[10px] text-[#F1F4F9]/60 font-bold uppercase tracking-wider">
-                Starting Course
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
+                Recommended Starting Track
               </p>
-              <p className="text-sm font-bold text-white">{active.firstCourse}</p>
+              <p className="text-sm font-semibold text-white">{active.firstCourse}</p>
             </div>
-            <Link
-              href="/courses"
-              className="px-3.5 py-1.5 rounded-lg bg-[#0EA5E9] text-[#151B30] text-xs font-bold hover:brightness-110 transition-all inline-flex items-center gap-1 shrink-0"
-            >
-              <span>Start</span>
+            <Link href={active.courseHref} className="btn-cyan-solid h-9 shrink-0 px-3.5 text-xs">
+              <span>Inspect Track</span>
               <IconArrowRight size={12} />
             </Link>
           </div>
         </div>
 
-        <div className="lg:col-span-5 flex flex-col gap-4">
-          <div className="nested-box p-5">
-            <span className="block text-[11px] font-bold uppercase tracking-wider text-[#F1F4F9]/60 mb-1">
+        <div className="flex flex-col justify-between divide-y divide-[#3B4D7A]/22 lg:col-span-5">
+          <div className="p-6">
+            <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
               Remote Market Range
             </span>
-            <p className="text-2xl font-extrabold text-[#F59E0B] tabular-nums mb-1">
+            <p className="mb-1 text-2xl font-bold tabular-nums text-[#F59E0B]">
               {active.avgSalary}
             </p>
-            <p className="text-xs text-[#F1F4F9]/65">Benchmark for certified candidates</p>
+            <p className="text-xs text-[#F1F4F9]/60">Benchmark for certified candidates</p>
           </div>
 
-          <div className="nested-box p-5">
-            <span className="block text-[11px] font-bold uppercase tracking-wider text-[#F1F4F9]/60 mb-1">
+          <div className="p-6">
+            <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
               Estimated Timeline
             </span>
-            <p className="text-xl font-bold text-white mb-1">{active.duration}</p>
-            <p className="text-xs text-[#F1F4F9]/65">Includes labs, exams & portfolio prep</p>
+            <p className="mb-1 text-xl font-bold text-white">{active.duration}</p>
+            <p className="text-xs text-[#F1F4F9]/60">Includes browser labs, exams &amp; portfolio prep</p>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#0EA5E9]/10 border border-[#0EA5E9]/30">
-            <p className="text-xs font-bold text-[#0EA5E9] inline-flex items-center gap-1.5 mb-1">
+          <div className="bg-[#0EA5E9]/6 p-6">
+            <p className="mb-1 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0EA5E9]">
               <IconShieldCheck size={14} /> Direct Placement Pathway
             </p>
-            <p className="text-xs text-[#F1F4F9]/85 leading-relaxed">
-              Passing this track&apos;s assessments unlocks verified skill ranking on partner hiring dashboards.
+            <p className="text-xs leading-relaxed text-[#F1F4F9]/80">
+              Passing this track&apos;s assessments automatically raises your match percentage on live job openings.
             </p>
           </div>
         </div>

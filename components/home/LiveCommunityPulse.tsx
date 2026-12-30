@@ -4,10 +4,10 @@ import { useState, useEffect } from "react";
 import { IconCheck, IconGlobe, IconShieldCheck } from "@/components/ui/Icons";
 
 const activities = [
-  "1,420 developers actively solving sandbox modules across 30+ countries",
-  "Verified React Specialist credential issued • Audit ID: SB-ASSESS-1-89K2",
-  "TechCorp Ethiopia opened 3 remote & Addis Ababa engineering roles",
-  "Synchronized Afaan Oromoo & Amharic audio lessons published for Next.js 16",
+  "1,420 developers solving browser labs across 30+ countries",
+  "Verified React Specialist credential issued · Audit ID: ver_abc123",
+  "TechCorp Ethiopia opened Addis Ababa & remote engineering roles",
+  "Synchronized Afaan Oromoo & Amharic modules live for Next.js 16",
 ];
 
 export function LiveCommunityPulse() {
@@ -26,34 +26,35 @@ export function LiveCommunityPulse() {
   }, []);
 
   return (
-    <div className="w-full border-y border-[#3B4D7A]/40 bg-[#192038]/60 py-2.5 px-4 sm:px-6">
-      <div className="container mx-auto max-w-7xl flex items-center justify-between gap-4 text-xs">
+    <div className="w-full border-y border-[#3B4D7A]/25 bg-[#12182B] px-4 py-2.5 sm:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 text-xs">
         <div className="flex items-center gap-3 overflow-hidden">
-          <span className="inline-flex items-center gap-1.5 font-semibold text-[#0EA5E9] uppercase tracking-wider text-[10px] px-2.5 py-0.5 rounded-full bg-[#151B30] border border-[#0EA5E9]/40 shrink-0">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0EA5E9]" />
-            Network Activity
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#0EA5E9]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#0EA5E9]" />
+            Activity
           </span>
+          <span className="text-[#3B4D7A]/60">|</span>
           <p
-            className={`transition-all duration-300 font-medium text-[#F1F4F9]/85 truncate ${
-              visible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-1"
+            className={`truncate font-medium text-[#F1F4F9]/80 transition-all duration-300 ${
+              visible ? "translate-y-0 opacity-100" : "-translate-y-1 opacity-0"
             }`}
           >
             {activities[currentIdx]}
           </p>
         </div>
 
-        <div className="hidden lg:flex items-center gap-5 text-[#F1F4F9]/65 shrink-0 font-medium">
+        <div className="hidden shrink-0 items-center gap-5 font-medium text-[#F1F4F9]/60 lg:flex">
           <span className="inline-flex items-center gap-1.5">
             <IconCheck size={13} className="text-[#0EA5E9]" />
-            98.4% Module Completion
+            Runnable Browser Labs
           </span>
           <span className="inline-flex items-center gap-1.5">
             <IconGlobe size={13} className="text-[#0EA5E9]" />
-            50+ Supported Languages
+            EN · OM · AM · SW
           </span>
           <span className="inline-flex items-center gap-1.5">
             <IconShieldCheck size={13} className="text-[#F59E0B]" />
-            SHA-Audited Credentials
+            Audited Credentials
           </span>
         </div>
       </div>

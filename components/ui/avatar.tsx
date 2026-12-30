@@ -5,7 +5,7 @@ import Image from "next/image";
 
 export function Avatar({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={`relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full ${className}`}>
+    <div className={`relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[#3B4D7A]/40 ${className}`}>
       {children}
     </div>
   );
@@ -17,10 +17,7 @@ export function AvatarImage({ src, alt = "" }: { src: string; alt?: string }) {
 
 export function AvatarFallback({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <div
-      className={`flex h-full w-full items-center justify-center rounded-full font-semibold text-sm ${className}`}
-      style={{ backgroundColor: "#3B4D7A", color: "#F1F4F9" }}
-    >
+    <div className={`flex h-full w-full items-center justify-center rounded-full bg-[#192038] text-sm font-semibold text-[#F1F4F9] ${className}`}>
       {children}
     </div>
   );

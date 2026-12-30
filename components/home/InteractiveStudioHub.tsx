@@ -18,19 +18,20 @@ export function InteractiveStudioHub() {
   ];
 
   return (
-    <div className="luxury-box p-6 sm:p-9">
-      {/* Studio Workspace Header & Tab Switcher */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-7 border-b border-[#3B4D7A]/40">
+    <div className="sb-workbench">
+      {/* Flush Header Seam + Slotted Segment Bar */}
+      <div className="flex flex-col justify-between gap-4 border-b border-[#3B4D7A]/26 bg-[#13192D] px-6 py-5 sm:px-8 md:flex-row md:items-center">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-[#0EA5E9]">
-            Interactive Product Workspace
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-1">
+          <div className="sb-kicker">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#0EA5E9]" />
+            <span>Interactive Product Workspace</span>
+          </div>
+          <h2 className="sb-section-title mt-1">
             Experience the platform modules live
           </h2>
         </div>
 
-        <div className="nested-box inline-flex flex-wrap gap-1 p-1 self-start md:self-auto">
+        <div className="sb-segment-bar self-start md:self-auto">
           {tabs.map((tab) => {
             const active = activeTab === tab.id;
             return (
@@ -38,10 +39,8 @@ export function InteractiveStudioHub() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-3.5 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-2 transition-all cursor-pointer ${
-                  active
-                    ? "bg-[#192038] text-[#0EA5E9] border border-[#0EA5E9]/45 font-bold"
-                    : "text-[#F1F4F9]/70 hover:text-white border border-transparent"
+                className={`sb-segment-item ${
+                  active ? "sb-segment-item-active" : "sb-segment-item-idle"
                 }`}
               >
                 {tab.icon}
@@ -52,9 +51,12 @@ export function InteractiveStudioHub() {
         </div>
       </div>
 
-      {activeTab === "translate" && <InteractiveTranslationDemo />}
-      {activeTab === "assess" && <QuickSkillChallenge />}
-      {activeTab === "career" && <CareerRoadmapSimulator />}
+      {/* Studio Pane Content */}
+      <div className="p-6 sm:p-8">
+        {activeTab === "translate" && <InteractiveTranslationDemo />}
+        {activeTab === "assess" && <QuickSkillChallenge />}
+        {activeTab === "career" && <CareerRoadmapSimulator />}
+      </div>
     </div>
   );
 }

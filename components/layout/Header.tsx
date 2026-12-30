@@ -86,17 +86,16 @@ export default function Header() {
             </nav>
           </div>
 
-          {/* Right Controls */}
           <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Open quick search"
-              className="hidden cursor-pointer items-center gap-2 rounded-lg border border-[#3B4D7A]/60 bg-[#192038]/90 px-3 py-1.5 text-xs font-medium text-[#F1F4F9]/75 transition-colors hover:border-[#0EA5E9] hover:text-white md:flex"
+              className="hidden h-9 cursor-pointer items-center gap-2 rounded-[10px] border border-[#3B4D7A]/35 bg-[#12182B] px-3 text-xs font-medium text-[#F1F4F9]/75 transition-colors hover:border-[#0EA5E9]/60 hover:text-white md:flex"
             >
               <IconSearch size={13} className="text-[#0EA5E9]" />
               <span className="hidden xl:inline">Search...</span>
-              <kbd className="rounded border border-[#3B4D7A]/60 bg-[#151B30] px-1.5 py-0.5 font-mono text-[10px] text-[#F1F4F9]/70">
+              <kbd className="rounded border border-[#3B4D7A]/40 bg-[#161D33] px-1.5 py-0.5 font-mono text-[10px] text-[#F1F4F9]/65">
                 ⌘K
               </kbd>
             </button>
@@ -105,7 +104,7 @@ export default function Header() {
               type="button"
               onClick={cycleLang}
               title="Switch UI & curriculum language (English / Afaan Oromoo / Amharic / Kiswahili)"
-              className="hidden cursor-pointer items-center gap-1.5 rounded-lg border border-[#3B4D7A]/60 bg-[#192038]/80 px-2.5 py-1.5 text-xs font-medium text-[#F1F4F9] transition-colors hover:border-[#0EA5E9] sm:flex"
+              className="hidden h-9 cursor-pointer items-center gap-1.5 rounded-[10px] border border-[#3B4D7A]/35 bg-[#12182B] px-3 text-xs font-medium text-[#F1F4F9] transition-colors hover:border-[#0EA5E9]/60 sm:flex"
             >
               <IconGlobe size={13} className="text-[#0EA5E9]" />
               <span>{LANGUAGE_LABELS[lang]}</span>
@@ -114,24 +113,21 @@ export default function Header() {
             {user ? (
               <div className="flex items-center gap-2">
                 <div
-                  className="hidden items-center gap-1.5 rounded-full border border-[#F59E0B]/35 bg-[#F59E0B]/10 px-2.5 py-1 text-xs font-semibold text-[#F59E0B] md:flex"
+                  className="hidden h-9 items-center gap-1.5 rounded-[10px] border border-[#F59E0B]/35 bg-[#F59E0B]/10 px-2.5 text-xs font-semibold text-[#F59E0B] md:flex"
                   title={isDemoSession ? `Demo Mode: ${user.name}` : "Active Workspace Session"}
                 >
                   <IconFlame size={13} />
                   <span className="max-w-[96px] truncate">{user.name?.split(" ")[0] || "Active"}</span>
                 </div>
 
-                <Link
-                  href={workspaceHref}
-                  className="rounded-lg bg-[#0EA5E9] px-3.5 py-1.5 text-xs font-bold text-[#151B30] transition-colors hover:bg-[#38BDF8]"
-                >
+                <Link href={workspaceHref} className="btn-cyan-solid h-9 px-3.5 text-xs">
                   {user.role === "EMPLOYER" ? "Employer Hub" : ui.nav.workspace}
                 </Link>
 
                 <button
                   type="button"
                   onClick={logout}
-                  className="hidden cursor-pointer rounded-lg border border-[#3B4D7A]/60 px-3 py-1.5 text-xs font-medium text-[#F1F4F9]/75 transition-colors hover:border-[#0EA5E9]/50 hover:text-white sm:inline-flex"
+                  className="btn-cyan-outline hidden h-9 px-3 text-xs sm:inline-flex"
                 >
                   Log out
                 </button>
@@ -140,14 +136,11 @@ export default function Header() {
               <div className="hidden items-center gap-2 sm:flex">
                 <Link
                   href="/login"
-                  className="rounded-lg px-3.5 py-1.5 text-xs font-semibold text-[#F1F4F9]/85 transition-colors hover:text-white"
+                  className="inline-flex h-9 items-center rounded-[10px] px-3.5 text-xs font-semibold text-[#F1F4F9]/85 transition-colors hover:bg-[#192038] hover:text-white"
                 >
                   {ui.nav.signIn}
                 </Link>
-                <Link
-                  href="/register"
-                  className="btn-amber-cta inline-flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-xs font-bold"
-                >
+                <Link href="/register" className="btn-amber-cta h-9 px-4 text-xs">
                   <span>{ui.nav.startFree}</span>
                   <IconArrowRight size={13} />
                 </Link>
