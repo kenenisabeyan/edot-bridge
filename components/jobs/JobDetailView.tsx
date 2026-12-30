@@ -6,8 +6,8 @@ import type { Certificate } from "@/lib/mock-data/certificates";
 import { computeJobSkillMatch } from "@/lib/skill-match";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { OneClickApplyButton } from "@/components/jobs/OneClickApplyButton";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import {
-  IconArrowLeft,
   IconArrowRight,
   IconAward,
   IconBookOpen,
@@ -76,13 +76,12 @@ export function JobDetailView({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <Link
-        href="/jobs"
-        className="inline-flex items-center gap-2 text-sm font-medium text-[#0EA5E9] transition-colors hover:text-white"
-      >
-        <IconArrowLeft className="h-4 w-4" />
-        Back to Open Roles
-      </Link>
+      <Breadcrumbs
+        items={[
+          { label: "Jobs", href: "/jobs" },
+          { label: `${job.title} · ${job.company}` },
+        ]}
+      />
 
       <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Main Role Specification */}

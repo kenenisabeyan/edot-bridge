@@ -5,11 +5,13 @@ import Link from "next/link";
 import { mockCertificates, type Certificate } from "@/lib/mock-data/certificates";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import {
+  CertificateSeal,
   IconArrowRight,
   IconAward,
+  IconCheck,
   IconClock,
+  IconCopy,
   IconPrinter,
-  IconShare,
   IconShieldCheck,
 } from "@/components/ui/Icons";
 
@@ -72,14 +74,17 @@ export default function MyCertificatesPage() {
 
               <div className="p-6">
                 <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
-                      Certified Domain
-                    </div>
-                    <h2 className="mt-1 text-xl font-bold text-white">{cert.skillName}</h2>
-                    <div className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#F1F4F9]/65">
-                      <IconClock className="h-3.5 w-3.5 text-[#0EA5E9]" />
-                      Issued {cert.issuedAt}
+                  <div className="flex items-start gap-3.5">
+                    <CertificateSeal className="hidden shrink-0 sm:block" size={44} />
+                    <div>
+                      <div className="text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
+                        Certified Domain
+                      </div>
+                      <h2 className="mt-1 text-xl font-bold text-white">{cert.skillName}</h2>
+                      <div className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#F1F4F9]/65">
+                        <IconClock className="h-3.5 w-3.5 text-[#0EA5E9]" />
+                        Issued {cert.issuedAt}
+                      </div>
                     </div>
                   </div>
 
@@ -106,7 +111,11 @@ export default function MyCertificatesPage() {
                     onClick={() => copyLink(cert.verificationId)}
                     className="btn-cyan-outline h-8 px-3 text-xs"
                   >
-                    <IconShare className="h-3.5 w-3.5" />
+                    {copiedId === cert.verificationId ? (
+                      <IconCheck className="h-3.5 w-3.5 text-[#0EA5E9]" />
+                    ) : (
+                      <IconCopy className="h-3.5 w-3.5" />
+                    )}
                     {copiedId === cert.verificationId ? "Copied URL" : "Copy Link"}
                   </button>
                   <button

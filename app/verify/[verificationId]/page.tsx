@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { VerifyLookup } from "@/components/verify/VerifyLookup";
-import { IconArrowLeft, IconShieldCheck } from "@/components/ui/Icons";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { IconShieldCheck } from "@/components/ui/Icons";
 
 export default async function VerifyDetailPage({
   params,
@@ -11,13 +11,12 @@ export default async function VerifyDetailPage({
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-      <Link
-        href="/verify"
-        className="inline-flex items-center gap-2 text-sm font-medium text-[#0EA5E9] transition-colors hover:text-white"
-      >
-        <IconArrowLeft className="h-4 w-4" />
-        Verify Another ID
-      </Link>
+      <Breadcrumbs
+        items={[
+          { label: "Verify Registry", href: "/verify" },
+          { label: verificationId },
+        ]}
+      />
 
       <header className="mt-5 mb-8 border-b border-[#3B4D7A]/24 pb-6">
         <div className="sb-kicker mb-2">

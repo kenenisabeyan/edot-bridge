@@ -65,7 +65,7 @@ export default function Header() {
               </span>
             </Link>
 
-            {/* Primary Desktop Nav */}
+            {/* Primary Desktop Nav with Optical Active Hairline */}
             <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
               {navLinks.map((l) => {
                 const isActive = pathname === l.href || pathname.startsWith(`${l.href}/`);
@@ -73,13 +73,16 @@ export default function Header() {
                   <Link
                     key={l.href}
                     href={l.href}
-                    className={`rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                    className={`relative px-3 py-5 text-[13px] font-medium transition-colors ${
                       isActive
-                        ? "bg-[#192038] font-semibold text-[#0EA5E9]"
-                        : "text-[#F1F4F9]/75 hover:bg-[#192038]/60 hover:text-white"
+                        ? "font-semibold text-white"
+                        : "text-[#F1F4F9]/68 hover:text-white"
                     }`}
                   >
                     {l.label}
+                    {isActive && (
+                      <span className="absolute right-3 bottom-0 left-3 h-0.5 rounded-full bg-[#0EA5E9]" />
+                    )}
                   </Link>
                 );
               })}

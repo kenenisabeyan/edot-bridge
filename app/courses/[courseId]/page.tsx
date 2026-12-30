@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { mockCourses } from "@/lib/mock-data/courses";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import {
-  IconArrowLeft,
   IconArrowRight,
   IconAward,
   IconBookOpen,
@@ -29,13 +29,12 @@ export default async function CourseDetailPage({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <Link
-        href="/courses"
-        className="inline-flex items-center gap-2 text-sm font-medium text-[#0EA5E9] transition-colors hover:text-white"
-      >
-        <IconArrowLeft className="h-4 w-4" />
-        Back to Engineering Catalog
-      </Link>
+      <Breadcrumbs
+        items={[
+          { label: "Courses", href: "/courses" },
+          { label: course.title },
+        ]}
+      />
 
       <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Main Syllabus Dossier */}

@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { blogPosts } from "@/lib/mock-data/blog";
-import { IconArrowLeft, IconClock } from "@/components/ui/Icons";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { IconClock } from "@/components/ui/Icons";
 
 export default async function BlogArticlePage({
   params,
@@ -17,13 +17,12 @@ export default async function BlogArticlePage({
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
-      <Link
-        href="/blog"
-        className="inline-flex items-center gap-2 text-sm font-medium text-[#0EA5E9] transition-colors hover:text-white"
-      >
-        <IconArrowLeft className="h-4 w-4" />
-        Back to Journal
-      </Link>
+      <Breadcrumbs
+        items={[
+          { label: "Blog", href: "/blog" },
+          { label: post.category },
+        ]}
+      />
 
       <header className="mt-6 border-b border-[#3B4D7A]/24 pb-8">
         <div className="flex flex-wrap items-center gap-3 text-xs">

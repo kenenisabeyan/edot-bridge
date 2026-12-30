@@ -9,6 +9,7 @@ import { TranslationButton } from "@/components/courses/TranslationButton";
 import { LessonCodePlayground } from "@/components/courses/LessonCodePlayground";
 import { VideoLesson } from "@/components/courses/VideoLesson";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import {
   IconArrowLeft,
   IconArrowRight,
@@ -75,14 +76,14 @@ export default function LessonPlayerPage({
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Top IDE Control Bar */}
       <div className="mb-8 flex flex-col gap-4 border-b border-[#3B4D7A]/24 pb-6 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-col gap-1.5">
-          <Link
-            href={`/courses/${course.id}`}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0EA5E9] hover:text-white"
-          >
-            <IconArrowLeft className="h-3.5 w-3.5" />
-            {course.title}
-          </Link>
+        <div className="flex flex-col gap-2">
+          <Breadcrumbs
+            items={[
+              { label: "Courses", href: "/courses" },
+              { label: course.title, href: `/courses/${course.id}` },
+              { label: lesson.title },
+            ]}
+          />
           <div className="flex flex-wrap items-center gap-3">
             <span className="rounded border border-[#3B4D7A]/32 bg-[#12182B] px-2.5 py-0.5 font-mono text-xs font-bold tabular-nums text-[#0EA5E9]">
               Module {String(currentIndex + 1).padStart(2, "0")}/

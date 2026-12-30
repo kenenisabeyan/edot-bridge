@@ -7,7 +7,6 @@ import { LiveCommunityPulse } from "@/components/home/LiveCommunityPulse";
 import { InteractiveStudioHub } from "@/components/home/InteractiveStudioHub";
 import {
   IconArrowRight,
-  IconAward,
   IconBriefcase,
   IconCheck,
   IconCode,
@@ -151,10 +150,13 @@ const faqs = [
   },
 ];
 
+type HeroWorkbenchTab = "code" | "match" | "audit";
+
 export default function Home() {
   const { lang: globalLang, setLang: setGlobalLang, ui } = useLanguage();
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
   const [codeRan, setCodeRan] = useState(false);
+  const [workbenchTab, setWorkbenchTab] = useState<HeroWorkbenchTab>("code");
 
   const activeLang: DemoLang =
     globalLang === "om" || globalLang === "am" || globalLang === "sw" || globalLang === "en"
@@ -164,63 +166,78 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-[#151B30] text-[#F1F4F9]">
-      {/* ── 1. Hero & Unified Workbench Preview ──────────────── */}
-      <section className="bg-tech-grid relative overflow-hidden px-4 pt-14 pb-20 sm:px-6 sm:pt-18 sm:pb-24">
-        <div className="pointer-events-none absolute -top-28 left-1/2 h-[340px] w-[760px] -translate-x-1/2 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(14,165,233,0.14),transparent_72%)]" />
+      {/* ── 1. Above-The-Fold Asymmetric Split Hero & Workbench ─── */}
+      <section className="bg-tech-grid relative overflow-hidden px-4 pt-12 pb-16 sm:px-6 lg:pt-16 lg:pb-20">
+        <div className="pointer-events-none absolute -top-28 left-1/3 h-[360px] w-[780px] -translate-x-1/2 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(14,165,233,0.14),transparent_72%)]" />
 
-        <div className="relative z-10 mx-auto max-w-6xl">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
-            <div className="sb-kicker mb-5 justify-center">
+        <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Editorial Column (5 cols) */}
+          <div className="lg:col-span-5">
+            <div className="sb-kicker mb-4">
               <span className="h-1.5 w-1.5 rounded-full bg-[#0EA5E9]" />
               <span>{ui.hero.badge}</span>
             </div>
 
-            <h1 className="mb-5 text-4xl font-bold tracking-[-0.03em] leading-[1.08] text-white sm:text-5xl lg:text-[3.5rem]">
+            <h1 className="mb-5 text-4xl font-bold tracking-[-0.03em] leading-[1.07] text-white sm:text-5xl">
               {ui.hero.titleStart}
               <span className="text-[#0EA5E9]">{ui.hero.titleHighlight}</span>
               {ui.hero.titleEnd}
             </h1>
 
-            <p className="mx-auto mb-8 max-w-2xl text-base leading-[1.65] text-[#F1F4F9]/78 sm:text-[17px]">
+            <p className="mb-7 text-base leading-[1.65] text-[#F1F4F9]/78">
               {ui.hero.subtitle}
             </p>
 
-            <div className="mb-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link href="/courses" className="btn-amber-cta h-11 w-full px-7 sm:w-auto">
+            <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link href="/courses" className="btn-amber-cta h-11 px-6">
                 <span>{ui.hero.primaryCta}</span>
                 <IconArrowRight size={15} />
               </Link>
-              <Link href="/verify" className="btn-cyan-outline h-11 w-full px-6 sm:w-auto">
+              <Link href="/verify" className="btn-cyan-outline h-11 px-5">
                 <IconShieldCheck size={15} className="text-[#0EA5E9]" />
                 <span>{ui.hero.secondaryCta}</span>
               </Link>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-[#F1F4F9]/60">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#3B4D7A]/24 pt-5 text-xs font-medium text-[#F1F4F9]/62">
               <span className="inline-flex items-center gap-1.5">
-                <IconCheck size={13} className="text-[#0EA5E9]" /> No tuition fees for core tracks
+                <IconCheck size={13} className="text-[#0EA5E9]" /> Live JS browser labs
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <IconCheck size={13} className="text-[#0EA5E9]" /> Live in-browser coding labs
+                <IconCheck size={13} className="text-[#0EA5E9]" /> 4 native UI languages
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <IconCheck size={13} className="text-[#0EA5E9]" /> Skill-matched hiring pipeline
+                <IconCheck size={13} className="text-[#0EA5E9]" /> Public hash credentials
               </span>
             </div>
           </div>
 
-          {/* Flush Dual-Pane IDE Workbench (1 Outer Border, Internal Seam Dividers Only) */}
-          <div className="sb-workbench mx-auto max-w-5xl">
-            <div className="flex items-center justify-between border-b border-[#3B4D7A]/28 bg-[#12182B] px-5 py-3">
-              <div className="flex items-center gap-3">
-                <div className="flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#3B4D7A]/70" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#3B4D7A]/70" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#3B4D7A]/70" />
-                </div>
-                <span className="hidden font-mono text-xs text-[#F1F4F9]/65 sm:inline">
-                  skillbridge-studio / module-01 / App.tsx
-                </span>
+          {/* Right Elevated Split Studio Workbench (7 cols) */}
+          <div className="sb-workbench lg:col-span-7">
+            {/* Window Title & Tab Switcher */}
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#3B4D7A]/28 bg-[#12182B] px-4 py-2.5 sm:px-5">
+              <div className="flex items-center gap-1">
+                {[
+                  { id: "code" as const, label: "App.tsx" },
+                  { id: "match" as const, label: "SkillMatch.ts" },
+                  { id: "audit" as const, label: "ver_abc123.json" },
+                ].map((tab) => {
+                  const active = workbenchTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setWorkbenchTab(tab.id)}
+                      className={`cursor-pointer rounded-md px-2.5 py-1 font-mono text-xs transition-colors ${
+                        active
+                          ? "bg-[#192038] font-semibold text-[#0EA5E9]"
+                          : "text-[#F1F4F9]/55 hover:text-white"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
               </div>
 
               <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[#0EA5E9]">
@@ -229,104 +246,183 @@ export default function Home() {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 divide-y divide-[#3B4D7A]/26 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
-              {/* Left IDE Code Pane */}
-              <div className="flex flex-col justify-between p-5 sm:p-6 lg:col-span-7">
-                <div>
-                  <div className="mb-4 flex items-center justify-between border-b border-[#3B4D7A]/22 pb-3 text-xs">
-                    <div className="flex items-center gap-2 font-mono">
-                      <IconCode size={14} className="text-[#0EA5E9]" />
-                      <span className="font-semibold text-white">App.tsx</span>
-                      <span className="text-[#F1F4F9]/40">· TypeScript</span>
+            {workbenchTab === "code" && (
+              <div className="grid grid-cols-1 divide-y divide-[#3B4D7A]/26 md:grid-cols-12 md:divide-x md:divide-y-0">
+                {/* Left IDE Code Pane */}
+                <div className="flex flex-col justify-between p-5 md:col-span-7">
+                  <div>
+                    <div className="mb-3.5 flex items-center justify-between border-b border-[#3B4D7A]/22 pb-2.5 text-xs">
+                      <div className="flex items-center gap-2 font-mono">
+                        <IconCode size={14} className="text-[#0EA5E9]" />
+                        <span className="font-semibold text-white">App.tsx</span>
+                        <span className="text-[#F1F4F9]/40">· TypeScript</span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCodeRan(true);
+                          setTimeout(() => setCodeRan(false), 4000);
+                        }}
+                        className="btn-cyan-solid h-7 px-3 text-[11px]"
+                      >
+                        <IconPlay size={11} />
+                        <span>Run Test</span>
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setCodeRan(true);
-                        setTimeout(() => setCodeRan(false), 4000);
-                      }}
-                      className="btn-cyan-solid h-7 px-3 text-[11px]"
-                    >
-                      <IconPlay size={11} />
-                      <span>Run Test</span>
-                    </button>
+
+                    <pre className="font-mono-code overflow-x-auto py-1 text-xs leading-relaxed text-[#F1F4F9]">
+                      <span className="text-[#0EA5E9]">{currentDemo.codeComment}</span>
+                      {"\n"}
+                      <span className="text-[#F59E0B]">import</span> {"{ useState }"}{" "}
+                      <span className="text-[#F59E0B]">from</span>{" "}
+                      <span className="text-[#0EA5E9]">&quot;react&quot;</span>;{"\n\n"}
+                      {currentDemo.codeSnippet}
+                    </pre>
                   </div>
 
-                  <pre className="font-mono-code overflow-x-auto py-1 text-xs leading-relaxed text-[#F1F4F9] sm:text-[13px]">
-                    <span className="text-[#0EA5E9]">{currentDemo.codeComment}</span>
-                    {"\n"}
-                    <span className="text-[#F59E0B]">import</span> {"{ useState }"}{" "}
-                    <span className="text-[#F59E0B]">from</span>{" "}
-                    <span className="text-[#0EA5E9]">&quot;react&quot;</span>;{"\n\n"}
-                    {currentDemo.codeSnippet}
-                  </pre>
-                </div>
-
-                <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#3B4D7A]/22 pt-3 font-mono text-xs">
-                  <span className={codeRan ? "text-[#0EA5E9]" : "text-[#F1F4F9]/55"}>
-                    {codeRan
-                      ? "PASS  4/4 assertions verified (12ms) · +50 XP"
-                      : "$ Ready — click Run Test to evaluate assertions"}
-                  </span>
-                  {codeRan && <span className="shrink-0 font-bold text-[#F59E0B]">98%</span>}
-                </div>
-              </div>
-
-              {/* Right Language & Credential Seam Pane */}
-              <div className="flex flex-col justify-between bg-[#13192D] p-5 sm:p-6 lg:col-span-5">
-                <div>
-                  <div className="mb-4 flex items-center justify-between border-b border-[#3B4D7A]/22 pb-3">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0EA5E9]">
-                      <IconGlobe size={13} />
-                      Curriculum Language
+                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#3B4D7A]/22 pt-3 font-mono text-[11px]">
+                    <span className={codeRan ? "text-[#0EA5E9]" : "text-[#F1F4F9]/55"}>
+                      {codeRan
+                        ? "PASS  4/4 assertions verified (12ms)"
+                        : "$ Ready — click Run Test"}
                     </span>
-                    <span className="font-mono text-[11px] text-[#F1F4F9]/50">Instant Sync</span>
-                  </div>
-
-                  <div className="sb-segment-bar mb-5 grid w-full grid-cols-2 gap-1">
-                    {(Object.keys(heroDemos) as DemoLang[]).map((key) => {
-                      const active = activeLang === key;
-                      return (
-                        <button
-                          key={key}
-                          type="button"
-                          onClick={() => setGlobalLang(key as AppLanguage)}
-                          className={`sb-segment-item w-full justify-between ${
-                            active ? "sb-segment-item-active" : "sb-segment-item-idle"
-                          }`}
-                        >
-                          <span>{heroDemos[key].label}</span>
-                          {active && <IconCheck size={12} />}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <div className="border-l-2 border-[#0EA5E9] pl-4">
-                    <h2 className="mb-1 text-sm font-semibold text-white">{currentDemo.title}</h2>
-                    <p className="text-xs leading-relaxed text-[#F1F4F9]/75">
-                      {currentDemo.explanation}
-                    </p>
+                    {codeRan && <span className="shrink-0 font-bold text-[#F59E0B]">98%</span>}
                   </div>
                 </div>
 
-                <Link
-                  href="/verify/ver_abc123"
-                  className="mt-6 flex items-center justify-between border-t border-[#3B4D7A]/22 pt-4 text-xs transition-colors hover:text-[#0EA5E9]"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <IconAward size={16} className="shrink-0 text-[#F59E0B]" />
-                    <div>
-                      <p className="font-semibold text-white">Sample Audit Record</p>
-                      <p className="font-mono text-[11px] text-[#0EA5E9]">ver_abc123 · 85%</p>
+                {/* Right Language & Credential Seam Pane */}
+                <div className="flex flex-col justify-between bg-[#13192D] p-5 md:col-span-5">
+                  <div>
+                    <div className="mb-3 flex items-center justify-between border-b border-[#3B4D7A]/22 pb-2.5">
+                      <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#0EA5E9]">
+                        <IconGlobe size={12} />
+                        Language
+                      </span>
+                      <span className="font-mono text-[10px] text-[#F1F4F9]/50">Synced</span>
+                    </div>
+
+                    <div className="sb-segment-bar mb-4 grid w-full grid-cols-2 gap-1">
+                      {(Object.keys(heroDemos) as DemoLang[]).map((key) => {
+                        const active = activeLang === key;
+                        return (
+                          <button
+                            key={key}
+                            type="button"
+                            onClick={() => setGlobalLang(key as AppLanguage)}
+                            className={`sb-segment-item h-7 w-full justify-between px-2.5 text-[11px] ${
+                              active ? "sb-segment-item-active" : "sb-segment-item-idle"
+                            }`}
+                          >
+                            <span className="truncate">{heroDemos[key].label}</span>
+                            {active && <IconCheck size={11} />}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="border-l-2 border-[#0EA5E9] pl-3">
+                      <h2 className="mb-1 text-xs font-semibold text-white">
+                        {currentDemo.title}
+                      </h2>
+                      <p className="text-[11px] leading-relaxed text-[#F1F4F9]/72">
+                        {currentDemo.explanation}
+                      </p>
                     </div>
                   </div>
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0EA5E9]">
-                    Inspect →
-                  </span>
-                </Link>
+
+                  <Link
+                    href="/courses/1/learn/l1"
+                    className="mt-4 flex items-center justify-between border-t border-[#3B4D7A]/22 pt-3 font-mono text-[11px] font-semibold text-[#0EA5E9] hover:text-white"
+                  >
+                    <span>Open Full Coding Lab</span>
+                    <IconArrowRight size={12} />
+                  </Link>
+                </div>
               </div>
-            </div>
+            )}
+
+            {workbenchTab === "match" && (
+              <div className="space-y-4 p-5 sm:p-6">
+                <div className="flex items-center justify-between border-b border-[#3B4D7A]/22 pb-3 text-xs">
+                  <span className="font-mono text-[#0EA5E9]">
+                    GET /api/match-jobs?skills=React,TypeScript,Tailwind
+                  </span>
+                  <Link href="/jobs" className="font-semibold text-[#F59E0B] hover:underline">
+                    Open Job Board →
+                  </Link>
+                </div>
+                <div className="divide-y divide-[#3B4D7A]/22 rounded-xl border border-[#3B4D7A]/28 bg-[#12182B]">
+                  {[
+                    {
+                      title: "Frontend Developer — TechCorp Ethiopia",
+                      stack: "React · TypeScript · Tailwind",
+                      score: 100,
+                      href: "/jobs/job1",
+                    },
+                    {
+                      title: "Junior UI Engineer — Addis FinTech Labs",
+                      stack: "React · JavaScript · Tailwind",
+                      score: 67,
+                      href: "/jobs/job5",
+                    },
+                    {
+                      title: "Full Stack Developer — Innovate Hub",
+                      stack: "React · Next.js · PostgreSQL",
+                      score: 33,
+                      href: "/jobs/job3",
+                    },
+                  ].map((item) => (
+                    <Link
+                      key={item.title}
+                      href={item.href}
+                      className="flex items-center justify-between gap-4 px-4 py-3 text-xs transition-colors hover:bg-[#192038]"
+                    >
+                      <div>
+                        <div className="font-semibold text-white">{item.title}</div>
+                        <div className="font-mono text-[11px] text-[#F1F4F9]/60">{item.stack}</div>
+                      </div>
+                      <span
+                        className={`shrink-0 rounded px-2 py-0.5 font-mono text-xs font-bold tabular-nums ${
+                          item.score >= 67
+                            ? "bg-[#0EA5E9] text-[#151B30]"
+                            : "bg-[#F59E0B] text-[#151B30]"
+                        }`}
+                      >
+                        {item.score}%
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {workbenchTab === "audit" && (
+              <div className="space-y-4 p-5 sm:p-6">
+                <div className="flex items-center justify-between border-b border-[#3B4D7A]/22 pb-3 text-xs">
+                  <span className="font-mono text-[#0EA5E9]">
+                    GET /api/certificates/ver_abc123
+                  </span>
+                  <Link href="/verify/ver_abc123" className="font-semibold text-[#F59E0B] hover:underline">
+                    Verify Public Record →
+                  </Link>
+                </div>
+                <pre className="font-mono-code overflow-x-auto rounded-xl border border-[#3B4D7A]/28 bg-[#0F1426] p-4 text-xs leading-relaxed text-[#F1F4F9]">
+                  {JSON.stringify(
+                    {
+                      valid: true,
+                      verificationId: "ver_abc123",
+                      name: "Kenenisa Beyan",
+                      skill: "React Fundamentals Assessment",
+                      score: 85,
+                      issuedAt: "2026-05-15",
+                      source: "registry",
+                    },
+                    null,
+                    2
+                  )}
+                </pre>
+              </div>
+            )}
           </div>
         </div>
       </section>

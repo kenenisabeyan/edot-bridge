@@ -4,13 +4,14 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { Certificate } from "@/lib/mock-data/certificates";
 import {
+  CertificateSeal,
   IconArrowRight,
   IconAward,
   IconCheck,
   IconClock,
+  IconCopy,
   IconPrinter,
   IconSearch,
-  IconShare,
   IconShieldCheck,
   IconX,
 } from "@/components/ui/Icons";
@@ -206,21 +207,24 @@ export function VerifyLookup({ initialVerificationId }: { initialVerificationId?
 
           <div className="p-6 sm:p-8">
             <div className="grid grid-cols-1 divide-y divide-[#3B4D7A]/22 md:grid-cols-12 md:items-center md:divide-x md:divide-y-0">
-              <div className="space-y-4 pb-6 md:col-span-8 md:pr-6 md:pb-0">
-                <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
-                    Credential Holder
+              <div className="flex items-start gap-5 pb-6 md:col-span-8 md:pr-6 md:pb-0">
+                <CertificateSeal className="hidden shrink-0 sm:block" size={56} />
+                <div className="space-y-4">
+                  <div>
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
+                      Credential Holder
+                    </div>
+                    <div className="mt-1 text-2xl font-bold text-white">{record.name}</div>
                   </div>
-                  <div className="mt-1 text-2xl font-bold text-white">{record.name}</div>
-                </div>
 
-                <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
-                    Validated Competency
-                  </div>
-                  <div className="mt-1 flex items-center gap-2 text-lg font-semibold text-[#0EA5E9]">
-                    <IconAward className="h-5 w-5 text-[#F59E0B]" />
-                    {record.skill}
+                  <div>
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
+                      Validated Competency
+                    </div>
+                    <div className="mt-1 flex items-center gap-2 text-lg font-semibold text-[#0EA5E9]">
+                      <IconAward className="h-5 w-5 text-[#F59E0B]" />
+                      {record.skill}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -251,8 +255,12 @@ export function VerifyLookup({ initialVerificationId }: { initialVerificationId?
                   onClick={handleCopyShareUrl}
                   className="btn-cyan-outline h-9 px-3.5 text-xs"
                 >
-                  <IconShare className="h-3.5 w-3.5" />
-                  {copied ? "Link Copied" : "Copy Verification URL"}
+                  {copied ? (
+                    <IconCheck className="h-3.5 w-3.5 text-[#0EA5E9]" />
+                  ) : (
+                    <IconCopy className="h-3.5 w-3.5" />
+                  )}
+                  {copied ? "Copied Share Link" : "Copy Verification URL"}
                 </button>
                 <button
                   type="button"

@@ -8,8 +8,8 @@ import type { Certificate } from "@/lib/mock-data/certificates";
 import { Quiz } from "@/components/assessments/Quiz";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import type { QuizReviewItem } from "@/types";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import {
-  IconArrowLeft,
   IconArrowRight,
   IconAward,
   IconCheck,
@@ -115,13 +115,12 @@ export default function AssessmentDetailPage({
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-      <Link
-        href="/assessments"
-        className="inline-flex items-center gap-2 text-sm font-medium text-[#0EA5E9] transition-colors hover:text-white"
-      >
-        <IconArrowLeft className="h-4 w-4" />
-        Back to Assessments
-      </Link>
+      <Breadcrumbs
+        items={[
+          { label: "Assessments", href: "/assessments" },
+          { label: assessment.title },
+        ]}
+      />
 
       <header className="mt-5 mb-8">
         <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0EA5E9]">

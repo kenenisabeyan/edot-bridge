@@ -25,19 +25,35 @@ export function LessonCodePlayground({
 }) {
   const [code, setCode] = useState(playground.starterCode);
   const [results, setResults] = useState<TestResult[] | null>(null);
+  const [consoleLogs, setConsoleLogs] = useState<string[]>([]);
   const [runtimeError, setRuntimeError] = useState<string | null>(null);
   const [showingSolution, setShowingSolution] = useState(false);
 
+  const lineCount = Math.max(8, code.split("\n").length);
+  const lineNumbers = Array.from({ length: lineCount }, (_, i) => i + 1);
+
   function executeTests() {
     setRuntimeError(null);
+    const capturedLogs: string[] = [];
     const evaluated: TestResult[] = [];
+
+    const mockConsole = {
+      log: (...args: unknown[]) => {
+        capturedLogs.push(
+          args
+            .map((arg) => (typeof arg === "string" ? arg : JSON.stringify(arg)))
+            .join(" ")
+        );
+      },
+    };
 
     for (const test of playground.tests) {
       try {
         const evaluator = new Function(
+          "console",
           `"use strict";\n${code}\nreturn (${test.callExpression});`
         );
-        const rawActual = evaluator();
+        const rawActual = evaluator(mockConsole);
         const serializedActual = JSON.stringify(rawActual);
         const passed = serializedActual === test.expectedJson;
 
@@ -49,12 +65,14 @@ export function LessonCodePlayground({
           expected: test.expectedJson,
         });
       } catch (err) {
+        setConsoleLogs(capturedLogs);
         setRuntimeError(err instanceof Error ? err.message : "Syntax or runtime error");
         setResults(null);
         return;
       }
     }
 
+    setConsoleLogs(capturedLogs);
     setResults(evaluated);
     if (evaluated.length > 0 && evaluated.every((item) => item.passed)) {
       onAllPassed?.();
@@ -70,6 +88,7 @@ export function LessonCodePlayground({
       setShowingSolution(true);
     }
     setResults(null);
+    setConsoleLogs([]);
     setRuntimeError(null);
   }
 
@@ -106,6 +125,7 @@ export function LessonCodePlayground({
               setCode(playground.starterCode);
               setShowingSolution(false);
               setResults(null);
+              setConsoleLogs([]);
               setRuntimeError(null);
             }}
             className="btn-cyan-outline h-8 px-3 text-[11px]"
@@ -119,18 +139,14 @@ export function LessonCodePlayground({
           >
             {showingSolution ? "Restore Starter" : "Load Reference Solution"}
           </button>
-          <button
-            type="button"
-            onClick={executeTests}
-            className="btn-amber-cta h-8 px-3.5 text-xs"
-          >
+          <button type="button" onClick={executeTests} className="btn-amber-cta h-8 px-3.5 text-xs">
             <IconPlay className="h-3.5 w-3.5" />
             {runLabel}
           </button>
         </div>
       </div>
 
-      {/* Prompt & Code Editor */}
+      {/* Prompt & Code Editor with Synchronized Line-Number Gutter */}
       <div className="p-5 sm:p-6">
         <p className="mb-4 text-sm leading-relaxed text-[#F1F4F9]/88">{playground.prompt}</p>
 
@@ -140,17 +156,44 @@ export function LessonCodePlayground({
               <IconCode className="h-3.5 w-3.5 text-[#0EA5E9]" />
               challenge.js · ES Runtime
             </span>
-            <span>Tab = 2 spaces</span>
+            <span>Tab = 2 spaces · console.log() supported</span>
           </div>
-          <textarea
-            value={code}
-            onChange={(e) => setCode(e.target.value)}
-            onKeyDown={handleKeyDown}
-            spellCheck={false}
-            rows={8}
-            className="w-full resize-y bg-transparent p-4 font-mono text-xs leading-relaxed text-[#F1F4F9] focus:outline-none sm:text-[13px]"
-          />
+
+          <div className="flex">
+            {/* Line Number Gutter */}
+            <div
+              aria-hidden="true"
+              className="select-none border-r border-[#3B4D7A]/22 bg-[#12182B]/70 px-3 py-4 text-right font-mono text-xs leading-relaxed text-[#F1F4F9]/35 sm:text-[13px]"
+            >
+              {lineNumbers.map((num) => (
+                <div key={num}>{num}</div>
+              ))}
+            </div>
+
+            <textarea
+              value={code}
+              onChange={(e) => setCode(e.target.value)}
+              onKeyDown={handleKeyDown}
+              spellCheck={false}
+              rows={lineCount}
+              className="min-w-0 flex-1 resize-y bg-transparent p-4 font-mono text-xs leading-relaxed text-[#F1F4F9] focus:outline-none sm:text-[13px]"
+            />
+          </div>
         </div>
+
+        {/* Captured Stdout Console */}
+        {consoleLogs.length > 0 && (
+          <div className="mt-4 rounded-xl border border-[#3B4D7A]/28 bg-[#0F1426] p-3.5 font-mono text-xs">
+            <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#F1F4F9]/50">
+              Console Stdout
+            </div>
+            <div className="space-y-1 text-[#0EA5E9]">
+              {consoleLogs.map((line, i) => (
+                <div key={i}>&gt; {line}</div>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Execution Output */}
         {runtimeError && (
@@ -168,7 +211,7 @@ export function LessonCodePlayground({
                   : `${passedCount}/${results.length} assertions passing`}
               </span>
               {allPassed && (
-                <span className="rounded bg-[#0EA5E9] px-2 py-0.5 text-[11px] font-bold text-[#151B30]">
+                <span className="rounded bg-[#0EA5E9] px-2 py-0.5 font-mono text-[11px] font-bold text-[#151B30]">
                   PASS
                 </span>
               )}
