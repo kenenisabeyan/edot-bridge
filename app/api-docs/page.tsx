@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { IconCheck, IconCode, IconPlay, IconTerminal } from "@/components/ui/Icons";
 
 interface ApiEndpointDoc {
@@ -99,23 +100,16 @@ export default function ApiDocsPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <header className="luxury-box mb-8 p-8 sm:p-10">
-        <div className="mb-3 inline-flex items-center gap-2 rounded-md border border-[#3B4D7A] bg-[#151B30] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0EA5E9]">
-          <IconTerminal className="h-3.5 w-3.5" />
-          Platform REST Contract
-        </div>
-        <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          SkillBridge Developer API Reference
-        </h1>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#F1F4F9]/80">
-          Inspect live Next.js Route Handlers powering course delivery, translation fallback,
-          credential verification, and job marketplace endpoints.
-        </p>
-      </header>
+      <PageHeader
+        kicker="Platform REST Contract"
+        kickerIcon={<IconTerminal className="h-3.5 w-3.5" />}
+        title="SkillBridge Developer API Reference"
+        subtitle="Inspect live Next.js Route Handlers powering course delivery, technical translation glossaries, job matching, and certificate validation."
+      />
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Endpoint Directory */}
-        <aside className="space-y-2.5 lg:col-span-5">
+        <aside className="divide-y divide-[#3B4D7A]/22 overflow-hidden rounded-2xl border border-[#3B4D7A]/28 bg-[#12182B] lg:col-span-5">
           {ENDPOINTS.map((ep) => {
             const active = ep.id === selected.id;
             return (
@@ -127,10 +121,8 @@ export default function ApiDocsPage() {
                   setLiveStatus(null);
                   setLiveOutput(null);
                 }}
-                className={`flex w-full items-center justify-between gap-3 rounded-xl border p-4 text-left transition-colors ${
-                  active
-                    ? "border-[#0EA5E9] bg-[#192038] text-white"
-                    : "border-[#3B4D7A]/80 bg-[#192038]/60 text-[#F1F4F9]/80 hover:border-[#0EA5E9]/60"
+                className={`flex w-full cursor-pointer items-center justify-between gap-3 p-4 text-left transition-colors ${
+                  active ? "bg-[#192038] text-white" : "text-[#F1F4F9]/80 hover:bg-[#161D33]"
                 }`}
               >
                 <div className="min-w-0">
@@ -148,7 +140,7 @@ export default function ApiDocsPage() {
                       {ep.path}
                     </span>
                   </div>
-                  <p className="mt-1.5 line-clamp-1 text-xs text-[#F1F4F9]/65">{ep.summary}</p>
+                  <p className="mt-1.5 line-clamp-1 text-xs text-[#F1F4F9]/60">{ep.summary}</p>
                 </div>
               </button>
             );
@@ -156,11 +148,11 @@ export default function ApiDocsPage() {
         </aside>
 
         {/* Inspector & Live Console */}
-        <section className="luxury-box flex flex-col p-6 sm:p-8 lg:col-span-7">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#3B4D7A]/60 pb-5">
+        <section className="sb-workbench flex flex-col lg:col-span-7">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#3B4D7A]/26 bg-[#12182B] px-6 py-4">
             <div className="flex items-center gap-3">
               <span
-                className={`rounded-md px-2.5 py-1 font-mono text-xs font-bold ${
+                className={`rounded px-2.5 py-0.5 font-mono text-xs font-bold ${
                   selected.method === "GET"
                     ? "bg-[#0EA5E9] text-[#151B30]"
                     : "bg-[#F59E0B] text-[#151B30]"
@@ -168,7 +160,7 @@ export default function ApiDocsPage() {
               >
                 {selected.method}
               </span>
-              <code className="font-mono text-base font-semibold text-white">
+              <code className="font-mono text-sm font-semibold text-white sm:text-base">
                 {selected.testUrl || selected.path}
               </code>
             </div>
@@ -177,52 +169,54 @@ export default function ApiDocsPage() {
               type="button"
               disabled={running}
               onClick={() => runLiveProbe(selected)}
-              className="btn-amber-cta inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold disabled:opacity-60"
+              className="btn-amber-cta h-9 px-4 text-xs disabled:opacity-60"
             >
               <IconPlay className="h-3.5 w-3.5" />
               {running ? "Executing..." : "Execute Live Request"}
             </button>
           </div>
 
-          <p className="mt-5 text-sm leading-relaxed text-[#F1F4F9]/85">{selected.summary}</p>
+          <div className="flex flex-1 flex-col p-6">
+            <p className="text-sm leading-relaxed text-[#F1F4F9]/85">{selected.summary}</p>
 
-          <div className="mt-5 flex items-center gap-4 text-xs text-[#F1F4F9]/75">
-            <span className="inline-flex items-center gap-1.5">
-              <IconCheck className="h-3.5 w-3.5 text-[#0EA5E9]" />
-              Access: <strong className="text-white">{selected.auth}</strong>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <IconCode className="h-3.5 w-3.5 text-[#0EA5E9]" />
-              Format: <strong className="text-white">application/json</strong>
-            </span>
-          </div>
+            <div className="mt-4 flex items-center gap-5 border-b border-[#3B4D7A]/22 pb-4 text-xs text-[#F1F4F9]/70">
+              <span className="inline-flex items-center gap-1.5">
+                <IconCheck className="h-3.5 w-3.5 text-[#0EA5E9]" />
+                Access: <strong className="text-white">{selected.auth}</strong>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <IconCode className="h-3.5 w-3.5 text-[#0EA5E9]" />
+                Format: <strong className="text-white">application/json</strong>
+              </span>
+            </div>
 
-          {selected.sampleBody && (
-            <div className="mt-5 rounded-xl border border-[#3B4D7A] bg-[#151B30] p-4">
-              <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/60">
-                Sample JSON Payload
+            {selected.sampleBody && (
+              <div className="mt-4 sb-well p-4">
+                <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
+                  Sample JSON Payload
+                </div>
+                <pre className="overflow-x-auto font-mono text-xs text-[#0EA5E9]">
+                  {selected.sampleBody}
+                </pre>
               </div>
-              <pre className="overflow-x-auto font-mono text-xs text-[#0EA5E9]">
-                {selected.sampleBody}
+            )}
+
+            {/* Output Console */}
+            <div className="mt-5 flex-1 sb-well p-4">
+              <div className="mb-2 flex items-center justify-between border-b border-[#3B4D7A]/22 pb-2 text-xs">
+                <span className="font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
+                  Live Response Console
+                </span>
+                {liveStatus && (
+                  <span className="rounded bg-[#0EA5E9]/15 px-2 py-0.5 font-mono font-semibold text-[#0EA5E9]">
+                    {liveStatus}
+                  </span>
+                )}
+              </div>
+              <pre className="max-h-72 overflow-auto font-mono text-xs leading-relaxed text-[#F1F4F9]/90">
+                {liveOutput || 'Click "Execute Live Request" to inspect the live route output.'}
               </pre>
             </div>
-          )}
-
-          {/* Output Window */}
-          <div className="mt-6 flex-1 rounded-xl border border-[#3B4D7A] bg-[#151B30] p-4">
-            <div className="mb-2 flex items-center justify-between border-b border-[#3B4D7A]/50 pb-2 text-xs">
-              <span className="font-semibold uppercase tracking-wider text-[#F1F4F9]/65">
-                Live Response Console
-              </span>
-              {liveStatus && (
-                <span className="rounded bg-[#0EA5E9]/15 px-2 py-0.5 font-mono font-semibold text-[#0EA5E9]">
-                  {liveStatus}
-                </span>
-              )}
-            </div>
-            <pre className="max-h-72 overflow-auto font-mono text-xs leading-relaxed text-[#F1F4F9]/90">
-              {liveOutput || 'Click "Execute Live Request" to inspect the live route output.'}
-            </pre>
           </div>
         </section>
       </div>

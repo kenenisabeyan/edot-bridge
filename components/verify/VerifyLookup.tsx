@@ -148,31 +148,31 @@ export function VerifyLookup({ initialVerificationId }: { initialVerificationId?
 
   return (
     <div className="space-y-8">
-      {/* Lookup Bar */}
-      <form onSubmit={handleFormSubmit} className="luxury-box p-6 sm:p-8">
+      {/* Unified Lookup Panel */}
+      <form onSubmit={handleFormSubmit} className="sb-panel p-6 sm:p-7">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
-            <IconSearch className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#F1F4F9]/60" />
+            <IconSearch className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#F1F4F9]/55" />
             <input
               type="text"
               value={queryId}
               onChange={(e) => setQueryId(e.target.value)}
               placeholder="Enter Verification ID (e.g. ver_abc123)"
-              className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] py-3 pr-4 pl-11 font-mono text-sm text-white placeholder:font-sans placeholder:text-[#F1F4F9]/45 focus:border-[#0EA5E9] focus:outline-none"
+              className="sb-input h-11 pr-4 pl-10 font-mono text-sm placeholder:font-sans"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading || !queryId.trim()}
-            className="btn-amber-cta inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold disabled:opacity-50"
+            className="btn-amber-cta h-11 shrink-0 px-6 disabled:opacity-50"
           >
             <IconShieldCheck className="h-4 w-4" />
             {loading ? "Checking Ledger..." : "Verify Credential"}
           </button>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-[#F1F4F9]/65">
+        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#3B4D7A]/22 pt-3.5 text-xs text-[#F1F4F9]/60">
           <span>Sample registry ID:</span>
           <button
             type="button"
@@ -180,20 +180,20 @@ export function VerifyLookup({ initialVerificationId }: { initialVerificationId?
               setQueryId("ver_abc123");
               runVerification("ver_abc123");
             }}
-            className="rounded-md border border-[#3B4D7A] bg-[#151B30] px-2.5 py-1 font-mono font-semibold text-[#0EA5E9] transition-colors hover:border-[#0EA5E9]"
+            className="btn-cyan-outline h-7 px-2.5 font-mono text-xs text-[#0EA5E9]"
           >
             ver_abc123
           </button>
         </div>
       </form>
 
-      {/* Valid Certificate Card */}
+      {/* Valid Certificate Record */}
       {record && (
-        <section className="luxury-box overflow-hidden p-0">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#3B4D7A] bg-[#151B30] px-6 py-4 sm:px-8">
+        <section className="sb-workbench">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#3B4D7A]/26 bg-[#12182B] px-6 py-4 sm:px-8">
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#0EA5E9] text-[#151B30]">
-                <IconCheck className="h-4 w-4" />
+              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#0EA5E9] text-[#151B30]">
+                <IconCheck className="h-3.5 w-3.5" />
               </span>
               <span className="text-sm font-semibold text-white">
                 Authentic SkillBridge Credential
@@ -205,17 +205,17 @@ export function VerifyLookup({ initialVerificationId }: { initialVerificationId?
           </div>
 
           <div className="p-6 sm:p-8">
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-center">
-              <div className="space-y-4 md:col-span-8">
+            <div className="grid grid-cols-1 divide-y divide-[#3B4D7A]/22 md:grid-cols-12 md:items-center md:divide-x md:divide-y-0">
+              <div className="space-y-4 pb-6 md:col-span-8 md:pr-6 md:pb-0">
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#F1F4F9]/60">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
                     Credential Holder
                   </div>
                   <div className="mt-1 text-2xl font-bold text-white">{record.name}</div>
                 </div>
 
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#F1F4F9]/60">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
                     Validated Competency
                   </div>
                   <div className="mt-1 flex items-center gap-2 text-lg font-semibold text-[#0EA5E9]">
@@ -225,22 +225,22 @@ export function VerifyLookup({ initialVerificationId }: { initialVerificationId?
                 </div>
               </div>
 
-              <div className="rounded-xl border border-[#3B4D7A] bg-[#151B30] p-5 text-center md:col-span-4">
-                <div className="text-xs uppercase tracking-wider text-[#F1F4F9]/65">
+              <div className="pt-6 text-left md:col-span-4 md:pl-8 md:pt-0">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
                   Assessment Score
                 </div>
                 <div className="mt-1 text-4xl font-bold tabular-nums text-[#F59E0B]">
                   {record.score}%
                 </div>
-                <div className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#F1F4F9]/70">
+                <div className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#F1F4F9]/65">
                   <IconClock className="h-3.5 w-3.5 text-[#0EA5E9]" />
                   Issued {record.issuedAt}
                 </div>
               </div>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#3B4D7A]/60 pt-5">
-              <span className="text-xs text-[#F1F4F9]/65">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#3B4D7A]/22 pt-5">
+              <span className="text-xs text-[#F1F4F9]/60">
                 Verification Source:{" "}
                 <strong className="font-mono text-[#F1F4F9]">{record.source}</strong>
               </span>
@@ -249,7 +249,7 @@ export function VerifyLookup({ initialVerificationId }: { initialVerificationId?
                 <button
                   type="button"
                   onClick={handleCopyShareUrl}
-                  className="btn-cyan-outline inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold"
+                  className="btn-cyan-outline h-9 px-3.5 text-xs"
                 >
                   <IconShare className="h-3.5 w-3.5" />
                   {copied ? "Link Copied" : "Copy Verification URL"}
@@ -257,7 +257,7 @@ export function VerifyLookup({ initialVerificationId }: { initialVerificationId?
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="btn-cyan-outline inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold"
+                  className="btn-cyan-outline h-9 px-3.5 text-xs"
                 >
                   <IconPrinter className="h-3.5 w-3.5" />
                   Print Record
@@ -270,7 +270,7 @@ export function VerifyLookup({ initialVerificationId }: { initialVerificationId?
 
       {/* Not Found State */}
       {notFoundError && (
-        <section className="luxury-box flex flex-col items-start gap-4 border-[#F59E0B]/50 p-6 sm:flex-row sm:items-center sm:justify-between">
+        <section className="luxury-box-amber flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
             <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 text-[#F59E0B]">
               <IconX className="h-4 w-4" />
@@ -281,10 +281,7 @@ export function VerifyLookup({ initialVerificationId }: { initialVerificationId?
             </div>
           </div>
 
-          <Link
-            href="/assessments"
-            className="btn-cyan-outline inline-flex shrink-0 items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold"
-          >
+          <Link href="/assessments" className="btn-cyan-outline h-9 shrink-0 px-4 text-xs">
             Earn Credential
             <IconArrowRight className="h-3.5 w-3.5" />
           </Link>

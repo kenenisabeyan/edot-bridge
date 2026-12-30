@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { PageHeader } from "@/components/ui/PageHeader";
 import {
   IconArrowRight,
   IconAward,
@@ -84,7 +85,8 @@ const LEADERBOARD_DATA: RankedEngineer[] = [
 const TRACK_FILTERS = ["All Tracks", "Frontend", "Data & AI", "Core JS"] as const;
 
 export default function LeaderboardPage() {
-  const [selectedTrack, setSelectedTrack] = useState<(typeof TRACK_FILTERS)[number]>("All Tracks");
+  const [selectedTrack, setSelectedTrack] =
+    useState<(typeof TRACK_FILTERS)[number]>("All Tracks");
 
   const rows = LEADERBOARD_DATA.filter(
     (row) => selectedTrack === "All Tracks" || row.track === selectedTrack
@@ -92,36 +94,21 @@ export default function LeaderboardPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <section className="luxury-box p-8 sm:p-10">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
-            <div className="mb-3 inline-flex items-center gap-2 rounded-md border border-[#3B4D7A] bg-[#151B30] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0EA5E9]">
-              <IconTrendingUp className="h-3.5 w-3.5" />
-              Merit & Consistency Ledger
-            </div>
-            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Top Verified Contributors
-            </h1>
-            <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#F1F4F9]/80">
-              Rankings reflect completed engineering modules and passed skill assessments across the
-              SkillBridge community.
-            </p>
-          </div>
+      <PageHeader
+        kicker="Merit & Consistency Ledger"
+        kickerIcon={<IconTrendingUp className="h-3.5 w-3.5" />}
+        title="Top Verified Contributors"
+        subtitle="Rankings reflect completed coding labs and passed timed evaluations across the SkillBridge engineering community."
+        actions={
+          <Link href="/assessments" className="btn-amber-cta h-10 px-5">
+            <span>Climb Rankings</span>
+            <IconArrowRight className="h-4 w-4" />
+          </Link>
+        }
+      />
 
-          <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
-            <Link
-              href="/assessments"
-              className="btn-amber-cta inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
-            >
-              Climb Rankings
-              <IconArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Filter Pills */}
-      <div className="mt-8 flex flex-wrap gap-2">
+      {/* Segmented Filter */}
+      <div className="sb-segment-bar">
         {TRACK_FILTERS.map((track) => {
           const active = selectedTrack === track;
           return (
@@ -129,10 +116,8 @@ export default function LeaderboardPage() {
               key={track}
               type="button"
               onClick={() => setSelectedTrack(track)}
-              className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
-                active
-                  ? "bg-[#0EA5E9] font-semibold text-[#151B30]"
-                  : "border border-[#3B4D7A] bg-[#192038] text-[#F1F4F9]/85 hover:border-[#0EA5E9]/70"
+              className={`sb-segment-item ${
+                active ? "sb-segment-item-active" : "sb-segment-item-idle"
               }`}
             >
               {track}
@@ -142,11 +127,11 @@ export default function LeaderboardPage() {
       </div>
 
       {/* Rankings Ledger Table */}
-      <section className="luxury-box mt-6 overflow-hidden p-0">
+      <section className="sb-workbench mt-6">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[680px] border-collapse text-left">
             <thead>
-              <tr className="border-b border-[#3B4D7A] bg-[#151B30] text-xs font-semibold uppercase tracking-wider text-[#F1F4F9]/65">
+              <tr className="border-b border-[#3B4D7A]/26 bg-[#12182B] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F1F4F9]/55">
                 <th className="px-6 py-4">Rank</th>
                 <th className="px-6 py-4">Engineer</th>
                 <th className="px-6 py-4">Focus Track</th>
@@ -155,12 +140,9 @@ export default function LeaderboardPage() {
                 <th className="px-6 py-4 text-right">Total Points</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#3B4D7A]/60 text-sm">
+            <tbody className="divide-y divide-[#3B4D7A]/22 text-sm">
               {rows.map((row) => (
-                <tr
-                  key={row.handle}
-                  className="transition-colors hover:bg-[#151B30]/60"
-                >
+                <tr key={row.handle} className="transition-colors hover:bg-[#192038]/55">
                   <td className="px-6 py-4">
                     <span
                       className={`inline-flex h-8 w-8 items-center justify-center rounded-lg font-mono text-xs font-bold tabular-nums ${
@@ -168,7 +150,7 @@ export default function LeaderboardPage() {
                           ? "bg-[#F59E0B] text-[#151B30]"
                           : row.rank === 2
                             ? "bg-[#0EA5E9] text-[#151B30]"
-                            : "border border-[#3B4D7A] bg-[#151B30] text-white"
+                            : "border border-[#3B4D7A]/35 bg-[#12182B] text-white"
                       }`}
                     >
                       {String(row.rank).padStart(2, "0")}
@@ -177,7 +159,7 @@ export default function LeaderboardPage() {
 
                   <td className="px-6 py-4">
                     <div className="font-semibold text-white">{row.name}</div>
-                    <div className="mt-0.5 text-xs text-[#F1F4F9]/60">
+                    <div className="mt-0.5 text-xs text-[#F1F4F9]/55">
                       <Link
                         href={`/portfolio/${row.handle}`}
                         className="text-[#0EA5E9] hover:underline"
@@ -189,7 +171,7 @@ export default function LeaderboardPage() {
                   </td>
 
                   <td className="px-6 py-4">
-                    <span className="rounded-md border border-[#3B4D7A] bg-[#151B30] px-2.5 py-1 text-xs font-medium text-[#F1F4F9]/90">
+                    <span className="rounded-md border border-[#3B4D7A]/30 bg-[#12182B] px-2.5 py-1 text-xs font-medium text-[#F1F4F9]/85">
                       {row.track}
                     </span>
                   </td>
@@ -200,7 +182,7 @@ export default function LeaderboardPage() {
                         <IconAward className="h-3.5 w-3.5 text-[#F59E0B]" />
                         {row.verifiedBadges}
                       </span>
-                      <span className="inline-flex items-center gap-1 tabular-nums text-[#F1F4F9]/70">
+                      <span className="inline-flex items-center gap-1 tabular-nums text-[#F1F4F9]/65">
                         <IconCheck className="h-3.5 w-3.5 text-[#0EA5E9]" />
                         {row.modulesCompleted} modules
                       </span>
@@ -208,7 +190,7 @@ export default function LeaderboardPage() {
                   </td>
 
                   <td className="px-6 py-4">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium tabular-nums text-[#F1F4F9]/85">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium tabular-nums text-[#F1F4F9]/80">
                       <IconFlame className="h-3.5 w-3.5 text-[#F59E0B]" />
                       {row.streakDays}d streak
                     </span>
@@ -223,10 +205,10 @@ export default function LeaderboardPage() {
           </table>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#3B4D7A]/60 bg-[#151B30]/75 px-6 py-3.5 text-xs text-[#F1F4F9]/70">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#3B4D7A]/24 bg-[#12182B] px-6 py-3.5 text-xs text-[#F1F4F9]/65">
           <span className="inline-flex items-center gap-2">
             <IconShieldCheck className="h-4 w-4 text-[#0EA5E9]" />
-            Verified badges weigh 3x higher than passive lesson views.
+            Verified badges carry 3x weight relative to passive views.
           </span>
           <Link href="/dashboard" className="font-semibold text-[#0EA5E9] hover:text-white">
             Open Your Learner Progress →
