@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useLanguage, type AppLanguage } from "@/lib/language-context";
 import { LiveCommunityPulse } from "@/components/home/LiveCommunityPulse";
 import { InteractiveStudioHub } from "@/components/home/InteractiveStudioHub";
 import {
@@ -152,10 +153,14 @@ const faqs = [
 ];
 
 export default function Home() {
+  const { lang: globalLang, setLang: setGlobalLang, ui } = useLanguage();
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
-  const [activeLang, setActiveLang] = useState<DemoLang>("om");
   const [codeRan, setCodeRan] = useState(false);
 
+  const activeLang: DemoLang =
+    globalLang === "om" || globalLang === "am" || globalLang === "sw" || globalLang === "en"
+      ? globalLang
+      : "om";
   const currentDemo = heroDemos[activeLang];
 
   return (
@@ -168,17 +173,17 @@ export default function Home() {
           <div className="max-w-3xl mx-auto text-center mb-12">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#192038] border border-[#3B4D7A]/60 text-xs font-semibold text-[#0EA5E9] mb-6">
               <IconSparkles size={13} />
-              <span>SkillBridge 2.0 • Multilingual Learning & Credential Infrastructure</span>
+              <span>{ui.hero.badge}</span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-white mb-5">
-              Learn in your language.{" "}
-              <span className="text-[#0EA5E9]">Certify real skill.</span>{" "}
-              Get hired directly.
+              {ui.hero.titleStart}
+              <span className="text-[#0EA5E9]">{ui.hero.titleHighlight}</span>
+              {ui.hero.titleEnd}
             </h1>
 
             <p className="text-base sm:text-lg text-[#F1F4F9]/80 max-w-2xl mx-auto mb-8 leading-relaxed">
-              Interactive software engineering curricula translated into Afaan Oromoo, Amharic, and English, backed by timed proctored assessments and verifiable public credentials.
+              {ui.hero.subtitle}
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-7">
@@ -186,7 +191,7 @@ export default function Home() {
                 href="/courses"
                 className="btn-amber-cta w-full sm:w-auto px-7 py-3.5 rounded-xl text-sm font-bold inline-flex items-center justify-center gap-2"
               >
-                <span>Start Learning Free</span>
+                <span>{ui.hero.primaryCta}</span>
                 <IconArrowRight size={15} />
               </Link>
               <Link
@@ -194,7 +199,7 @@ export default function Home() {
                 className="btn-cyan-outline w-full sm:w-auto px-6 py-3.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2"
               >
                 <IconShieldCheck size={15} className="text-[#0EA5E9]" />
-                <span>Verify a Credential</span>
+                <span>{ui.hero.secondaryCta}</span>
               </Link>
             </div>
 
@@ -296,7 +301,7 @@ export default function Home() {
                         <button
                           key={key}
                           type="button"
-                          onClick={() => setActiveLang(key)}
+                          onClick={() => setGlobalLang(key as AppLanguage)}
                           className={`px-3 py-2 rounded-lg text-xs font-semibold transition-all text-left flex items-center justify-between cursor-pointer ${
                             active
                               ? "bg-[#0EA5E9] text-[#151B30] font-bold"
