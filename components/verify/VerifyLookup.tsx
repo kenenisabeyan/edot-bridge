@@ -22,56 +22,73 @@ export function VerifyLookup({ initialCode = "" }: { initialCode?: string }) {
   const [notFoundError, setNotFoundError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
-  const runVerification = useCallback(
-    async (targetCode: string) => {
+  const performLookup = useCallback(
+    async (targetCode: string): Promise<{ data?: VerificationResult; error?: string }> => {
       const cleaned = targetCode.trim();
-      if (!cleaned) return;
-      setLoading(true);
-      setNotFoundError(null);
-      setResult(null);
+      if (!cleaned) return {};
 
       try {
         const res = await fetch(`/api/certificates/${encodeURIComponent(cleaned)}`);
         if (res.ok) {
           const data = (await res.json()) as VerificationResult;
-          setResult(data);
-          return;
+          return { data };
         }
       } catch {
-        // Check client earned cache if network unavailable
-      } finally {
-        setLoading(false);
+        // Fallback to local vault check
       }
 
       const localCert = earnedCerts.find((c) => c.verificationId === cleaned);
       if (localCert) {
-        setResult({
-          valid: true,
-          verificationId: localCert.verificationId,
-          name: "Verified SkillBridge Learner",
-          skill: localCert.skillName,
-          score: localCert.score,
-          issuedAt: localCert.issuedAt,
-          source: "local-session-vault",
-        });
-      } else {
-        setNotFoundError(
-          `No credential matching ID "${cleaned}" was found in the SkillBridge Registry.`
-        );
+        return {
+          data: {
+            valid: true,
+            verificationId: localCert.verificationId,
+            name: "Verified SkillBridge Learner",
+            skill: localCert.skillName,
+            score: localCert.score,
+            issuedAt: localCert.issuedAt,
+            source: "local-session-vault",
+          },
+        };
       }
+
+      return {
+        error: `No credential matching ID "${cleaned}" was found in the SkillBridge Registry.`,
+      };
     },
     [earnedCerts]
   );
 
+  const runVerification = async (targetCode: string) => {
+    const cleaned = targetCode.trim();
+    if (!cleaned) return;
+    setLoading(true);
+    setNotFoundError(null);
+    setResult(null);
+
+    const outcome = await performLookup(cleaned);
+    setResult(outcome.data ?? null);
+    setNotFoundError(outcome.error ?? null);
+    setLoading(false);
+  };
+
   useEffect(() => {
-    if (initialCode) {
-      runVerification(initialCode);
-    }
-  }, [initialCode, runVerification]);
+    if (!initialCode) return;
+    let active = true;
+    performLookup(initialCode).then((outcome) => {
+      if (!active) return;
+      setResult(outcome.data ?? null);
+      setNotFoundError(outcome.error ?? null);
+      setLoading(false);
+    });
+    return () => {
+      active = false;
+    };
+  }, [initialCode, performLookup]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    runVerification(code);
+    void runVerification(code);
   };
 
   return (
@@ -108,7 +125,7 @@ export function VerifyLookup({ initialCode = "" }: { initialCode?: string }) {
             type="button"
             onClick={() => {
               setCode("ver_abc123");
-              runVerification("ver_abc123");
+              void runVerification("ver_abc123");
             }}
             className="nested-box px-2.5 py-1 text-[11px] font-mono font-bold text-[#0EA5E9] hover:border-[#0EA5E9] cursor-pointer"
           >
@@ -120,7 +137,7 @@ export function VerifyLookup({ initialCode = "" }: { initialCode?: string }) {
               type="button"
               onClick={() => {
                 setCode(c.verificationId);
-                runVerification(c.verificationId);
+                void runVerification(c.verificationId);
               }}
               className="nested-box px-2.5 py-1 text-[11px] font-mono font-bold text-[#F59E0B] hover:border-[#F59E0B] cursor-pointer"
             >
@@ -130,7 +147,6 @@ export function VerifyLookup({ initialCode = "" }: { initialCode?: string }) {
         </div>
       </form>
 
-      {/* Not Found State */}
       {notFoundError && (
         <div className="luxury-box-amber p-7 text-center">
           <div className="text-4xl mb-3">⚠️</div>
@@ -139,7 +155,6 @@ export function VerifyLookup({ initialCode = "" }: { initialCode?: string }) {
         </div>
       )}
 
-      {/* Valid Verification Seal */}
       {result && result.valid && (
         <div className="luxury-box p-8 sm:p-10 border-[#0EA5E9]/50 shadow-2xl relative">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-[#3B4D7A]/40">

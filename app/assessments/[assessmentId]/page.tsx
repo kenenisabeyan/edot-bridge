@@ -2,13 +2,19 @@
 import { useState, use } from "react";
 import { notFound } from "next/navigation";
 import { mockAssessments } from "@/lib/mock-data/assessments";
+import type { Certificate } from "@/lib/mock-data/certificates";
 import { Quiz } from "@/components/assessments/Quiz";
 import { Button } from "@/components/ui/button";
+import { useLocalStorage } from "@/hooks/useLocalStorage";
 import Link from "next/link";
 import type { QuizReviewItem } from "@/types";
 
 export default function AssessmentPage({ params }: { params: Promise<{ assessmentId: string }> }) {
   const { assessmentId } = use(params);
+  const [earnedCerts, setEarnedCerts] = useLocalStorage<Certificate[]>(
+    "skillbridge_earned_certificates",
+    []
+  );
   const [result, setResult] = useState<{
     score: number;
     passed: boolean;
@@ -111,9 +117,14 @@ export default function AssessmentPage({ params }: { params: Promise<{ assessmen
             {/* Action Buttons */}
             <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap", marginBottom: 28 }}>
               {result.passed ? (
-                <Button asChild className="btn-amber-cta rounded-xl font-extrabold px-8 py-3.5">
-                  <Link href="/my-certificates">View in My Certificates 🎓</Link>
-                </Button>
+                <>
+                  <Button asChild className="btn-amber-cta rounded-xl font-extrabold px-8 py-3.5">
+                    <Link href="/my-certificates">View in My Certificates 🎓</Link>
+                  </Button>
+                  <Button asChild className="btn-cyan-outline rounded-xl font-bold px-6 py-3.5 border-none">
+                    <Link href={`/verify/${result.certCode}`}>🛡️ Verify Public Seal</Link>
+                  </Button>
+                </>
               ) : (
                 <button
                   type="button"
@@ -248,6 +259,21 @@ export default function AssessmentPage({ params }: { params: Promise<{ assessmen
           assessment={assessment}
           onComplete={(score, passed, review) => {
             const certCode = `SB-${assessment.id.toUpperCase()}-${Date.now().toString(36).slice(-6).toUpperCase()}`;
+            if (passed) {
+              const newCert: Certificate = {
+                id: `earned-${Date.now()}`,
+                userId: "user1",
+                assessmentId: assessment.id,
+                skillName: assessment.title,
+                score,
+                issuedAt: new Date().toISOString().slice(0, 10),
+                verificationId: certCode,
+              };
+              const alreadySaved = earnedCerts.some((c) => c.verificationId === certCode);
+              if (!alreadySaved) {
+                setEarnedCerts((prev) => [newCert, ...prev]);
+              }
+            }
             setResult({ score, passed, review, certCode });
           }}
         />

@@ -1,10 +1,13 @@
 "use client";
 import { mockCourses } from "@/lib/mock-data/courses";
 import { Button } from "@/components/ui/button";
+import { useLocalStorage } from "@/hooks/useLocalStorage";
 import Link from "next/link";
 
+const BASELINE_PROGRESS: Record<string, number> = { "1": 45, "2": 10, "3": 0 };
+
 export default function MyCoursesPage() {
-  const progressData: Record<string, number> = { "1": 45, "2": 10, "3": 0 };
+  const [completedLessons] = useLocalStorage<string[]>("skillbridge_completed_lessons", []);
 
   return (
     <div style={{ maxWidth: 1000, margin: "0 auto" }}>
@@ -13,13 +16,19 @@ export default function MyCoursesPage() {
           My Enrolled Courses
         </h1>
         <p style={{ color: "#F1F4F9", fontSize: 15, margin: 0, opacity: 0.8 }}>
-          Track your course completion, lesson progress, and access interactive coding playgrounds.
+          Track your live lesson completion across modules and launch the interactive coding playground.
         </p>
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
         {mockCourses.map((course) => {
-          const progress = progressData[course.id] || 0;
+          const totalLessons = course.lessons?.length || 1;
+          const completedInCourse = (course.lessons || []).filter((l) =>
+            completedLessons.includes(`${course.id}:${l.id}`)
+          ).length;
+          const livePct = Math.round((completedInCourse / totalLessons) * 100);
+          const progress = completedInCourse > 0 ? livePct : BASELINE_PROGRESS[course.id] || 0;
+
           return (
             <div
               key={course.id}
@@ -28,13 +37,23 @@ export default function MyCoursesPage() {
                 padding: "26px 30px",
               }}
             >
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 16, marginBottom: 20 }}>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: 16,
+                  marginBottom: 20,
+                }}
+              >
                 <div>
                   <h3 style={{ color: "#FFFFFF", fontSize: 20, fontWeight: 800, margin: "0 0 4px" }}>
                     {course.title}
                   </h3>
                   <p style={{ color: "#0EA5E9", fontSize: 13, fontWeight: 700, margin: 0 }}>
-                    {course.lessons?.length || 0} lessons • Verified curriculum
+                    {course.lessons?.length || 0} lessons
+                    {completedInCourse > 0 ? ` • ${completedInCourse} completed live` : " • Verified curriculum"}
                   </p>
                 </div>
 
@@ -47,7 +66,7 @@ export default function MyCoursesPage() {
                       padding: "4px 14px",
                       borderRadius: 999,
                       color: progress === 0 ? "#F1F4F9" : progress >= 100 ? "#0EA5E9" : "#F59E0B",
-                      border: `1px solid ${progress === 0 ? "rgba(59,77,122,0.5)" : progress >= 100 ? "#0EA5E9" : "#F59E0B"}`
+                      border: `1px solid ${progress === 0 ? "rgba(59,77,122,0.5)" : progress >= 100 ? "#0EA5E9" : "#F59E0B"}`,
                     }}
                   >
                     {progress === 0 ? "Not Started" : progress >= 100 ? "Completed" : "In Progress"}
@@ -60,19 +79,29 @@ export default function MyCoursesPage() {
                 </div>
               </div>
 
-              {/* Progress bar */}
               <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, fontWeight: 700, marginBottom: 8 }}>
                 <span style={{ color: "#F1F4F9", opacity: 0.75 }}>Curriculum Progress</span>
                 <span style={{ color: "#0EA5E9" }}>{progress}%</span>
               </div>
-              <div style={{ height: 8, borderRadius: 999, backgroundColor: "rgba(0,0,0,0.5)", overflow: "hidden", border: "1px solid rgba(59,77,122,0.4)" }}>
+              <div
+                style={{
+                  height: 8,
+                  borderRadius: 999,
+                  backgroundColor: "rgba(0,0,0,0.5)",
+                  overflow: "hidden",
+                  border: "1px solid rgba(59,77,122,0.4)",
+                }}
+              >
                 <div
                   style={{
                     height: "100%",
                     width: `${progress}%`,
                     backgroundColor: progress >= 80 ? "#F59E0B" : "#0EA5E9",
                     borderRadius: 999,
-                    boxShadow: progress >= 80 ? "0 0 10px rgba(245,158,11,0.7)" : "0 0 10px rgba(14,165,233,0.7)"
+                    boxShadow:
+                      progress >= 80
+                        ? "0 0 10px rgba(245,158,11,0.7)"
+                        : "0 0 10px rgba(14,165,233,0.7)",
                   }}
                 />
               </div>

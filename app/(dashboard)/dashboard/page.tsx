@@ -1,6 +1,8 @@
 "use client";
 import { useAuth } from "@/lib/use-auth";
 import { mockCourses } from "@/lib/mock-data/courses";
+import { mockCertificates, type Certificate } from "@/lib/mock-data/certificates";
+import { useLocalStorage } from "@/hooks/useLocalStorage";
 import Link from "next/link";
 
 const statCards = [
@@ -57,7 +59,22 @@ const recommended = [
 
 export default function DashboardPage() {
   const { user } = useAuth();
+  const [earnedCerts] = useLocalStorage<Certificate[]>("skillbridge_earned_certificates", []);
+  const [appliedJobs] = useLocalStorage<string[]>("skillbridge_applied_jobs", []);
+  const [completedLessons] = useLocalStorage<string[]>("skillbridge_completed_lessons", []);
   const firstName = user?.name?.split(" ")[0] ?? "there";
+
+  const totalCerts = new Set([
+    ...mockCertificates.map((c) => c.verificationId),
+    ...earnedCerts.map((c) => c.verificationId),
+  ]).size;
+
+  const liveStatCards = statCards.map((s) => {
+    if (s.label === "Certificates Earned") return { ...s, value: totalCerts };
+    if (s.label === "Job Matches") return { ...s, value: Math.max(3, 2 + appliedJobs.length) };
+    if (s.label === "Assessments Passed") return { ...s, value: 2 + earnedCerts.length };
+    return s;
+  });
 
   return (
     <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", flexDirection: "column", gap: 32 }}>
@@ -93,7 +110,7 @@ export default function DashboardPage() {
 
       {/* Stat Cards */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
-        {statCards.map((s) => (
+        {liveStatCards.map((s) => (
           <div
             key={s.label}
             className="luxury-box"
@@ -140,7 +157,11 @@ export default function DashboardPage() {
         </h2>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           {mockCourses.slice(0, 3).map((c, i) => {
-            const pct = (i + 1) * 33;
+            const total = c.lessons?.length || 1;
+            const completedCount = (c.lessons || []).filter((l) =>
+              completedLessons.includes(`${c.id}:${l.id}`)
+            ).length;
+            const pct = completedCount > 0 ? Math.round((completedCount / total) * 100) : (i + 1) * 33;
             return (
               <div key={c.id}>
                 <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14, marginBottom: 8 }}>

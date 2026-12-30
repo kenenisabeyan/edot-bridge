@@ -42,11 +42,11 @@ Every core workflow maps directly from frontend user interfaces (`app/`, `compon
 | **FR-02** | **Course Catalog & Player** | Category filtering, keyword search, module syllabus view, YouTube/Vimeo video playback, in-browser JavaScript/React playground, and persistent completion tracking (`+50 XP`). | `app/courses/*`, `components/courses/*`, `hooks/useLocalStorage.ts`, `app/api/courses/*` |
 | **FR-03** | **AI Translation Engine** | Real-time lesson localization into Afaan Oromoo (`om`), Amharic (`am`), Kiswahili (`sw`), and Somali (`so`) via OpenAI `gpt-4o-mini` with curated offline fallback. | `components/courses/TranslationButton.tsx`, `components/home/InteractiveTranslationDemo.tsx`, `app/api/translate/route.ts` |
 | **FR-04** | **Proctored Assessments** | Timed countdown exam engine (5-min session), question navigation, weighted scoring against passing thresholds, answer review breakdown, and automated certificate issuance. | `app/assessments/*`, `components/assessments/Quiz.tsx`, `app/api/assessments/*` |
-| **FR-05** | **Credential Registry** | Digital certificate vault (`My Certificates`), print/PDF modal with verification seal, 1-click verification URL copy, and public lookup endpoint by verification ID. | `app/(dashboard)/my-certificates/page.tsx`, `app/api/certificates/[verificationId]/route.ts` |
+| **FR-05** | **Credential Registry & Public Audit** | Digital certificate vault (`My Certificates`), print/PDF modal with verification seal, 1-click verification URL copy, public employer lookup UI (`/verify` & `/verify/[verificationId]`), and verification API. | `app/(dashboard)/my-certificates/page.tsx`, `app/verify/*`, `components/verify/VerifyLookup.tsx`, `app/api/certificates/[verificationId]/route.ts` |
 | **FR-06** | **Job Board & AI Matching** | Searchable tech jobs filterable by work type (`Full-time`, `Remote`, `Contract`, `Part-time`), required skills, and salary sort; intersection match scoring (`matched / required * 100`) and 1-click portfolio apply with optional cover note. | `app/jobs/*`, `components/jobs/*`, `app/api/jobs/*`, `app/api/match-jobs/route.ts` |
 | **FR-07** | **Employer Talent Portal** | Employer workspace to inspect active job postings, publish new roles (`EMPLOYER` role guard), and discover certified candidates with assessment score badges. | `app/employer/dashboard/page.tsx`, `app/api/jobs/route.ts` |
 | **FR-08** | **Portfolio & Resume Engine** | Interactive resume editor with 7-factor resume strength meter, 3 selectable palette themes, AI summary templates, `@media print` PDF export, persistent portfolio editor, and shareable `/portfolio/[username]` route. | `app/resume-builder/page.tsx`, `app/(dashboard)/my-portfolio/page.tsx`, `app/portfolio/[username]/page.tsx` |
-| **FR-09** | **Copilot, Community & Search** | AI Career Coach with `Advisor`, `Interview`, and `Roadmap` modes; community XP leaderboard with weekly quests; peer discussion forum with upvoting & modal composer; global Spotlight Command Palette (`⌘K` / `Ctrl+K`). | `app/career-coach/page.tsx`, `app/leaderboard/page.tsx`, `app/forum/page.tsx`, `components/layout/CommandPalette.tsx` |
+| **FR-09** | **Copilot, API Explorer & Search** | AI Career Coach (`/api/career-coach` in Advisor, Interview & Roadmap modes); community XP leaderboard & quests; peer discussion forum; interactive OpenAPI Explorer (`/api-docs`); global Spotlight Command Palette (`⌘K`). | `app/career-coach/page.tsx`, `app/api/career-coach/route.ts`, `app/api-docs/page.tsx`, `app/leaderboard/page.tsx`, `app/forum/page.tsx`, `components/layout/CommandPalette.tsx` |
 
 ### 2. User-to-Platform Execution Flow
 
@@ -83,6 +83,8 @@ All API handlers live under `app/api/` and follow Next.js 16 async `params` conv
 | `/api/jobs/[jobId]/apply` | `POST` | `Session` (`401`) | `{ coverLetter? }` | Prevents duplicate applications (`400 Already applied`), creates `JobApplication` (`201`). |
 | `/api/match-jobs` | `GET` | `Session` (`401`) | — | Computes percentage overlap between `studentProfile.skills` and active `Job.requiredSkills`, sorted descending. |
 | `/api/translate` | `POST` | Public | `{ text, targetLang }` | Enforces non-empty text (`<= 4000` chars). Translates via OpenAI `gpt-4o-mini`, returning curated fallback if API key is unset/unreachable. |
+| `/api/career-coach` | `POST` | Public | `{ message, mode? }` | Mode-aware AI Career Copilot (`general`, `interview`, `roadmap`, max 2000 chars) via OpenAI `gpt-4o-mini` with curated fallback. |
+| `/api/health` | `GET` | Public | — | Reports live subsystem diagnostics (`database`, `aiEngine`, `auth`), latency metrics, and platform version. |
 | `/api/user/profile` | `GET`, `PUT` | `Session` (`401`) | Profile update payload | Fetches or updates authenticated user + nested `studentProfile`. |
 
 ---
@@ -108,6 +110,7 @@ SkillBridge is engineered for production reliability, strict type safety, low-ba
 *   **Compile-Time Font Self-Hosting**: `Inter` is loaded via `next/font/google` in `app/layout.tsx` with `display: "swap"` to eliminate layout shift (CLS).
 
 ### 2. Security & Integrity Controls (`NFR-SEC`)
+*   **HTTP Security Hardening & Request Tracing**: `next.config.ts` strips `X-Powered-By` (`poweredByHeader: false`) and enforces `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, and strict `Permissions-Policy`. `proxy.ts` propagates unique `X-SkillBridge-Request-Id` tracing headers across `/api/*` traffic.
 *   **Credential Storage**: Passwords are hashed using `bcryptjs` with **12 salt rounds** in both `app/api/auth/register/route.ts` and `prisma/seed.ts`. Emails are trimmed and lowercased prior to lookup/creation.
 *   **Stateless JWT & Role Guards**: NextAuth (`strategy: "jwt"`) binds `user.id` and `user.role` into signed tokens (`lib/auth.tsx`). Sensitive API routes (`POST /api/jobs`, `/api/match-jobs`, `/api/user/profile`, `/api/assessments/[id]/submit`, `/api/jobs/[id]/apply`) enforce server-side session checks (`401` if unauthenticated, role gate for `EMPLOYER`).
 *   **Input Validation & Abuse Limits**: `/api/translate` enforces JSON validation, empty-body rejection, and a **4,000-character upper bound**; `/api/auth/register` validates email format (`/^[^\s@]+@[^\s@]+\.[^\s@]+$/`) and enforces minimum 8-character passwords.
@@ -169,7 +172,8 @@ edot-bridge/
 ├── app/
 │   ├── (auth)/                  # login/ & register/ dual-pane auth studios
 │   ├── (dashboard)/             # dashboard/, my-courses/, my-certificates/, my-portfolio/, job-applications/
-│   ├── api/                     # 11 REST API routes (Auth, Courses, Assessments, Certificates, Jobs, AI)
+│   ├── api/                     # 13 REST API routes (Auth, Courses, Assessments, Certificates, Jobs, AI, Health)
+│   ├── api-docs/                # Interactive OpenAPI reference & live request runner
 │   ├── assessments/             # Testing catalog & [assessmentId] timed quiz runner
 │   ├── blog/                    # Engineering blog index & [slug] article reader
 │   ├── career-coach/            # 24/7 AI Career Copilot (Advisor, Interview, Roadmap)
@@ -182,6 +186,7 @@ edot-bridge/
 │   ├── learning-paths/          # Structured career milestone roadmaps
 │   ├── portfolio/[username]/    # Shareable public candidate portfolio
 │   ├── resume-builder/          # Live CV strength studio & print-ready PDF builder
+│   ├── verify/                  # Public credential audit portal & [verificationId] verification view
 │   ├── error.tsx                # Runtime error recovery boundary
 │   ├── not-found.tsx            # Branded 404 recovery page
 │   ├── globals.css              # Design tokens, .luxury-box, .master-card, .nested-box, .btn-amber-cta
@@ -191,6 +196,7 @@ edot-bridge/
 ├── hooks/useLocalStorage.ts     # SSR-safe useSyncExternalStore persistence hook
 ├── lib/                         # Prisma singleton, NextAuth config, OpenAI/Supabase clients, mock datasets
 ├── prisma/                      # schema.prisma (PostgreSQL relational model) & seed.ts
+├── proxy.ts                     # Next.js 16 Proxy attaching X-SkillBridge-Request-Id tracing headers
 └── types/                       # Shared domain types & next-auth.d.ts session augmentation
 ```
 

@@ -1,14 +1,23 @@
 "use client";
 import { useState } from "react";
 import { mockCertificates, type Certificate } from "@/lib/mock-data/certificates";
+import { useLocalStorage } from "@/hooks/useLocalStorage";
 import Link from "next/link";
 
 export default function MyCertificatesPage() {
+  const [earnedCerts] = useLocalStorage<Certificate[]>("skillbridge_earned_certificates", []);
   const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
+  const allCertificates = [
+    ...earnedCerts,
+    ...mockCertificates.filter(
+      (mc) => !earnedCerts.some((ec) => ec.verificationId === mc.verificationId)
+    ),
+  ];
+
   const handleShare = (cert: Certificate) => {
-    const url = `${window.location.origin}/api/certificates/${cert.verificationId}`;
+    const url = `${window.location.origin}/verify/${cert.verificationId}`;
     navigator.clipboard?.writeText(url);
     setCopiedId(cert.id);
     setTimeout(() => setCopiedId(null), 2500);
@@ -47,7 +56,7 @@ export default function MyCertificatesPage() {
         <p className="text-[#F1F4F9]/80 font-medium text-base">Your verified skill certifications, recognized and accepted by hiring partners across East Africa.</p>
       </div>
 
-      {mockCertificates.length === 0 ? (
+      {allCertificates.length === 0 ? (
         <div className="luxury-box text-center py-24 p-8 shadow-2xl">
           <div className="text-6xl mb-4">🏆</div>
           <h2 className="text-xl font-extrabold text-white mb-2">No certificates yet</h2>
@@ -63,7 +72,7 @@ export default function MyCertificatesPage() {
         </div>
       ) : (
         <div className="space-y-4">
-          {mockCertificates.map((cert) => (
+          {allCertificates.map((cert) => (
             <div
               key={cert.id}
               className="luxury-box p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5 transition-all"
@@ -91,7 +100,23 @@ export default function MyCertificatesPage() {
                 </div>
               </div>
 
-              <div className="flex gap-2.5 shrink-0">
+              <div className="flex gap-2.5 shrink-0 flex-wrap">
+                <Link
+                  href={`/verify/${cert.verificationId}`}
+                  className="nested-box"
+                  style={{
+                    backgroundColor: "rgba(21, 27, 48, 0.7)",
+                    color: "#10B981",
+                    borderRadius: 12,
+                    padding: "10px 16px",
+                    fontSize: 13,
+                    fontWeight: 700,
+                    textDecoration: "none",
+                    border: "1px solid rgba(16, 185, 129, 0.35)"
+                  }}
+                >
+                  🛡️ Verify
+                </Link>
                 <button
                   onClick={() => handleShare(cert)}
                   className="nested-box"
