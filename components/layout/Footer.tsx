@@ -5,8 +5,8 @@ const footerLinks = {
   Platform: [
     { label: "Courses & Curricula", href: "/courses" },
     { label: "Skill Assessments", href: "/assessments" },
-    { label: "Verified Certificates", href: "/my-certificates" },
-    { label: "Learning Roadmaps", href: "/learning-paths" },
+    { label: "Verify Credential", href: "/verify" },
+    { label: "API Explorer", href: "/api-docs" },
   ],
   Careers: [
     { label: "Browse Tech Jobs", href: "/jobs" },

@@ -121,6 +121,23 @@ const commandItems: CommandItem[] = [
     subtitle: "Ask technical questions and review code with peers",
     href: "/forum",
     icon: "💬"
+  },
+  {
+    id: "t5",
+    category: "Tools",
+    title: "Verify Digital Credential",
+    subtitle: "Public cryptographic lookup for SkillBridge certificates",
+    href: "/verify",
+    icon: "🛡️",
+    badge: "Registry"
+  },
+  {
+    id: "t6",
+    category: "Tools",
+    title: "Interactive REST API Explorer",
+    subtitle: "Live OpenAPI endpoint reference and interactive runner",
+    href: "/api-docs",
+    icon: "🔌"
   }
 ];
 

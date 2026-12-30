@@ -7,6 +7,7 @@ interface Message {
   role: "user" | "assistant";
   content: string;
   timestamp: string;
+  provider?: string;
   actions?: { label: string; href: string }[];
 }
 
@@ -137,7 +138,7 @@ export default function CareerCoachPage() {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
 
-  const handleSend = (textToSend?: string) => {
+  const handleSend = async (textToSend?: string) => {
     const query = (textToSend || input).trim();
     if (!query || loading) return;
 
@@ -153,45 +154,46 @@ export default function CareerCoachPage() {
     if (!textToSend) setInput("");
     setLoading(true);
 
-    setTimeout(() => {
-      const q = query.toLowerCase();
-      let responseData = mockResponses.roadmap;
+    try {
+      const res = await fetch("/api/career-coach", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: query, mode: activeMode }),
+      });
+      const data = (await res.json()) as {
+        reply?: string;
+        actions?: { label: string; href: string }[];
+        provider?: string;
+      };
 
-      if (q.includes("react") || q.includes("assessment") || q.includes("exam") || q.includes("score")) {
-        responseData = mockResponses.react;
-      } else if (activeMode === "interview" || q.includes("interview") || q.includes("question") || q.includes("techcorp")) {
-        responseData = mockResponses.interview;
-      } else if (q.includes("salary") || q.includes("money") || q.includes("rate") || q.includes("etb") || q.includes("compensation")) {
-        responseData = mockResponses.salary;
-      } else if (activeMode !== "roadmap") {
-        responseData = {
-          reply: `That is an excellent career goal. In modern engineering, building verifiable proof of work is what sets top candidates apart.
-
-I recommend taking these three strategic steps:
-1. Complete our targeted hands-on curriculum to solidify your foundations.
-2. Complete the skill assessment to earn a verified credential for employers.
-3. Add your certificate directly to your SkillBridge live portfolio so hiring managers can discover you directly.
-
-What specific skill or role would you like to master first?`,
-          actions: [
-            { label: "Browse Courses", href: "/courses" },
-            { label: "Take Skill Assessments", href: "/assessments" }
-          ]
-        };
-      }
-
+      const fallback = mockResponses.roadmap;
       const botMsgId = `assistant-${msgCounterRef.current++}`;
       const botMessage: Message = {
         id: botMsgId,
         role: "assistant",
-        content: responseData.reply,
+        content: data.reply || fallback.reply,
         timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-        actions: responseData.actions
+        provider: data.provider,
+        actions: data.actions || fallback.actions,
       };
-
       setMessages(prev => [...prev, botMessage]);
+    } catch {
+      const fallback = mockResponses.roadmap;
+      const botMsgId = `assistant-${msgCounterRef.current++}`;
+      setMessages(prev => [
+        ...prev,
+        {
+          id: botMsgId,
+          role: "assistant",
+          content: fallback.reply,
+          timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+          provider: "curated-fallback",
+          actions: fallback.actions,
+        },
+      ]);
+    } finally {
       setLoading(false);
-    }, 700);
+    }
   };
 
   return (
