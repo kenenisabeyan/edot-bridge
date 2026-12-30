@@ -1,17 +1,70 @@
 "use client";
-import { useState, use } from "react";
+
+import { use, useState } from "react";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { mockAssessments } from "@/lib/mock-data/assessments";
 import type { Certificate } from "@/lib/mock-data/certificates";
 import { Quiz } from "@/components/assessments/Quiz";
-import { Button } from "@/components/ui/button";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
-import Link from "next/link";
 import type { QuizReviewItem } from "@/types";
+import {
+  IconArrowLeft,
+  IconArrowRight,
+  IconAward,
+  IconCheck,
+  IconShieldCheck,
+  IconX,
+} from "@/components/ui/Icons";
 
-export default function AssessmentPage({ params }: { params: Promise<{ assessmentId: string }> }) {
+function ScoreGaugeRing({ score, passed }: { score: number; passed: boolean }) {
+  const radius = 44;
+  const circumference = 2 * Math.PI * radius;
+  const strokeOffset = circumference - (Math.min(100, Math.max(0, score)) / 100) * circumference;
+  const strokeColor = passed ? "#0EA5E9" : "#F59E0B";
+
+  return (
+    <div className="relative flex h-28 w-28 shrink-0 items-center justify-center">
+      <svg className="h-28 w-28 -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
+        <circle
+          cx="50"
+          cy="50"
+          r={radius}
+          fill="none"
+          stroke="#151B30"
+          strokeWidth="8"
+        />
+        <circle
+          cx="50"
+          cy="50"
+          r={radius}
+          fill="none"
+          stroke={strokeColor}
+          strokeWidth="8"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={strokeOffset}
+        />
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center">
+        <span className="text-2xl font-bold tabular-nums text-white">{score}%</span>
+        <span className="text-[10px] font-semibold uppercase tracking-wider text-[#F1F4F9]/65">
+          {passed ? "Passed" : "Review"}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export default function AssessmentDetailPage({
+  params,
+}: {
+  params: Promise<{ assessmentId: string }>;
+}) {
   const { assessmentId } = use(params);
-  const [earnedCerts, setEarnedCerts] = useLocalStorage<Certificate[]>(
+  const assessment = mockAssessments.find((a) => a.id === assessmentId);
+
+  const [certificates, setCertificates] = useLocalStorage<Certificate[]>(
     "skillbridge_earned_certificates",
     []
   );
@@ -19,265 +72,219 @@ export default function AssessmentPage({ params }: { params: Promise<{ assessmen
     score: number;
     passed: boolean;
     review: QuizReviewItem[];
-    certCode: string;
+    verificationId: string | null;
   } | null>(null);
-  const [showReview, setShowReview] = useState(false);
+  const [quizKey, setQuizKey] = useState(0);
 
-  const assessment = mockAssessments.find((a) => a.id === assessmentId);
-  if (!assessment) return notFound();
+  if (!assessment) {
+    notFound();
+  }
 
-  if (result) {
-    return (
-      <div style={{ backgroundColor: "#151B30", minHeight: "100vh", padding: "56px 24px 80px", color: "#F1F4F9" }}>
-        <div style={{ maxWidth: 720, margin: "0 auto" }}>
-          <div
-            className="luxury-box"
-            style={{
-              padding: "48px 40px",
-              textAlign: "center",
-              position: "relative",
-            }}
-          >
-            <div style={{ fontSize: 60, marginBottom: 16 }}>{result.passed ? "🏆" : "📚"}</div>
+  function handleQuizComplete(score: number, passed: boolean, review: QuizReviewItem[]) {
+    let verificationId: string | null = null;
+    if (passed && assessment) {
+      verificationId = `SB-${assessment.id.slice(0, 6).toUpperCase()}-${Date.now().toString(36).toUpperCase()}`;
+      const issuedDate = new Date().toISOString().split("T")[0];
+      const skillName = assessment.title.replace(/\s*Assessment$/i, "").trim();
 
-            <h1 style={{ color: "#FFFFFF", fontSize: 32, fontWeight: 900, margin: "0 0 8px", letterSpacing: "-0.02em" }}>
-              {result.passed ? "Assessment Passed!" : "Assessment Completed"}
-            </h1>
+      const newCert: Certificate = {
+        id: `cert_${Date.now()}`,
+        userId: "local-candidate",
+        assessmentId: assessment.id,
+        skillName,
+        score,
+        issuedAt: issuedDate,
+        verificationId,
+      };
 
-            <p style={{ color: "#F1F4F9", fontSize: 16, margin: "0 0 32px", opacity: 0.85 }}>
-              {result.passed
-                ? `Congratulations! You scored above the ${assessment.passingScore}% passing threshold.`
-                : `You scored ${result.score}%. The passing threshold is ${assessment.passingScore}%.`}
-            </p>
+      setCertificates((prev) => [
+        newCert,
+        ...prev.filter((c) => c.assessmentId !== assessment.id),
+      ]);
+    }
 
-            {/* Score Ring */}
-            <div style={{ display: "flex", justifyContent: "center", marginBottom: 36 }}>
-              <div
-                style={{
-                  width: 150,
-                  height: 150,
-                  borderRadius: "50%",
-                  border: `6px solid ${result.passed ? "#F59E0B" : "#3B4D7A"}`,
-                  backgroundColor: "rgba(21, 27, 48, 0.8)",
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  boxShadow: result.passed ? "0 0 24px rgba(245, 158, 11, 0.35)" : "0 4px 16px rgba(0,0,0,0.4)",
-                }}
-              >
-                <span style={{ color: result.passed ? "#F59E0B" : "#FFFFFF", fontSize: 40, fontWeight: 900 }}>
-                  {result.score}%
-                </span>
-                <span style={{ color: "#0EA5E9", fontSize: 12, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.05em" }}>
-                  Final Score
-                </span>
+    setResult({ score, passed, review, verificationId });
+  }
+
+  function handleRetake() {
+    setResult(null);
+    setQuizKey((k) => k + 1);
+  }
+
+  const existingCert = certificates.find((c) => c.assessmentId === assessment.id);
+
+  return (
+    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+      <Link
+        href="/assessments"
+        className="inline-flex items-center gap-2 text-sm font-medium text-[#0EA5E9] transition-colors hover:text-white"
+      >
+        <IconArrowLeft className="h-4 w-4" />
+        Back to Assessments
+      </Link>
+
+      <header className="mt-5 mb-8">
+        <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0EA5E9]">
+          <IconShieldCheck className="h-4 w-4" />
+          Timed Technical Verification · Pass Threshold {assessment.passingScore}%
+        </div>
+        <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          {assessment.title}
+        </h1>
+        <p className="mt-2 text-sm leading-relaxed text-[#F1F4F9]/80">
+          {assessment.description}
+        </p>
+      </header>
+
+      {!result ? (
+        <Quiz key={quizKey} assessment={assessment} onComplete={handleQuizComplete} />
+      ) : (
+        <div className="space-y-6">
+          {/* Score & Credential Summary */}
+          <section className="luxury-box p-7 sm:p-9">
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center gap-6">
+                <ScoreGaugeRing score={result.score} passed={result.passed} />
+                <div>
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold ${
+                      result.passed
+                        ? "bg-[#0EA5E9] text-[#151B30]"
+                        : "bg-[#F59E0B] text-[#151B30]"
+                    }`}
+                  >
+                    {result.passed ? "Credential Unlocked" : "Threshold Not Met"}
+                  </span>
+                  <h2 className="mt-2 text-xl font-bold text-white sm:text-2xl">
+                    {result.passed
+                      ? "Verified Proficiency Confirmed"
+                      : `Requires ${assessment.passingScore}% to Mint Certificate`}
+                  </h2>
+                  <p className="mt-1 text-sm text-[#F1F4F9]/75">
+                    {result.passed
+                      ? "Your result is recorded in your SkillBridge credential ledger."
+                      : "Review missed concepts below and retake cleanly whenever ready."}
+                  </p>
+                </div>
               </div>
             </div>
 
-            {/* Certificate Credential Badge */}
-            {result.passed && (
-              <div
-                className="nested-box"
-                style={{
-                  padding: "24px 28px",
-                  marginBottom: 36,
-                  textAlign: "left",
-                  border: "1px solid rgba(245, 158, 11, 0.35)",
-                  background: "linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(21, 27, 48, 0.9) 100%)",
-                }}
-              >
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-                  <span style={{ color: "#F59E0B", fontWeight: 800, fontSize: 13, textTransform: "uppercase", letterSpacing: "0.06em" }}>
-                    ✓ Verified Digital Credential
-                  </span>
-                  <span
-                    style={{
-                      backgroundColor: "rgba(14, 165, 233, 0.15)",
-                      color: "#0EA5E9",
-                      border: "1px solid rgba(14, 165, 233, 0.3)",
-                      borderRadius: 6,
-                      padding: "2px 8px",
-                      fontWeight: 800,
-                      fontSize: 12,
-                    }}
-                  >
-                    ID: {result.certCode}
-                  </span>
+            {result.verificationId && (
+              <div className="mt-6 flex flex-col gap-4 rounded-xl border border-[#3B4D7A] bg-[#151B30] p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-3">
+                  <IconAward className="h-5 w-5 shrink-0 text-[#F59E0B]" />
+                  <div>
+                    <div className="text-xs text-[#F1F4F9]/65">Public Verification ID</div>
+                    <div className="font-mono text-sm font-bold text-white">
+                      {result.verificationId}
+                    </div>
+                  </div>
                 </div>
-                <p style={{ color: "#FFFFFF", fontWeight: 800, fontSize: 18, margin: "0 0 6px" }}>
-                  {assessment.title}
-                </p>
-                <p style={{ color: "#F1F4F9", fontSize: 13.5, margin: 0, opacity: 0.8 }}>
-                  Issued by SkillBridge Certification Authority • Automatically reflected on verified employer profile
-                </p>
+                <div className="flex flex-wrap gap-2.5">
+                  <Link
+                    href={`/verify/${result.verificationId}`}
+                    className="btn-cyan-outline rounded-lg px-3.5 py-2 text-xs font-semibold"
+                  >
+                    Inspect Public Record
+                  </Link>
+                  <Link
+                    href="/my-certificates"
+                    className="btn-amber-cta inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold"
+                  >
+                    View My Certificates
+                    <IconArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
               </div>
             )}
 
-            {/* Action Buttons */}
-            <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap", marginBottom: 28 }}>
-              {result.passed ? (
-                <>
-                  <Button asChild className="btn-amber-cta rounded-xl font-extrabold px-8 py-3.5">
-                    <Link href="/my-certificates">View in My Certificates 🎓</Link>
-                  </Button>
-                  <Button asChild className="btn-cyan-outline rounded-xl font-bold px-6 py-3.5 border-none">
-                    <Link href={`/verify/${result.certCode}`}>🛡️ Verify Public Seal</Link>
-                  </Button>
-                </>
-              ) : (
+            {!result.passed && (
+              <div className="mt-6 flex flex-wrap gap-3">
                 <button
                   type="button"
-                  onClick={() => setResult(null)}
-                  className="btn-amber-cta"
-                  style={{
-                    borderRadius: 12,
-                    padding: "14px 28px",
-                    fontWeight: 800,
-                    fontSize: 14,
-                    cursor: "pointer",
-                  }}
+                  onClick={handleRetake}
+                  className="btn-amber-cta inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
                 >
-                  🔄 Retake Assessment
+                  Retake Assessment
+                  <IconArrowRight className="h-4 w-4" />
                 </button>
-              )}
+                <Link
+                  href="/courses"
+                  className="btn-cyan-outline inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
+                >
+                  Study Curriculum First
+                </Link>
+              </div>
+            )}
+          </section>
 
-              <button
-                type="button"
-                onClick={() => setShowReview(!showReview)}
-                className="nested-box"
-                style={{
-                  color: "#F1F4F9",
-                  borderRadius: 12,
-                  padding: "14px 24px",
-                  fontWeight: 700,
-                  fontSize: 14,
-                  cursor: "pointer",
-                  border: "1px solid rgba(59, 77, 122, 0.5)",
-                }}
-              >
-                {showReview ? "Hide Answer Breakdown" : "Review Answers 🔍"}
-              </button>
-            </div>
-
-            {showReview && (
-              <div style={{ marginTop: 32, textAlign: "left", display: "flex", flexDirection: "column", gap: 16 }}>
-                <h3 style={{ color: "#FFFFFF", fontSize: 18, fontWeight: 800, margin: "0 0 10px" }}>
-                  Question-by-Question Breakdown
-                </h3>
-                {result.review.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="nested-box"
-                    style={{
-                      borderRadius: 14,
-                      border: `1.5px solid ${item.isCorrect ? "rgba(14, 165, 233, 0.5)" : "rgba(245, 158, 11, 0.4)"}`,
-                      padding: "18px 20px",
-                    }}
-                  >
-                    <p style={{ color: "#FFFFFF", fontWeight: 700, fontSize: 14.5, margin: "0 0 10px", lineHeight: 1.4 }}>
-                      {idx + 1}. {item.question}
-                    </p>
-                    <div style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 13.5 }}>
-                      <p style={{ margin: 0, color: item.isCorrect ? "#0EA5E9" : "#F1F4F9" }}>
-                        <strong>Your answer:</strong> {item.chosen} {item.isCorrect ? "✅" : "❌"}
-                      </p>
+          {/* Diagnostic Question Review */}
+          <section className="luxury-box p-7 sm:p-9">
+            <h3 className="border-b border-[#3B4D7A]/60 pb-3.5 text-base font-semibold text-white">
+              Question-by-Question Breakdown
+            </h3>
+            <div className="mt-4 space-y-3">
+              {result.review.map((item, idx) => (
+                <div
+                  key={item.question}
+                  className="nested-box flex flex-col gap-2 p-4 sm:flex-row sm:items-start sm:justify-between"
+                >
+                  <div className="space-y-1">
+                    <div className="text-xs font-semibold tabular-nums text-[#F1F4F9]/60">
+                      Item {String(idx + 1).padStart(2, "0")}
+                    </div>
+                    <div className="text-sm font-medium text-white">{item.question}</div>
+                    <div className="text-xs text-[#F1F4F9]/75">
+                      Selected:{" "}
+                      <span className={item.isCorrect ? "text-[#0EA5E9]" : "text-[#F59E0B]"}>
+                        {item.chosen}
+                      </span>
                       {!item.isCorrect && (
-                        <p style={{ margin: 0, color: "#F59E0B", fontWeight: 700 }}>
-                          <strong>Correct answer:</strong> {item.correct}
-                        </p>
+                        <>
+                          {" "}
+                          · Expected: <span className="text-[#0EA5E9]">{item.correct}</span>
+                        </>
                       )}
                     </div>
                   </div>
-                ))}
-              </div>
-            )}
-          </div>
+                  <span
+                    className={`inline-flex shrink-0 items-center gap-1 rounded-md px-2.5 py-1 text-xs font-semibold ${
+                      item.isCorrect
+                        ? "border border-[#0EA5E9]/40 bg-[#0EA5E9]/10 text-[#0EA5E9]"
+                        : "border border-[#F59E0B]/40 bg-[#F59E0B]/10 text-[#F59E0B]"
+                    }`}
+                  >
+                    {item.isCorrect ? (
+                      <>
+                        <IconCheck className="h-3.5 w-3.5" />
+                        Correct
+                      </>
+                    ) : (
+                      <>
+                        <IconX className="h-3.5 w-3.5" />
+                        Missed
+                      </>
+                    )}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </section>
         </div>
-      </div>
-    );
-  }
+      )}
 
-  return (
-    <div style={{ backgroundColor: "#151B30", minHeight: "100vh", padding: "0 0 80px", color: "#F1F4F9" }}>
-      <div
-        style={{
-          background: "linear-gradient(180deg, rgba(25, 32, 56, 0.95) 0%, rgba(21, 27, 48, 0.98) 100%)",
-          borderBottom: "1px solid rgba(59, 77, 122, 0.4)",
-          padding: "48px 24px 36px",
-          position: "relative",
-        }}
-      >
-        <div style={{ maxWidth: 840, margin: "0 auto" }}>
-          <Link
-            href="/assessments"
-            style={{
-              color: "#0EA5E9",
-              textDecoration: "none",
-              fontSize: 14,
-              fontWeight: 700,
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 8,
-              marginBottom: 18,
-              padding: "6px 14px",
-              borderRadius: 999,
-              backgroundColor: "rgba(14, 165, 233, 0.1)",
-              border: "1px solid rgba(14, 165, 233, 0.25)",
-            }}
-          >
-            ← Back to Assessments
+      {!result && existingCert && (
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#3B4D7A] bg-[#192038] px-5 py-3.5 text-xs text-[#F1F4F9]/80">
+          <span>
+            Prior passing score on record:{" "}
+            <strong className="text-white">{existingCert.score}%</strong> (
+            <span className="font-mono text-[#0EA5E9]">{existingCert.verificationId}</span>)
+          </span>
+          <Link href="/my-certificates" className="font-semibold text-[#0EA5E9] hover:text-white">
+            View Certificate
           </Link>
-          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12, flexWrap: "wrap" }}>
-            <span
-              style={{
-                backgroundColor: "#F59E0B",
-                color: "#151B30",
-                borderRadius: 999,
-                padding: "4px 14px",
-                fontSize: 12,
-                fontWeight: 800,
-              }}
-            >
-              Passing Score: {assessment.passingScore}%
-            </span>
-            <span style={{ color: "#F1F4F9", fontSize: 13, opacity: 0.75 }}>
-              {assessment.questions.length} Questions • Verified Credential
-            </span>
-          </div>
-          <h1 style={{ color: "#FFFFFF", fontSize: 32, fontWeight: 900, margin: "0 0 10px", letterSpacing: "-0.02em" }}>
-            {assessment.title}
-          </h1>
-          <p style={{ color: "#F1F4F9", fontSize: 15, margin: 0, opacity: 0.85, lineHeight: 1.6 }}>
-            {assessment.description}
-          </p>
         </div>
-      </div>
-
-      <div style={{ maxWidth: 840, margin: "0 auto", padding: "40px 24px 0" }}>
-        <Quiz
-          assessment={assessment}
-          onComplete={(score, passed, review) => {
-            const certCode = `SB-${assessment.id.toUpperCase()}-${Date.now().toString(36).slice(-6).toUpperCase()}`;
-            if (passed) {
-              const newCert: Certificate = {
-                id: `earned-${Date.now()}`,
-                userId: "user1",
-                assessmentId: assessment.id,
-                skillName: assessment.title,
-                score,
-                issuedAt: new Date().toISOString().slice(0, 10),
-                verificationId: certCode,
-              };
-              const alreadySaved = earnedCerts.some((c) => c.verificationId === certCode);
-              if (!alreadySaved) {
-                setEarnedCerts((prev) => [newCert, ...prev]);
-              }
-            }
-            setResult({ score, passed, review, certCode });
-          }}
-        />
-      </div>
+      )}
     </div>
   );
 }

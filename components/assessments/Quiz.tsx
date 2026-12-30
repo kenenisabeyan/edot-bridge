@@ -1,244 +1,173 @@
 "use client";
-import { useState, useEffect, useCallback } from "react";
-import { Button } from "@/components/ui/button";
-import { Assessment } from "@/lib/mock-data/assessments";
+
+import { useEffect, useState } from "react";
+import type { Assessment } from "@/lib/mock-data/assessments";
+import type { QuizReviewItem } from "@/types";
+import { IconArrowRight, IconCheck, IconClock, IconTerminal } from "@/components/ui/Icons";
 
 interface QuizProps {
   assessment: Assessment;
-  onComplete: (score: number, passed: boolean, review: { question: string; chosen: string; correct: string; isCorrect: boolean }[]) => void;
+  onComplete: (score: number, passed: boolean, review: QuizReviewItem[]) => void;
+}
+
+const OPTION_KEYS = ["A", "B", "C", "D", "E"];
+
+function formatSeconds(totalSeconds: number) {
+  const mins = Math.floor(totalSeconds / 60);
+  const secs = totalSeconds % 60;
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
 }
 
 export function Quiz({ assessment, onComplete }: QuizProps) {
-  const [currentQuestion, setCurrentQuestion] = useState(0);
-  const [answers, setAnswers] = useState<{ [key: string]: string }>({});
-  const [submitted, setSubmitted] = useState(false);
-  const [secondsLeft, setSecondsLeft] = useState(300); // 5 min timer
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
 
-  const question = assessment.questions[currentQuestion];
-  const isLast = currentQuestion === assessment.questions.length - 1;
-  const progress = ((currentQuestion + 1) / assessment.questions.length) * 100;
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setElapsedSeconds((prev) => prev + 1);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
 
-  const handleSubmit = useCallback(() => {
-    let totalPoints = 0;
+  const currentQuestion = assessment.questions[currentIndex];
+  if (!currentQuestion) return null;
+
+  const selectedAnswer = answers[currentQuestion.id] || "";
+  const isLast = currentIndex === assessment.questions.length - 1;
+  const progressPct = Math.round(((currentIndex + 1) / assessment.questions.length) * 100);
+
+  function selectOption(optionText: string) {
+    setAnswers((prev) => ({
+      ...prev,
+      [currentQuestion.id]: optionText,
+    }));
+  }
+
+  function handleNextOrSubmit() {
+    if (!selectedAnswer) return;
+
+    if (!isLast) {
+      setCurrentIndex((prev) => prev + 1);
+      return;
+    }
+
     let earnedPoints = 0;
-    const reviewData: { question: string; chosen: string; correct: string; isCorrect: boolean }[] = [];
+    let totalPoints = 0;
+    const review: QuizReviewItem[] = [];
 
-    assessment.questions.forEach((q) => {
+    for (const q of assessment.questions) {
       totalPoints += q.points;
-      const userAnswer = answers[q.id] || "No answer selected";
+      const chosen = answers[q.id] || "No response";
       const correctOption = q.options.find((opt) => opt.isCorrect);
-      const isCorrect = correctOption ? userAnswer === correctOption.text : false;
+      const correctText = correctOption ? correctOption.text : "";
+      const isCorrect = Boolean(correctOption && chosen === correctOption.text);
       if (isCorrect) {
         earnedPoints += q.points;
       }
-      reviewData.push({
+      review.push({
         question: q.text,
-        chosen: userAnswer,
-        correct: correctOption?.text || "",
+        chosen,
+        correct: correctText,
         isCorrect,
       });
-    });
+    }
 
     const score = totalPoints > 0 ? Math.round((earnedPoints / totalPoints) * 100) : 0;
     const passed = score >= assessment.passingScore;
-    setSubmitted(true);
-    onComplete(score, passed, reviewData);
-  }, [answers, assessment.passingScore, assessment.questions, onComplete]);
-
-  useEffect(() => {
-    if (submitted) return;
-    const interval = setInterval(() => {
-      setSecondsLeft((prev) => {
-        if (prev <= 1) {
-          clearInterval(interval);
-          handleSubmit();
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-    return () => clearInterval(interval);
-  }, [submitted, handleSubmit]);
-
-  const handleAnswer = (value: string) => {
-    setAnswers({ ...answers, [question.id]: value });
-  };
-
-  const handleNext = () => {
-    if (isLast) {
-      handleSubmit();
-    } else {
-      setCurrentQuestion(currentQuestion + 1);
-    }
-  };
-
-  if (submitted) return null;
-
-  const formatTimer = (secs: number) => {
-    const mins = Math.floor(secs / 60);
-    const remaining = secs % 60;
-    return `${mins}:${remaining < 10 ? "0" : ""}${remaining}`;
-  };
+    onComplete(score, passed, review);
+  }
 
   return (
-    <div
-      className="luxury-box"
-      style={{
-        overflow: "hidden",
-        position: "relative"
-      }}
-    >
-      {/* Top Header with Progress and Timer */}
-      <div
-        style={{
-          background: "linear-gradient(90deg, rgba(25, 32, 56, 0.9) 0%, rgba(21, 27, 48, 0.95) 100%)",
-          padding: "18px 26px",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          borderBottom: "1px solid rgba(59, 77, 122, 0.4)"
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <span style={{ color: "#0EA5E9", fontWeight: 800, fontSize: 14, letterSpacing: "0.02em" }}>
-            Question {currentQuestion + 1} of {assessment.questions.length}
+    <div className="luxury-box p-6 sm:p-9">
+      {/* Evaluation Status Header */}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#3B4D7A]/60 pb-5">
+        <div className="flex items-center gap-3">
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-[#3B4D7A] bg-[#151B30] px-3 py-1 text-xs font-bold tabular-nums text-[#0EA5E9]">
+            <IconTerminal className="h-3.5 w-3.5" />
+            Question {String(currentIndex + 1).padStart(2, "0")} /{" "}
+            {String(assessment.questions.length).padStart(2, "0")}
+          </span>
+          <span className="text-xs font-medium text-[#F1F4F9]/65">
+            {currentQuestion.points} pts · {currentQuestion.type}
           </span>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <span style={{ color: "#F1F4F9", fontSize: 13, opacity: 0.75 }}>Time Remaining:</span>
-          <span
-            style={{
-              backgroundColor: secondsLeft < 60 ? "#F59E0B" : "rgba(14, 165, 233, 0.15)",
-              color: secondsLeft < 60 ? "#151B30" : "#0EA5E9",
-              border: `1px solid ${secondsLeft < 60 ? "#F59E0B" : "rgba(14, 165, 233, 0.4)"}`,
-              borderRadius: 8,
-              padding: "4px 12px",
-              fontSize: 13,
-              fontWeight: 800
-            }}
-          >
-            ⏱ {formatTimer(secondsLeft)}
-          </span>
+
+        <div className="inline-flex items-center gap-2 rounded-lg border border-[#3B4D7A]/80 bg-[#151B30] px-3 py-1.5 font-mono text-xs font-semibold tabular-nums text-white">
+          <IconClock className="h-3.5 w-3.5 text-[#0EA5E9]" />
+          {formatSeconds(elapsedSeconds)}
         </div>
       </div>
 
-      {/* Progress bar recessed slot */}
-      <div style={{ height: 6, backgroundColor: "rgba(0, 0, 0, 0.4)" }}>
+      {/* Deterministic Step Bar */}
+      <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-[#151B30]">
         <div
-          style={{
-            height: "100%",
-            backgroundColor: "#0EA5E9",
-            width: `${progress}%`,
-            transition: "width 0.4s ease",
-            boxShadow: "0 0 10px rgba(14, 165, 233, 0.8)"
-          }}
+          className="h-full rounded-full bg-[#0EA5E9] transition-all duration-300"
+          style={{ width: `${progressPct}%` }}
         />
       </div>
 
-      <div style={{ padding: "34px 30px" }}>
-        {/* Question Text */}
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 18, marginBottom: 26 }}>
-          <h2 style={{ color: "#FFFFFF", fontSize: 21, fontWeight: 800, margin: 0, lineHeight: 1.45, letterSpacing: "-0.01em" }}>
-            {question.text}
-          </h2>
-          <span
-            style={{
-              backgroundColor: "rgba(245, 158, 11, 0.15)",
-              border: "1px solid rgba(245, 158, 11, 0.35)",
-              color: "#F59E0B",
-              borderRadius: 999,
-              padding: "4px 14px",
-              fontSize: 12,
-              fontWeight: 800,
-              flexShrink: 0
-            }}
-          >
-            {question.points} pts
-          </span>
-        </div>
+      {/* Prompt */}
+      <h2 className="mt-7 text-xl font-semibold leading-snug text-white sm:text-2xl">
+        {currentQuestion.text}
+      </h2>
 
-        {/* Options List */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-          {question.options.map((opt, idx) => {
-            const isSelected = answers[question.id] === opt.text;
-            return (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => handleAnswer(opt.text)}
-                style={{
-                  width: "100%",
-                  textAlign: "left",
-                  padding: "16px 20px",
-                  borderRadius: 14,
-                  border: isSelected ? "2px solid #0EA5E9" : "1px solid rgba(59, 77, 122, 0.5)",
-                  backgroundColor: isSelected ? "rgba(14, 165, 233, 0.14)" : "rgba(21, 27, 48, 0.7)",
-                  boxShadow: isSelected ? "0 0 16px rgba(14, 165, 233, 0.25)" : "none",
-                  cursor: "pointer",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 16,
-                  transition: "all 0.18s ease"
-                }}
-              >
+      {/* Option Selector */}
+      <div className="mt-6 space-y-3">
+        {currentQuestion.options.map((opt, idx) => {
+          const isSelected = selectedAnswer === opt.text;
+          return (
+            <button
+              key={opt.text}
+              type="button"
+              onClick={() => selectOption(opt.text)}
+              className={`flex w-full items-center justify-between gap-4 rounded-xl border p-4 text-left transition-all ${
+                isSelected
+                  ? "border-[#0EA5E9] bg-[#0EA5E9]/12 text-white shadow-[0_0_0_1px_rgba(14,165,233,0.4)]"
+                  : "border-[#3B4D7A] bg-[#151B30] text-[#F1F4F9]/85 hover:border-[#0EA5E9]/60 hover:text-white"
+              }`}
+            >
+              <div className="flex items-center gap-3.5">
                 <span
-                  style={{
-                    width: 32,
-                    height: 32,
-                    borderRadius: "50%",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: 13,
-                    fontWeight: 800,
-                    backgroundColor: isSelected ? "#0EA5E9" : "rgba(59, 77, 122, 0.35)",
-                    color: isSelected ? "#151B30" : "#F1F4F9",
-                    border: `1.5px solid ${isSelected ? "#0EA5E9" : "rgba(59, 77, 122, 0.6)"}`,
-                    flexShrink: 0,
-                    transition: "all 0.18s ease"
-                  }}
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-xs font-bold ${
+                    isSelected
+                      ? "bg-[#0EA5E9] text-[#151B30]"
+                      : "border border-[#3B4D7A] bg-[#192038] text-[#F1F4F9]/75"
+                  }`}
                 >
-                  {String.fromCharCode(65 + idx)}
+                  {OPTION_KEYS[idx] || idx + 1}
                 </span>
-                <span style={{ color: isSelected ? "#FFFFFF" : "#F1F4F9", fontSize: 15, fontWeight: isSelected ? 700 : 500, lineHeight: 1.5 }}>
-                  {opt.text}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+                <span className="text-sm font-medium sm:text-base">{opt.text}</span>
+              </div>
 
-        {/* Navigation Action */}
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 34 }}>
-          <button
-            type="button"
-            onClick={() => setCurrentQuestion(Math.max(0, currentQuestion - 1))}
-            disabled={currentQuestion === 0}
-            style={{
-              backgroundColor: "transparent",
-              color: currentQuestion === 0 ? "#3B4D7A" : "#0EA5E9",
-              border: "none",
-              fontWeight: 700,
-              fontSize: 14,
-              cursor: currentQuestion === 0 ? "not-allowed" : "pointer",
-              opacity: currentQuestion === 0 ? 0.35 : 1,
-              padding: "8px 12px",
-              borderRadius: 8,
-              transition: "all 0.2s"
-            }}
-          >
-            ← Previous Question
-          </button>
+              {isSelected && <IconCheck className="h-4 w-4 shrink-0 text-[#0EA5E9]" />}
+            </button>
+          );
+        })}
+      </div>
 
-          <Button
-            onClick={handleNext}
-            disabled={!answers[question.id]}
-            className="btn-amber-cta rounded-xl font-extrabold px-8 py-3.5 text-sm disabled:opacity-40"
-            style={{ cursor: answers[question.id] ? "pointer" : "not-allowed" }}
-          >
-            {isLast ? "Complete & Submit Assessment 🚀" : "Next Question →"}
-          </Button>
-        </div>
+      {/* Pagination Footer */}
+      <div className="mt-8 flex items-center justify-between border-t border-[#3B4D7A]/60 pt-5">
+        <button
+          type="button"
+          disabled={currentIndex === 0}
+          onClick={() => setCurrentIndex((prev) => Math.max(0, prev - 1))}
+          className="btn-cyan-outline rounded-lg px-4 py-2.5 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          Previous
+        </button>
+
+        <button
+          type="button"
+          disabled={!selectedAnswer}
+          onClick={handleNextOrSubmit}
+          className={`${
+            isLast ? "btn-amber-cta" : "bg-[#0EA5E9] text-[#151B30] hover:bg-[#38BDF8]"
+          } inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40`}
+        >
+          {isLast ? "Complete & Grade Evaluation" : "Next Question"}
+          <IconArrowRight className="h-4 w-4" />
+        </button>
       </div>
     </div>
   );
