@@ -160,9 +160,10 @@ body {
   border-radius: 0.875rem;
 }
 
-/* Flush split workbench container using internal seam dividers instead of stacked boxes */
+/* Flush split workbench container using internal seam dividers + top specular edge */
 .sb-workbench,
 .glass-window {
+  position: relative;
   background: #161D33;
   border: 1px solid rgba(59, 77, 122, 0.34);
   box-shadow:
@@ -170,6 +171,19 @@ body {
     inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
   border-radius: 0.875rem;
   overflow: hidden;
+}
+
+.sb-workbench::before,
+.glass-window::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(14, 165, 233, 0.48), transparent);
+  pointer-events: none;
+  z-index: 2;
 }
 
 /* Minimal recessed well strictly for code, outputs, or quiet inline callouts */
@@ -329,8 +343,12 @@ body {
   outline: none;
 }
 
-.font-mono-code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+.font-mono-code,
+code,
+pre,
+kbd,
+.font-mono {
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace);
 }
 
 .tabular-nums {

@@ -314,3 +314,43 @@ export function IconBrandMark({ size = 20 }: { size?: number }) {
     </svg>
   );
 }
+
+export function IconCopy({ className = "", size = 16, strokeWidth = 1.75 }: IconProps) {
+  return (
+    <svg {...svgBase(size, strokeWidth)} className={className}>
+      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+    </svg>
+  );
+}
+
+export function IconChevronRight({ className = "", size = 14, strokeWidth = 1.75 }: IconProps) {
+  return (
+    <svg {...svgBase(size, strokeWidth)} className={className}>
+      <path d="m9 18 6-6-6-6" />
+    </svg>
+  );
+}
+
+export function CertificateSeal({ className = "", size = 56 }: { className?: string; size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 64 64"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+    >
+      <circle cx="32" cy="32" r="28" stroke="#3B4D7A" strokeWidth="1.25" strokeDasharray="3 3" />
+      <circle cx="32" cy="32" r="21" stroke="#0EA5E9" strokeWidth="1.5" fill="#12182B" />
+      <path
+        d="M24 32.5L29.5 38L41 26"
+        stroke="#F59E0B"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
