@@ -146,13 +146,13 @@ export default function ResumeBuilderPage() {
       `}</style>
 
       {/* Top Action Bar (Hidden in Print) */}
-      <header className="no-print luxury-box mb-8 flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+      <header className="no-print mb-8 flex flex-col gap-4 border-b border-[#3B4D7A]/24 pb-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-md border border-[#3B4D7A] bg-[#151B30] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#0EA5E9]">
+          <div className="sb-kicker">
             <IconFileText className="h-3.5 w-3.5" />
-            ATS Export Studio
+            <span>ATS Export Studio</span>
           </div>
-          <h1 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
+          <h1 className="sb-page-title mt-2 text-2xl sm:text-3xl">
             Verified Engineering Resume Builder
           </h1>
         </div>
@@ -161,7 +161,7 @@ export default function ResumeBuilderPage() {
           <button
             type="button"
             onClick={syncCredentials}
-            className="btn-cyan-outline inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold"
+            className="btn-cyan-outline h-10 px-4 text-xs"
           >
             <IconAward className="h-4 w-4 text-[#F59E0B]" />
             Sync Skill Badges
@@ -169,7 +169,7 @@ export default function ResumeBuilderPage() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="btn-amber-cta inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
+            className="btn-amber-cta h-10 px-5"
           >
             <IconPrinter className="h-4 w-4" />
             Print / Save PDF
@@ -178,7 +178,7 @@ export default function ResumeBuilderPage() {
       </header>
 
       {syncedNotice && (
-        <div className="no-print mb-6 flex items-center gap-2 rounded-xl border border-[#0EA5E9]/50 bg-[#0EA5E9]/10 px-4 py-3 text-xs font-semibold text-[#0EA5E9]">
+        <div className="no-print mb-6 flex items-center gap-2 rounded-xl border border-[#0EA5E9]/45 bg-[#0EA5E9]/10 px-4 py-3 text-xs font-semibold text-[#0EA5E9]">
           <IconCheck className="h-4 w-4" />
           {syncedNotice}
         </div>
@@ -187,7 +187,7 @@ export default function ResumeBuilderPage() {
       {/* Responsive Split Workspace: Form (5 cols) + Printable Sheet (7 cols) */}
       <div className="grid grid-cols-1 gap-8 xl:grid-cols-12">
         {/* Editor Form */}
-        <section className="no-print luxury-box space-y-5 p-6 xl:col-span-5">
+        <section className="no-print sb-panel space-y-5 p-6 xl:col-span-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className="mb-1 block text-xs font-semibold text-[#F1F4F9]/75">
@@ -197,7 +197,7 @@ export default function ResumeBuilderPage() {
                 type="text"
                 value={resume.fullName}
                 onChange={(e) => updateField("fullName", e.target.value)}
-                className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] px-3.5 py-2 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
+                className="sb-input h-9 px-3.5 text-xs"
               />
             </div>
             <div>
@@ -208,7 +208,7 @@ export default function ResumeBuilderPage() {
                 type="text"
                 value={resume.headline}
                 onChange={(e) => updateField("headline", e.target.value)}
-                className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] px-3.5 py-2 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
+                className="sb-input h-9 px-3.5 text-xs"
               />
             </div>
             <div>
@@ -217,7 +217,7 @@ export default function ResumeBuilderPage() {
                 type="email"
                 value={resume.email}
                 onChange={(e) => updateField("email", e.target.value)}
-                className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] px-3.5 py-2 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
+                className="sb-input h-9 px-3.5 text-xs"
               />
             </div>
             <div>
@@ -226,7 +226,7 @@ export default function ResumeBuilderPage() {
                 type="text"
                 value={resume.phone}
                 onChange={(e) => updateField("phone", e.target.value)}
-                className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] px-3.5 py-2 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
+                className="sb-input h-9 px-3.5 text-xs"
               />
             </div>
           </div>
@@ -237,7 +237,7 @@ export default function ResumeBuilderPage() {
               type="text"
               value={resume.location}
               onChange={(e) => updateField("location", e.target.value)}
-              className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] px-3.5 py-2 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
+              className="sb-input h-9 px-3.5 text-xs"
             />
           </div>
 
@@ -249,7 +249,7 @@ export default function ResumeBuilderPage() {
               rows={3}
               value={resume.summary}
               onChange={(e) => updateField("summary", e.target.value)}
-              className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] p-3 text-sm leading-relaxed text-white focus:border-[#0EA5E9] focus:outline-none"
+              className="sb-input p-3 text-xs leading-relaxed"
             />
           </div>
 
@@ -261,12 +261,12 @@ export default function ResumeBuilderPage() {
               type="text"
               value={resume.skills}
               onChange={(e) => updateField("skills", e.target.value)}
-              className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] px-3.5 py-2 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
+              className="sb-input h-9 px-3.5 text-xs"
             />
           </div>
 
           {/* Experience Entries */}
-          <div className="space-y-3 border-t border-[#3B4D7A]/60 pt-4">
+          <div className="space-y-3 border-t border-[#3B4D7A]/22 pt-4">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold uppercase tracking-wider text-[#0EA5E9]">
                 Work Experience
@@ -274,7 +274,7 @@ export default function ResumeBuilderPage() {
               <button
                 type="button"
                 onClick={addExperience}
-                className="btn-cyan-outline inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold"
+                className="btn-cyan-outline h-7 px-2.5 text-xs"
               >
                 <IconPlus className="h-3.5 w-3.5" />
                 Add Role
@@ -282,7 +282,7 @@ export default function ResumeBuilderPage() {
             </div>
 
             {resume.experience.map((exp, idx) => (
-              <div key={idx} className="nested-box space-y-2.5 p-3.5">
+              <div key={idx} className="sb-well space-y-2.5 p-3.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold text-[#F1F4F9]/60">
                     Role #{idx + 1}
@@ -305,14 +305,14 @@ export default function ResumeBuilderPage() {
                     value={exp.role}
                     onChange={(e) => updateExperience(idx, "role", e.target.value)}
                     placeholder="Role Title"
-                    className="rounded-lg border border-[#3B4D7A] bg-[#151B30] px-3 py-1.5 text-xs text-white focus:border-[#0EA5E9] focus:outline-none"
+                    className="sb-input h-8 px-3 text-xs"
                   />
                   <input
                     type="text"
                     value={exp.company}
                     onChange={(e) => updateExperience(idx, "company", e.target.value)}
                     placeholder="Company"
-                    className="rounded-lg border border-[#3B4D7A] bg-[#151B30] px-3 py-1.5 text-xs text-white focus:border-[#0EA5E9] focus:outline-none"
+                    className="sb-input h-8 px-3 text-xs"
                   />
                 </div>
                 <input
@@ -320,13 +320,13 @@ export default function ResumeBuilderPage() {
                   value={exp.period}
                   onChange={(e) => updateExperience(idx, "period", e.target.value)}
                   placeholder="Period"
-                  className="w-full rounded-lg border border-[#3B4D7A] bg-[#151B30] px-3 py-1.5 text-xs text-white focus:border-[#0EA5E9] focus:outline-none"
+                  className="sb-input h-8 px-3 text-xs"
                 />
                 <textarea
                   rows={2}
                   value={exp.bullets}
                   onChange={(e) => updateExperience(idx, "bullets", e.target.value)}
-                  className="w-full rounded-lg border border-[#3B4D7A] bg-[#151B30] p-2.5 text-xs text-white focus:border-[#0EA5E9] focus:outline-none"
+                  className="sb-input p-2.5 text-xs"
                 />
               </div>
             ))}
@@ -340,7 +340,7 @@ export default function ResumeBuilderPage() {
               type="text"
               value={resume.education}
               onChange={(e) => updateField("education", e.target.value)}
-              className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] px-3.5 py-2 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
+              className="sb-input h-9 px-3.5 text-xs"
             />
           </div>
         </section>

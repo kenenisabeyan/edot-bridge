@@ -90,52 +90,49 @@ export default async function PublicPortfolioPage({
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
-      <section className="luxury-box p-8 sm:p-10">
-        <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-md border border-[#3B4D7A] bg-[#151B30] px-3 py-1 text-xs font-semibold text-[#0EA5E9]">
-              <IconShieldCheck className="h-3.5 w-3.5" />@{profile.handle}
-            </div>
-            <h1 className="mt-3 text-3xl font-bold text-white sm:text-4xl">{profile.name}</h1>
-            <p className="mt-1 text-base font-medium text-[#0EA5E9]">{profile.headline}</p>
-            <div className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#F1F4F9]/70">
-              <IconMapPin className="h-3.5 w-3.5" />
-              {profile.location}
-            </div>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#F1F4F9]/85">
-              {profile.bio}
-            </p>
+      <section className="flex flex-col gap-6 border-b border-[#3B4D7A]/24 pb-8 md:flex-row md:items-start md:justify-between">
+        <div>
+          <div className="sb-kicker">
+            <IconShieldCheck className="h-3.5 w-3.5" />
+            <span>@{profile.handle}</span>
           </div>
+          <h1 className="sb-page-title mt-3">{profile.name}</h1>
+          <p className="mt-1 text-base font-medium text-[#0EA5E9]">{profile.headline}</p>
+          <div className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#F1F4F9]/65">
+            <IconMapPin className="h-3.5 w-3.5" />
+            {profile.location}
+          </div>
+          <p className="sb-lead mt-4 text-sm">{profile.bio}</p>
+        </div>
 
-          <div className="shrink-0 rounded-xl border border-[#3B4D7A] bg-[#151B30] p-5 text-center">
-            <div className="flex items-center justify-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#F59E0B]">
-              <IconAward className="h-4 w-4" />
-              Top Verified Score
-            </div>
-            <div className="mt-1 text-3xl font-bold tabular-nums text-white">{profile.score}%</div>
-            <div className="mt-1 text-xs text-[#F1F4F9]/70">{profile.verifiedSkill}</div>
-            <Link
-              href={`/verify/${profile.verificationId}`}
-              className="btn-cyan-outline mt-4 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold"
-            >
-              Inspect {profile.verificationId}
-              <IconArrowRight className="h-3 w-3" />
-            </Link>
+        <div className="sb-panel shrink-0 p-5 text-center">
+          <div className="flex items-center justify-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#F59E0B]">
+            <IconAward className="h-4 w-4" />
+            Top Verified Score
           </div>
+          <div className="mt-1 text-3xl font-bold tabular-nums text-white">{profile.score}%</div>
+          <div className="mt-1 text-xs text-[#F1F4F9]/65">{profile.verifiedSkill}</div>
+          <Link
+            href={`/verify/${profile.verificationId}`}
+            className="btn-cyan-outline mt-4 h-8 px-3.5 text-xs"
+          >
+            Inspect {profile.verificationId}
+            <IconArrowRight className="h-3 w-3" />
+          </Link>
         </div>
       </section>
 
-      <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-12">
-        <section className="luxury-box p-6 md:col-span-5">
-          <h2 className="flex items-center gap-2 border-b border-[#3B4D7A]/60 pb-3.5 text-base font-semibold text-white">
+      <div className="sb-workbench mt-8 grid grid-cols-1 divide-y divide-[#3B4D7A]/24 md:grid-cols-12 md:divide-x md:divide-y-0">
+        <section className="p-6 md:col-span-5">
+          <h2 className="flex items-center gap-2 border-b border-[#3B4D7A]/22 pb-3.5 text-sm font-semibold uppercase tracking-wider text-white">
             <IconCode className="h-4 w-4 text-[#0EA5E9]" />
             Verified Stack
           </h2>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap gap-1.5">
             {profile.skills.map((skill) => (
               <span
                 key={skill}
-                className="rounded-lg border border-[#3B4D7A] bg-[#151B30] px-3 py-1.5 text-xs font-semibold text-white"
+                className="rounded-md border border-[#3B4D7A]/32 bg-[#12182B] px-3 py-1.5 text-xs font-semibold text-white"
               >
                 {skill}
               </span>
@@ -143,13 +140,13 @@ export default async function PublicPortfolioPage({
           </div>
         </section>
 
-        <section className="luxury-box p-6 md:col-span-7">
-          <h2 className="border-b border-[#3B4D7A]/60 pb-3.5 text-base font-semibold text-white">
+        <section className="p-6 md:col-span-7">
+          <h2 className="border-b border-[#3B4D7A]/22 pb-3.5 text-sm font-semibold uppercase tracking-wider text-white">
             Featured Engineering Deliverables
           </h2>
-          <div className="mt-4 space-y-3">
+          <div className="mt-4 divide-y divide-[#3B4D7A]/20">
             {profile.projects.map((proj) => (
-              <div key={proj.title} className="nested-box p-4">
+              <div key={proj.title} className="py-3.5 first:pt-0 last:pb-0">
                 <h3 className="text-sm font-semibold text-white">{proj.title}</h3>
                 <p className="mt-1 text-xs leading-relaxed text-[#F1F4F9]/75">{proj.summary}</p>
               </div>
