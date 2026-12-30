@@ -175,11 +175,11 @@ export function CourseCard({ course }: { course: Course }) {
   );
 
   return (
-    <article className="luxury-box group flex h-full flex-col overflow-hidden p-0">
+    <article className="sb-card group flex h-full flex-col overflow-hidden p-0">
       <CourseTrackArtwork course={course} />
 
       <div className="flex flex-1 flex-col p-6">
-        <div className="mb-3 flex items-center justify-between gap-2 text-xs font-medium text-[#F1F4F9]/70">
+        <div className="mb-3 flex items-center justify-between gap-2 text-xs font-medium text-[#F1F4F9]/65">
           <span className="inline-flex items-center gap-1.5">
             <IconBookOpen className="h-3.5 w-3.5 text-[#0EA5E9]" />
             <span className="tabular-nums">{lessonCount} Coding Labs</span>
@@ -190,11 +190,11 @@ export function CourseCard({ course }: { course: Course }) {
           </span>
         </div>
 
-        <h3 className="text-lg font-semibold leading-snug text-white transition-colors group-hover:text-[#0EA5E9]">
+        <h3 className="sb-card-title text-lg transition-colors group-hover:text-[#0EA5E9]">
           {course.title}
         </h3>
 
-        <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#F1F4F9]/80">
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-[#F1F4F9]/75">
           {course.description}
         </p>
 
@@ -203,7 +203,7 @@ export function CourseCard({ course }: { course: Course }) {
             {course.skillsUnlocked.map((skill) => (
               <span
                 key={skill}
-                className="rounded border border-[#3B4D7A]/80 bg-[#151B30] px-2 py-0.5 text-[11px] font-medium text-[#F1F4F9]/85"
+                className="rounded-md border border-[#3B4D7A]/32 bg-[#12182B] px-2.5 py-0.5 text-[11px] font-medium text-[#F1F4F9]/85"
               >
                 {skill}
               </span>
@@ -212,7 +212,7 @@ export function CourseCard({ course }: { course: Course }) {
         )}
 
         {completedCount > 0 && (
-          <div className="mt-4 space-y-1">
+          <div className="mt-4 space-y-1.5">
             <div className="flex justify-between text-[11px] font-semibold">
               <span className="inline-flex items-center gap-1 text-[#0EA5E9]">
                 <IconCheck className="h-3 w-3" />
@@ -220,7 +220,7 @@ export function CourseCard({ course }: { course: Course }) {
               </span>
               <span className="tabular-nums text-white">{progressPct}%</span>
             </div>
-            <div className="h-1.5 overflow-hidden rounded-full bg-[#151B30]">
+            <div className="h-1.5 overflow-hidden rounded-full bg-[#12182B]">
               <div
                 className="h-full rounded-full bg-[#0EA5E9]"
                 style={{ width: `${progressPct}%` }}
@@ -229,15 +229,15 @@ export function CourseCard({ course }: { course: Course }) {
           </div>
         )}
 
-        <div className="mt-5 flex items-center justify-between border-t border-[#3B4D7A]/60 pt-4">
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#F1F4F9]/75">
+        <div className="mt-5 flex items-center justify-between border-t border-[#3B4D7A]/22 pt-4">
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#F1F4F9]/70">
             <IconShieldCheck className="h-3.5 w-3.5 text-[#0EA5E9]" />
             Browser Sandbox
           </span>
 
           <Link
             href={`/courses/${course.id}`}
-            className="btn-cyan-outline inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold"
+            className="btn-cyan-outline h-8 px-3.5 text-xs"
           >
             {completedCount > 0 && completedCount < lessonCount ? "Resume Track" : "Inspect Track"}
             <IconArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />

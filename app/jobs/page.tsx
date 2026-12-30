@@ -7,14 +7,8 @@ import type { Certificate } from "@/lib/mock-data/certificates";
 import { computeJobSkillMatch } from "@/lib/skill-match";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { JobCard } from "@/components/jobs/JobCard";
-import {
-  IconArrowRight,
-  IconBriefcase,
-  IconBuilding,
-  IconSearch,
-  IconShieldCheck,
-  IconX,
-} from "@/components/ui/Icons";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { IconArrowRight, IconBriefcase, IconSearch, IconX } from "@/components/ui/Icons";
 
 const ROLE_FILTERS = [
   { id: "all", label: "All Openings" },
@@ -63,7 +57,6 @@ export default function JobsPage() {
     };
   }, []);
 
-  // Merge employer-posted local openings cleanly with API/mock jobs
   const combinedJobs: Job[] = [
     ...customJobs,
     ...apiJobs.filter((j) => !customJobs.some((c) => c.id === j.id)),
@@ -102,67 +95,41 @@ export default function JobsPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      {/* Header Architecture */}
-      <section className="luxury-box p-8 sm:p-10">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
-            <div className="mb-3 inline-flex items-center gap-2 rounded-md border border-[#3B4D7A] bg-[#151B30] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0EA5E9]">
-              <IconBriefcase className="h-3.5 w-3.5" />
-              Verified Talent Marketplace
-            </div>
-            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              High-Signal Engineering Openings
-            </h1>
-            <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#F1F4F9]/80">
-              Ranked dynamically against your completed SkillBridge coding labs, earned
-              certificates, and verified portfolio stack.
-            </p>
-          </div>
+      <PageHeader
+        kicker="Verified Talent Marketplace"
+        kickerIcon={<IconBriefcase className="h-3.5 w-3.5" />}
+        title="High-Signal Engineering Openings"
+        subtitle="Dynamically ranked against your completed coding labs, passed exams, and verified portfolio stack."
+        actions={
+          <Link href="/job-applications" className="btn-amber-cta h-10 px-5">
+            <span>My Applications</span>
+            <IconArrowRight className="h-4 w-4" />
+          </Link>
+        }
+        metrics={[
+          {
+            label: "Active Positions",
+            value: `${combinedJobs.length} Roles Open`,
+            sublabel: "Addis Ababa & Global Teams",
+            accent: "cyan",
+          },
+          {
+            label: "Remote Flexibility",
+            value: `${remoteCount} Remote Tracks`,
+            sublabel: "Distributed Engineering Ready",
+          },
+          {
+            label: "Ranking Engine",
+            value: "Live Skill Match %",
+            sublabel: "Synced With Earned Certificates",
+            accent: "amber",
+          },
+        ]}
+      />
 
-          <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
-            <Link
-              href="/job-applications"
-              className="btn-amber-cta inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
-            >
-              My Applications
-              <IconArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-
-        {/* Hairline Marketplace Metrics */}
-        <div className="mt-8 grid grid-cols-1 divide-y divide-[#3B4D7A]/60 rounded-xl border border-[#3B4D7A]/70 bg-[#151B30]/90 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          <div className="flex items-center gap-3 px-5 py-4">
-            <IconBriefcase className="h-5 w-5 shrink-0 text-[#0EA5E9]" />
-            <div>
-              <div className="text-lg font-bold tabular-nums text-white">
-                {combinedJobs.length} Active Roles
-              </div>
-              <div className="text-xs text-[#F1F4F9]/70">Screened Local &amp; Remote Teams</div>
-            </div>
-          </div>
-          <div className="flex items-center gap-3 px-5 py-4">
-            <IconBuilding className="h-5 w-5 shrink-0 text-[#0EA5E9]" />
-            <div>
-              <div className="text-lg font-bold tabular-nums text-white">
-                {remoteCount} Remote Ready
-              </div>
-              <div className="text-xs text-[#F1F4F9]/70">Addis Ababa &amp; Distributed Hubs</div>
-            </div>
-          </div>
-          <div className="flex items-center gap-3 px-5 py-4">
-            <IconShieldCheck className="h-5 w-5 shrink-0 text-[#F59E0B]" />
-            <div>
-              <div className="text-lg font-bold text-white">Live Match Scoring</div>
-              <div className="text-xs text-[#F1F4F9]/70">Synced With Courses &amp; Assessments</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Filter, Sort & Search Bar */}
-      <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap items-center gap-2">
+      {/* Filter, Sort & Search Toolbar */}
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="sb-segment-bar">
           {ROLE_FILTERS.map((filter) => {
             const active = selectedType === filter.id;
             return (
@@ -170,10 +137,8 @@ export default function JobsPage() {
                 key={filter.id}
                 type="button"
                 onClick={() => setSelectedType(filter.id)}
-                className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
-                  active
-                    ? "bg-[#0EA5E9] font-semibold text-[#151B30]"
-                    : "border border-[#3B4D7A] bg-[#192038] text-[#F1F4F9]/85 hover:border-[#0EA5E9]/70 hover:text-white"
+                className={`sb-segment-item ${
+                  active ? "sb-segment-item-active" : "sb-segment-item-idle"
                 }`}
               >
                 {filter.label}
@@ -182,34 +147,32 @@ export default function JobsPage() {
           })}
         </div>
 
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
           <button
             type="button"
             onClick={() => setSortByMatch((prev) => !prev)}
-            className={`rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition-colors ${
-              sortByMatch
-                ? "border-[#0EA5E9] bg-[#0EA5E9]/15 text-[#0EA5E9]"
-                : "border-[#3B4D7A] bg-[#192038] text-[#F1F4F9]/75"
+            className={`btn-cyan-outline h-10 px-3.5 text-xs ${
+              sortByMatch ? "border-[#0EA5E9]/70 text-[#0EA5E9]" : ""
             }`}
           >
             {sortByMatch ? "Sorted: Best Skill Match" : "Sorted: Default Order"}
           </button>
 
           <div className="relative w-full sm:w-72">
-            <IconSearch className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#F1F4F9]/60" />
+            <IconSearch className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#F1F4F9]/55" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search role, company, or skill..."
-              className="w-full rounded-xl border border-[#3B4D7A] bg-[#192038] py-2.5 pr-9 pl-10 text-sm text-white placeholder:text-[#F1F4F9]/50 focus:border-[#0EA5E9] focus:outline-none"
+              className="sb-input h-10 pr-9 pl-10 text-xs"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="Clear search"
-                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-1 text-[#F1F4F9]/60 hover:text-white"
+                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-1 text-[#F1F4F9]/55 hover:text-white"
               >
                 <IconX className="h-3.5 w-3.5" />
               </button>
@@ -222,13 +185,13 @@ export default function JobsPage() {
       {loading && combinedJobs.length === 0 ? (
         <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="luxury-box h-72 animate-pulse bg-[#192038]" />
+            <div key={i} className="sb-panel h-72 animate-pulse" />
           ))}
         </div>
       ) : filteredJobs.length === 0 ? (
-        <div className="luxury-box mt-8 p-12 text-center">
-          <h2 className="text-lg font-semibold text-white">No open roles match your query</h2>
-          <p className="mt-2 text-sm text-[#F1F4F9]/75">
+        <div className="sb-panel mt-8 p-12 text-center">
+          <h2 className="sb-card-title text-lg">No open roles match your query</h2>
+          <p className="mt-2 text-sm text-[#F1F4F9]/70">
             Reset filters or search by core stacks like React, Python, SQL, or Node.js.
           </p>
           <button
@@ -237,7 +200,7 @@ export default function JobsPage() {
               setSearchQuery("");
               setSelectedType("all");
             }}
-            className="btn-cyan-outline mt-5 rounded-lg px-4 py-2 text-sm font-medium"
+            className="btn-cyan-outline mt-5 h-9 px-4 text-xs"
           >
             Reset Filters
           </button>
