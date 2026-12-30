@@ -41,7 +41,7 @@ export default function LoginPage() {
     <div className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-md flex-col justify-center px-4 py-12">
       <div className="luxury-box p-8">
         <div className="mb-6 flex items-center gap-3">
-          <IconBrandMark className="h-9 w-9 text-[#0EA5E9]" />
+          <IconBrandMark size={36} />
           <div>
             <h1 className="text-xl font-bold text-white">Sign In to SkillBridge</h1>
             <p className="text-xs text-[#F1F4F9]/70">
