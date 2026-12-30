@@ -16,7 +16,7 @@ declare module "next-auth" {
 
   interface User {
     id: string;
-    role: string;
+    role?: string;
     bio?: string | null;
     skills?: string[];
   }

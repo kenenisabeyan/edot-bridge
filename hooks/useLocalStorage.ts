@@ -1,38 +1,66 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useCallback, useRef, useSyncExternalStore } from "react";
+
+const STORAGE_EVENT = "skillbridge-storage";
+const snapshotCache = new Map<string, { raw: string | null; parsed: unknown }>();
 
 export function useLocalStorage<T>(key: string, initialValue: T) {
-  const [storedValue, setStoredValue] = useState<T>(initialValue);
-  const [hydrated, setHydrated] = useState(false);
+  const initialRef = useRef(initialValue);
 
-  useEffect(() => {
-    try {
-      const item = window.localStorage.getItem(key);
-      if (item !== null) {
-        setStoredValue(JSON.parse(item) as T);
-      }
-    } catch {
-      // Fallback to initialValue when storage is unavailable
-    } finally {
-      setHydrated(true);
-    }
-  }, [key]);
-
-  const setValue = useCallback(
-    (value: T | ((val: T) => T)) => {
-      setStoredValue((prev) => {
-        const valueToStore = value instanceof Function ? value(prev) : value;
-        try {
-          window.localStorage.setItem(key, JSON.stringify(valueToStore));
-        } catch {
-          // Ignore storage quota / privacy mode errors
-        }
-        return valueToStore;
-      });
+  const subscribe = useCallback(
+    (onStoreChange: () => void) => {
+      if (typeof window === "undefined") return () => {};
+      const handler = (e: Event) => {
+        if (e instanceof StorageEvent && e.key && e.key !== key) return;
+        onStoreChange();
+      };
+      window.addEventListener("storage", handler);
+      window.addEventListener(STORAGE_EVENT, handler);
+      return () => {
+        window.removeEventListener("storage", handler);
+        window.removeEventListener(STORAGE_EVENT, handler);
+      };
     },
     [key]
   );
 
-  return [storedValue, setValue, hydrated] as const;
+  const getSnapshot = useCallback((): T => {
+    if (typeof window === "undefined") return initialRef.current;
+    try {
+      const raw = window.localStorage.getItem(key);
+      if (raw === null) return initialRef.current;
+      const cached = snapshotCache.get(key);
+      if (cached && cached.raw === raw) {
+        return cached.parsed as T;
+      }
+      const parsed = JSON.parse(raw) as T;
+      snapshotCache.set(key, { raw, parsed });
+      return parsed;
+    } catch {
+      return initialRef.current;
+    }
+  }, [key]);
+
+  const getServerSnapshot = useCallback((): T => initialRef.current, []);
+
+  const value = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+
+  const setValue = useCallback(
+    (next: T | ((val: T) => T)) => {
+      const current = getSnapshot();
+      const valueToStore = next instanceof Function ? next(current) : next;
+      try {
+        const serialized = JSON.stringify(valueToStore);
+        window.localStorage.setItem(key, serialized);
+        snapshotCache.set(key, { raw: serialized, parsed: valueToStore });
+        window.dispatchEvent(new Event(STORAGE_EVENT));
+      } catch {
+        // Ignore storage quota / privacy mode errors
+      }
+    },
+    [getSnapshot, key]
+  );
+
+  return [value, setValue] as const;
 }
