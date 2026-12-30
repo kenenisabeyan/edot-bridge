@@ -2,6 +2,19 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
+import {
+  IconAward,
+  IconBookOpen,
+  IconBriefcase,
+  IconCode,
+  IconFileText,
+  IconMessageSquare,
+  IconSearch,
+  IconShieldCheck,
+  IconSparkles,
+  IconTerminal,
+  IconTrendingUp,
+} from "@/components/ui/Icons";
 
 interface CommandItem {
   id: string;
@@ -9,118 +22,120 @@ interface CommandItem {
   title: string;
   subtitle: string;
   href: string;
-  icon: string;
+  iconKey:
+    | "code"
+    | "book"
+    | "award"
+    | "briefcase"
+    | "sparkles"
+    | "file"
+    | "trend"
+    | "forum"
+    | "shield"
+    | "terminal";
   badge?: string;
 }
 
 const commandItems: CommandItem[] = [
-  // Courses
   {
     id: "c1",
     category: "Courses",
     title: "Frontend Development with React",
-    subtitle: "React 19, App Router, TypeScript & State Management",
+    subtitle: "React 19, Components, State & Hooks",
     href: "/courses/1",
-    icon: "⚛️",
-    badge: "Popular"
+    iconKey: "code",
+    badge: "Popular",
   },
   {
     id: "c2",
     category: "Courses",
-    title: "Python for Data Science & AI",
-    subtitle: "Pandas, NumPy, and practical machine learning",
+    title: "Python for Data Science",
+    subtitle: "Python fundamentals, Pandas & data analysis",
     href: "/courses/2",
-    icon: "🐍",
-    badge: "50 XP"
+    iconKey: "book",
   },
   {
     id: "c3",
     category: "Courses",
-    title: "Explore All 500+ Curricula",
-    subtitle: "Browse courses translated into Afaan Oromoo & Amharic",
+    title: "Browse All Courses",
+    subtitle: "Multilingual tech curricula with interactive sandboxes",
     href: "/courses",
-    icon: "📚"
+    iconKey: "book",
   },
-
-  // Assessments
   {
     id: "a1",
     category: "Assessments",
     title: "React Fundamentals Assessment",
-    subtitle: "Earn verified digital credential (Passing: 70%)",
+    subtitle: "Timed proctored exam (Passing: 70%)",
     href: "/assessments/assess-1",
-    icon: "🏆",
-    badge: "Certified"
+    iconKey: "award",
+    badge: "Certified",
   },
   {
     id: "a2",
     category: "Assessments",
-    title: "Take All Verified Skill Exams",
-    subtitle: "Proctored tests recognized by East Africa hiring partners",
+    title: "Skill Assessment Catalog",
+    subtitle: "Earn cryptographic credentials recognized by employers",
     href: "/assessments",
-    icon: "📝"
+    iconKey: "award",
   },
-
-  // Jobs
   {
     id: "j1",
     category: "Jobs",
-    title: "Frontend Developer • TechCorp Ethiopia",
-    subtitle: "Addis Ababa / Hybrid • ETB 30,000 - 50,000/mo",
+    title: "Frontend Developer — TechCorp Ethiopia",
+    subtitle: "Addis Ababa • Full-time • ETB 30,000 - 50,000/mo",
     href: "/jobs/job1",
-    icon: "💼",
-    badge: "Urgent"
+    iconKey: "briefcase",
+    badge: "Urgent",
   },
   {
     id: "j2",
     category: "Jobs",
-    title: "Data Analyst • DataSolve",
+    title: "Data Analyst — DataSolve",
     subtitle: "Remote • ETB 40,000 - 60,000/mo",
     href: "/jobs/job2",
-    icon: "📊"
+    iconKey: "briefcase",
   },
   {
     id: "j3",
     category: "Jobs",
-    title: "Browse All Open Tech Roles",
-    subtitle: "Direct recruiter applications with verified portfolio",
+    title: "Explore All Tech Roles",
+    subtitle: "Direct pipeline applications with verified credentials",
     href: "/jobs",
-    icon: "🎯"
+    iconKey: "briefcase",
   },
-
-  // Tools
   {
     id: "t1",
     category: "Tools",
-    title: "AI Career Coach & Copilot",
-    subtitle: "Interactive roadmaps, mock technical interviews & salary stats",
+    title: "AI Career Coach",
+    subtitle: "Roadmaps, mock technical interviews & salary benchmarks",
     href: "/career-coach",
-    icon: "🤖",
-    badge: "AI 24/7"
+    iconKey: "sparkles",
+    badge: "AI Copilot",
   },
   {
     id: "t2",
     category: "Tools",
-    title: "Interactive Resume Builder",
-    subtitle: "Craft and export PDF resume with SkillBridge verified credentials",
+    title: "Interactive Resume Studio",
+    subtitle: "Craft and export print-ready technical CV PDFs",
     href: "/resume-builder",
-    icon: "📄"
+    iconKey: "file",
   },
   {
     id: "t3",
     category: "Tools",
-    title: "Community XP Leaderboard",
-    subtitle: "Global league rankings and weekly quest milestones",
+    title: "Community Leaderboard",
+    subtitle: "Learner rankings and weekly milestones",
     href: "/leaderboard",
-    icon: "⚡"
+    iconKey: "trend",
   },
   {
     id: "t4",
     category: "Tools",
     title: "Developer Peer Forum",
-    subtitle: "Ask technical questions and review code with peers",
+    subtitle: "Technical discussions and community code reviews",
     href: "/forum",
-    icon: "💬"
+    iconKey: "forum",
   },
   {
     id: "t5",
@@ -128,25 +143,45 @@ const commandItems: CommandItem[] = [
     title: "Verify Digital Credential",
     subtitle: "Public cryptographic lookup for SkillBridge certificates",
     href: "/verify",
-    icon: "🛡️",
-    badge: "Registry"
+    iconKey: "shield",
+    badge: "Registry",
   },
   {
     id: "t6",
     category: "Tools",
-    title: "Interactive REST API Explorer",
-    subtitle: "Live OpenAPI endpoint reference and interactive runner",
+    title: "REST API Explorer",
+    subtitle: "Interactive OpenAPI reference and live endpoint tester",
     href: "/api-docs",
-    icon: "🔌"
-  }
+    iconKey: "terminal",
+  },
 ];
 
-interface CommandPaletteProps {
-  isOpen: boolean;
-  onClose: () => void;
+function renderCommandIcon(key: CommandItem["iconKey"]) {
+  switch (key) {
+    case "code":
+      return <IconCode size={16} />;
+    case "book":
+      return <IconBookOpen size={16} />;
+    case "award":
+      return <IconAward size={16} />;
+    case "briefcase":
+      return <IconBriefcase size={16} />;
+    case "sparkles":
+      return <IconSparkles size={16} />;
+    case "file":
+      return <IconFileText size={16} />;
+    case "trend":
+      return <IconTrendingUp size={16} />;
+    case "forum":
+      return <IconMessageSquare size={16} />;
+    case "shield":
+      return <IconShieldCheck size={16} />;
+    case "terminal":
+      return <IconTerminal size={16} />;
+  }
 }
 
-export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
+export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -154,12 +189,12 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
 
   useEffect(() => {
     if (isOpen) {
-      const timer = setTimeout(() => inputRef.current?.focus(), 50);
+      const timer = setTimeout(() => inputRef.current?.focus(), 40);
       return () => clearTimeout(timer);
     }
   }, [isOpen]);
 
-  const filteredItems = commandItems.filter(item => {
+  const filteredItems = commandItems.filter((item) => {
     const q = query.toLowerCase();
     return (
       item.title.toLowerCase().includes(q) ||
@@ -184,10 +219,10 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      setSelectedIndex(prev => (prev + 1) % (filteredItems.length || 1));
+      setSelectedIndex((prev) => (prev + 1) % (filteredItems.length || 1));
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
-      setSelectedIndex(prev => (prev - 1 + filteredItems.length) % (filteredItems.length || 1));
+      setSelectedIndex((prev) => (prev - 1 + filteredItems.length) % (filteredItems.length || 1));
     } else if (e.key === "Enter" && filteredItems[selectedIndex]) {
       e.preventDefault();
       handleSelect(filteredItems[selectedIndex]);
@@ -201,218 +236,116 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
 
   return (
     <div
-      style={{
-        position: "fixed",
-        inset: 0,
-        zIndex: 100,
-        backgroundColor: "rgba(10, 14, 26, 0.85)",
-        backdropFilter: "blur(14px)",
-        WebkitBackdropFilter: "blur(14px)",
-        display: "flex",
-        alignItems: "flex-start",
-        justifyContent: "center",
-        padding: "80px 16px 24px"
-      }}
+      className="fixed inset-0 z-[100] bg-[#0B0F1D]/80 backdrop-blur-md flex items-start justify-center pt-20 px-4 pb-6"
       onClick={handleClose}
     >
       <div
-        className="luxury-box"
-        style={{
-          width: "100%",
-          maxWidth: 640,
-          overflow: "hidden",
-          boxShadow: "0 25px 70px -15px rgba(0, 0, 0, 0.9), 0 0 40px rgba(14, 165, 233, 0.2)",
-          border: "1px solid rgba(14, 165, 233, 0.35)",
-          display: "flex",
-          flexDirection: "column",
-          maxHeight: "80vh"
-        }}
-        onClick={e => e.stopPropagation()}
+        className="glass-window w-full max-w-2xl overflow-hidden flex flex-col max-h-[80vh]"
+        onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDown}
       >
-        {/* Top Search Input Bay */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 12,
-            padding: "16px 20px",
-            borderBottom: "1px solid rgba(59, 77, 122, 0.4)",
-            background: "linear-gradient(90deg, rgba(25, 32, 56, 0.95) 0%, rgba(21, 27, 48, 0.98) 100%)"
-          }}
-        >
-          <span style={{ fontSize: 18, color: "#0EA5E9" }}>🔍</span>
+        <div className="flex items-center gap-3 px-5 py-4 border-b border-[#3B4D7A]/45 bg-[#151B30]/75">
+          <IconSearch size={18} className="text-[#0EA5E9] shrink-0" />
           <input
             ref={inputRef}
             type="text"
             value={query}
-            onChange={e => {
+            onChange={(e) => {
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
-            placeholder="Type to search courses, jobs, assessments, or tools..."
-            style={{
-              flex: 1,
-              backgroundColor: "transparent",
-              border: "none",
-              outline: "none",
-              color: "#FFFFFF",
-              fontSize: 15,
-              fontWeight: 600
-            }}
+            placeholder="Search courses, jobs, assessments, or tools..."
+            className="flex-1 bg-transparent border-none outline-none text-white text-sm font-medium placeholder:text-[#F1F4F9]/40"
           />
           {query && (
             <button
+              type="button"
               onClick={() => setQuery("")}
-              style={{
-                backgroundColor: "rgba(255, 255, 255, 0.08)",
-                border: "none",
-                borderRadius: 6,
-                color: "#F1F4F9",
-                fontSize: 11,
-                padding: "2px 8px",
-                cursor: "pointer"
-              }}
+              className="px-2 py-0.5 rounded bg-[#192038] text-[#F1F4F9]/80 text-xs hover:text-white cursor-pointer"
             >
               Clear
             </button>
           )}
-          <kbd
-            style={{
-              backgroundColor: "#151B30",
-              border: "1px solid rgba(59, 77, 122, 0.6)",
-              borderRadius: 6,
-              padding: "2px 8px",
-              fontSize: 11,
-              fontFamily: "monospace",
-              color: "#0EA5E9"
-            }}
-          >
+          <kbd className="px-2 py-0.5 rounded bg-[#151B30] border border-[#3B4D7A]/60 text-[11px] font-mono text-[#0EA5E9]">
             ESC
           </kbd>
         </div>
 
-        {/* Results List */}
-        <div
-          style={{
-            overflowY: "auto",
-            padding: "12px",
-            display: "flex",
-            flexDirection: "column",
-            gap: 4
-          }}
-        >
+        <div className="overflow-y-auto p-3 space-y-1">
           {filteredItems.length === 0 ? (
-            <div style={{ padding: "40px 20px", textAlign: "center" }}>
-              <p style={{ color: "#FFFFFF", fontSize: 16, fontWeight: 700, margin: "0 0 4px" }}>
-                No matching results found
-              </p>
-              <p style={{ color: "#F1F4F9", fontSize: 13, opacity: 0.7, margin: 0 }}>
-                Try searching for &quot;React&quot;, &quot;Python&quot;, &quot;Assessment&quot;, or &quot;Coach&quot;.
+            <div className="py-10 px-4 text-center">
+              <p className="text-sm font-bold text-white mb-1">No matching results</p>
+              <p className="text-xs text-[#F1F4F9]/65">
+                Try &quot;React&quot;, &quot;Python&quot;, &quot;Verify&quot;, or &quot;API&quot;.
               </p>
             </div>
           ) : (
             filteredItems.map((item, idx) => {
               const isSelected = idx === selectedIndex;
               return (
-                <div
+                <button
                   key={item.id}
+                  type="button"
                   onClick={() => handleSelect(item)}
                   onMouseEnter={() => setSelectedIndex(idx)}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    padding: "12px 14px",
-                    borderRadius: 12,
-                    cursor: "pointer",
-                    backgroundColor: isSelected ? "rgba(14, 165, 233, 0.15)" : "transparent",
-                    border: isSelected ? "1px solid rgba(14, 165, 233, 0.4)" : "1px solid transparent",
-                    transition: "all 0.15s ease"
-                  }}
+                  className={`w-full text-left flex items-center justify-between px-3.5 py-3 rounded-xl transition-colors cursor-pointer ${
+                    isSelected
+                      ? "bg-[#0EA5E9]/14 border border-[#0EA5E9]/40"
+                      : "border border-transparent hover:bg-[#192038]/60"
+                  }`}
                 >
-                  <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+                  <div className="flex items-center gap-3.5 min-w-0">
                     <div
-                      style={{
-                        width: 38,
-                        height: 38,
-                        borderRadius: 10,
-                        backgroundColor: isSelected ? "#0EA5E9" : "rgba(21, 27, 48, 0.8)",
-                        color: isSelected ? "#151B30" : "#F1F4F9",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        fontSize: 18,
-                        flexShrink: 0,
-                        border: "1px solid rgba(59, 77, 122, 0.4)",
-                        transition: "all 0.15s ease"
-                      }}
+                      className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 border transition-colors ${
+                        isSelected
+                          ? "bg-[#0EA5E9] text-[#151B30] border-[#0EA5E9]"
+                          : "bg-[#151B30] text-[#0EA5E9] border-[#3B4D7A]/50"
+                      }`}
                     >
-                      {item.icon}
+                      {renderCommandIcon(item.iconKey)}
                     </div>
-                    <div>
-                      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                        <span style={{ color: isSelected ? "#FFFFFF" : "#F1F4F9", fontSize: 14, fontWeight: 700 }}>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="text-sm font-semibold text-white truncate">
                           {item.title}
                         </span>
                         {item.badge && (
                           <span
-                            style={{
-                              backgroundColor: isSelected ? "#0EA5E9" : "rgba(245, 158, 11, 0.15)",
-                              color: isSelected ? "#151B30" : "#F59E0B",
-                              borderRadius: 999,
-                              padding: "2px 8px",
-                              fontSize: 10,
-                              fontWeight: 800,
-                              border: `1px solid ${isSelected ? "#0EA5E9" : "rgba(245, 158, 11, 0.3)"}`
-                            }}
+                            className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider shrink-0 ${
+                              isSelected
+                                ? "bg-[#0EA5E9] text-[#151B30]"
+                                : "bg-[#151B30] text-[#F59E0B] border border-[#3B4D7A]/50"
+                            }`}
                           >
                             {item.badge}
                           </span>
                         )}
                       </div>
-                      <p style={{ color: "#F1F4F9", fontSize: 12, margin: "2px 0 0", opacity: 0.7 }}>
-                        {item.subtitle}
-                      </p>
+                      <p className="text-xs text-[#F1F4F9]/65 truncate mt-0.5">{item.subtitle}</p>
                     </div>
                   </div>
-
-                  <span
-                    style={{
-                      color: isSelected ? "#0EA5E9" : "rgba(255, 255, 255, 0.2)",
-                      fontSize: 14,
-                      fontWeight: 800
-                    }}
-                  >
+                  <span className={`text-xs font-mono ${isSelected ? "text-[#0EA5E9]" : "text-[#F1F4F9]/30"}`}>
                     ↵
                   </span>
-                </div>
+                </button>
               );
             })
           )}
         </div>
 
-        {/* Bottom Keyboard Guide */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            padding: "10px 18px",
-            borderTop: "1px solid rgba(59, 77, 122, 0.3)",
-            backgroundColor: "rgba(21, 27, 48, 0.6)",
-            fontSize: 11,
-            color: "rgba(241, 244, 249, 0.6)"
-          }}
-        >
-          <div style={{ display: "flex", gap: 14 }}>
-            <span><kbd style={{ color: "#0EA5E9" }}>↑↓</kbd> to navigate</span>
-            <span><kbd style={{ color: "#0EA5E9" }}>↵</kbd> to select</span>
-            <span><kbd style={{ color: "#0EA5E9" }}>ESC</kbd> to close</span>
+        <div className="flex items-center justify-between px-5 py-2.5 border-t border-[#3B4D7A]/35 bg-[#151B30]/75 text-[11px] text-[#F1F4F9]/60">
+          <div className="flex items-center gap-4">
+            <span>
+              <kbd className="text-[#0EA5E9] font-mono">↑↓</kbd> navigate
+            </span>
+            <span>
+              <kbd className="text-[#0EA5E9] font-mono">↵</kbd> open
+            </span>
+            <span>
+              <kbd className="text-[#0EA5E9] font-mono">ESC</kbd> close
+            </span>
           </div>
-          <span style={{ color: "#0EA5E9", fontWeight: 700 }}>
-            ⚡ SkillBridge Instant Search
-          </span>
+          <span className="text-[#0EA5E9] font-semibold">SkillBridge Search</span>
         </div>
       </div>
     </div>
