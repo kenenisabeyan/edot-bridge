@@ -136,6 +136,7 @@ export default function ResumeBuilderPage() {
             color: #151b30 !important;
           }
           .resume-sheet {
+            background: #ffffff !important;
             box-shadow: none !important;
             border: none !important;
             padding: 0 !important;
@@ -188,29 +189,31 @@ export default function ResumeBuilderPage() {
       <div className="grid grid-cols-1 gap-8 xl:grid-cols-12">
         {/* Editor Form */}
         <section className="no-print sb-panel space-y-5 p-6 xl:col-span-5">
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-[#F1F4F9]/75">
+              Full Name
+            </label>
+            <input
+              type="text"
+              value={resume.fullName}
+              onChange={(e) => updateField("fullName", e.target.value)}
+              className="sb-input h-9 px-3.5 text-xs"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-[#F1F4F9]/75">
+              Target Headline
+            </label>
+            <input
+              type="text"
+              value={resume.headline}
+              onChange={(e) => updateField("headline", e.target.value)}
+              className="sb-input h-9 px-3.5 text-xs"
+            />
+          </div>
+
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label className="mb-1 block text-xs font-semibold text-[#F1F4F9]/75">
-                Full Name
-              </label>
-              <input
-                type="text"
-                value={resume.fullName}
-                onChange={(e) => updateField("fullName", e.target.value)}
-                className="sb-input h-9 px-3.5 text-xs"
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-semibold text-[#F1F4F9]/75">
-                Target Headline
-              </label>
-              <input
-                type="text"
-                value={resume.headline}
-                onChange={(e) => updateField("headline", e.target.value)}
-                className="sb-input h-9 px-3.5 text-xs"
-              />
-            </div>
             <div>
               <label className="mb-1 block text-xs font-semibold text-[#F1F4F9]/75">Email</label>
               <input
@@ -345,9 +348,9 @@ export default function ResumeBuilderPage() {
           </div>
         </section>
 
-        {/* Live Printable A4 Sheet */}
+        {/* Live Printable A4 Sheet (Brand Soft Mist #F1F4F9 on screen, crisp White on Print) */}
         <section className="xl:col-span-7">
-          <div className="resume-sheet rounded-2xl border border-[#3B4D7A] bg-white p-8 text-[#151B30] shadow-2xl sm:p-11">
+          <div className="resume-sheet rounded-2xl border border-[#3B4D7A]/40 bg-[#F1F4F9] p-8 text-[#151B30] shadow-2xl sm:p-11">
             <header className="border-b-2 border-[#151B30] pb-5">
               <h2 className="text-3xl font-bold tracking-tight text-[#151B30]">
                 {resume.fullName}

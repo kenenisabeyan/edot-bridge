@@ -210,6 +210,30 @@ export default function Home() {
                 <IconCheck size={13} className="text-[#0EA5E9]" /> Public hash credentials
               </span>
             </div>
+
+            {/* Human Cohort Provenance Strip */}
+            <div className="mt-5 flex items-center gap-3">
+              <div className="flex -space-x-2">
+                {["KB", "AB", "ST", "DB"].map((initials, idx) => (
+                  <span
+                    key={initials}
+                    className={`flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#151B30] font-mono text-[10px] font-bold ${
+                      idx === 0
+                        ? "bg-[#0EA5E9] text-[#151B30]"
+                        : idx === 1
+                          ? "bg-[#F59E0B] text-[#151B30]"
+                          : "bg-[#192038] text-[#F1F4F9]"
+                    }`}
+                  >
+                    {initials}
+                  </span>
+                ))}
+              </div>
+              <p className="text-xs text-[#F1F4F9]/68">
+                Verified cohorts across{" "}
+                <strong className="font-semibold text-white">Addis Ababa, Adama &amp; Remote</strong>
+              </p>
+            </div>
           </div>
 
           {/* Right Elevated Split Studio Workbench (7 cols) */}
@@ -327,6 +351,11 @@ export default function Home() {
                       <p className="text-[11px] leading-relaxed text-[#F1F4F9]/72">
                         {currentDemo.explanation}
                       </p>
+                    </div>
+
+                    <div className="mt-4 flex items-center justify-between rounded-lg border border-[#3B4D7A]/26 bg-[#101629] px-3 py-2 text-[11px]">
+                      <span className="text-[#F1F4F9]/60">Credential Hash</span>
+                      <span className="font-mono font-semibold text-[#F59E0B]">ver_abc123 · 85%</span>
                     </div>
                   </div>
 

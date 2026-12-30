@@ -230,6 +230,45 @@ export default function CareerCoachPage() {
               </div>
             ))}
 
+            {messages.length === 1 && !loading && (
+              <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-3">
+                {[
+                  {
+                    tag: "01 · ROADMAP",
+                    title: "6-Month Engineer Plan",
+                    prompt: "Build me a 6-month Frontend Engineer roadmap",
+                  },
+                  {
+                    tag: "02 · INTERVIEW",
+                    title: "Live Mock Question",
+                    prompt: "Give me a realistic Next.js 16 technical interview question",
+                  },
+                  {
+                    tag: "03 · BENCHMARK",
+                    title: "ETB & Remote Salaries",
+                    prompt: "What are current junior-to-mid developer salaries in Ethiopia & remote?",
+                  },
+                ].map((starter) => (
+                  <button
+                    key={starter.tag}
+                    type="button"
+                    onClick={() => sendMessage(starter.prompt)}
+                    className="sb-card cursor-pointer p-4 text-left"
+                  >
+                    <div className="font-mono text-[10px] font-bold text-[#0EA5E9]">
+                      {starter.tag}
+                    </div>
+                    <div className="mt-1.5 text-sm font-semibold text-white">
+                      {starter.title}
+                    </div>
+                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#F1F4F9]/65">
+                      {starter.prompt}
+                    </p>
+                  </button>
+                ))}
+              </div>
+            )}
+
             {loading && (
               <div className="flex items-center gap-2 text-xs text-[#0EA5E9]">
                 <IconSparkles className="h-3.5 w-3.5 animate-pulse" />
