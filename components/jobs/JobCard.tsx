@@ -1,8 +1,14 @@
+"use client";
+
 import Link from "next/link";
 import type { Job } from "@/lib/mock-data/jobs";
+import type { Certificate } from "@/lib/mock-data/certificates";
+import { computeJobSkillMatch } from "@/lib/skill-match";
+import { useLocalStorage } from "@/hooks/useLocalStorage";
 import {
   IconArrowRight,
   IconBuilding,
+  IconCheck,
   IconClock,
   IconMapPin,
   IconShieldCheck,
@@ -33,6 +39,21 @@ function getMonogram(company: string) {
 }
 
 export function JobCard({ job }: { job: Job }) {
+  const [completedLessons] = useLocalStorage<string[]>("skillbridge_completed_lessons", []);
+  const [earnedCerts] = useLocalStorage<Certificate[]>("skillbridge_earned_certificates", []);
+  const [portfolioDraft] = useLocalStorage<{ bio?: string; skills?: string }>(
+    "skillbridge_portfolio_draft",
+    {}
+  );
+  const [appliedJobs] = useLocalStorage<string[]>("skillbridge_applied_jobs", []);
+
+  const match = computeJobSkillMatch(
+    job,
+    completedLessons,
+    earnedCerts,
+    portfolioDraft?.skills
+  );
+  const hasApplied = appliedJobs.includes(job.id);
   const hasSalary =
     typeof job.salaryMin === "number" && typeof job.salaryMax === "number";
 
@@ -65,20 +86,53 @@ export function JobCard({ job }: { job: Job }) {
         </span>
       </div>
 
+      {/* Live Skill Match Bar */}
+      <div className="mt-4 rounded-xl border border-[#3B4D7A]/60 bg-[#151B30] p-3">
+        <div className="flex items-center justify-between text-xs">
+          <span className="font-semibold text-[#F1F4F9]/80">
+            {match.hasCandidateData ? "Live Skill Match" : "Skill Readiness"}
+          </span>
+          <span
+            className={`font-mono font-bold tabular-nums ${
+              match.score >= 67 ? "text-[#0EA5E9]" : "text-[#F59E0B]"
+            }`}
+          >
+            {match.score}%
+          </span>
+        </div>
+        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#192038]">
+          <div
+            className="h-full rounded-full transition-all"
+            style={{
+              width: `${Math.max(8, match.score)}%`,
+              backgroundColor: match.score >= 67 ? "#0EA5E9" : "#F59E0B",
+            }}
+          />
+        </div>
+      </div>
+
       <p className="mt-4 flex-1 text-sm leading-relaxed text-[#F1F4F9]/80">
         {job.description}
       </p>
 
-      {/* Verified Skill Tags */}
+      {/* Required Skills Highlighted by Match Status */}
       <div className="mt-4 flex flex-wrap gap-1.5">
-        {job.requiredSkills.slice(0, 4).map((skill) => (
-          <span
-            key={skill}
-            className="rounded-md border border-[#3B4D7A]/80 bg-[#151B30] px-2.5 py-1 text-xs font-medium text-[#F1F4F9]/90"
-          >
-            {skill}
-          </span>
-        ))}
+        {job.requiredSkills.slice(0, 4).map((skill) => {
+          const matched = match.matchedSkills.includes(skill);
+          return (
+            <span
+              key={skill}
+              className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-medium ${
+                matched
+                  ? "border-[#0EA5E9]/50 bg-[#0EA5E9]/10 text-[#0EA5E9]"
+                  : "border-[#3B4D7A]/80 bg-[#151B30] text-[#F1F4F9]/85"
+              }`}
+            >
+              {matched && <IconCheck className="h-3 w-3" />}
+              {skill}
+            </span>
+          );
+        })}
       </div>
 
       {/* Compensation & Location Spec Row */}
@@ -99,8 +153,17 @@ export function JobCard({ job }: { job: Job }) {
 
       <div className="mt-5 flex items-center justify-between border-t border-[#3B4D7A]/60 pt-4">
         <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#F1F4F9]/70">
-          <IconShieldCheck className="h-3.5 w-3.5 text-[#0EA5E9]" />
-          Verified Candidates Preferred
+          {hasApplied ? (
+            <span className="inline-flex items-center gap-1 font-semibold text-[#0EA5E9]">
+              <IconCheck className="h-3.5 w-3.5" />
+              Applied
+            </span>
+          ) : (
+            <>
+              <IconShieldCheck className="h-3.5 w-3.5 text-[#0EA5E9]" />
+              Verified Priority
+            </>
+          )}
         </span>
 
         <Link

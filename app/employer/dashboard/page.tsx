@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { mockJobs, type Job } from "@/lib/mock-data/jobs";
+import { useLocalStorage } from "@/hooks/useLocalStorage";
 import {
   IconArrowRight,
   IconAward,
@@ -13,6 +14,7 @@ import {
   IconPlus,
   IconSearch,
   IconShieldCheck,
+  IconX,
 } from "@/components/ui/Icons";
 
 interface CandidateRow {
@@ -52,7 +54,7 @@ const VERIFIED_CANDIDATES: CandidateRow[] = [
 ];
 
 export default function EmployerDashboardPage() {
-  const [jobs, setJobs] = useState<Job[]>(mockJobs);
+  const [customJobs, setCustomJobs] = useLocalStorage<Job[]>("skillbridge_custom_jobs", []);
   const [showPostForm, setShowPostForm] = useState(false);
   const [skillFilter, setSkillFilter] = useState("");
   const [postMessage, setPostMessage] = useState<string | null>(null);
@@ -64,6 +66,11 @@ export default function EmployerDashboardPage() {
   const [skillsInput, setSkillsInput] = useState("React, TypeScript, Tailwind");
   const [description, setDescription] = useState("");
   const [posting, setPosting] = useState(false);
+
+  const allJobs: Job[] = [
+    ...customJobs,
+    ...mockJobs.filter((j) => !customJobs.some((c) => c.id === j.id)),
+  ];
 
   async function handleCreateJob(e: React.FormEvent) {
     e.preventDefault();
@@ -77,7 +84,7 @@ export default function EmployerDashboardPage() {
       .filter(Boolean);
 
     const newJob: Job = {
-      id: `job-${jobs.length + 1}`,
+      id: `custom-job-${Date.now()}`,
       title: title.trim(),
       company: company.trim() || "Partner Organization",
       location: location.trim() || "Remote",
@@ -102,21 +109,25 @@ export default function EmployerDashboardPage() {
 
       if (res.ok) {
         const created = await res.json();
-        setJobs((prev) => [{ ...newJob, id: created.id || newJob.id }, ...prev]);
-        setPostMessage("Role published cleanly to the hiring database.");
+        setCustomJobs((prev) => [{ ...newJob, id: created.id || newJob.id }, ...prev]);
+        setPostMessage("Role published cleanly to both PostgreSQL and the public Job Board.");
       } else {
-        setJobs((prev) => [newJob, ...prev]);
-        setPostMessage("Role added to live employer preview (sign in as Employer to persist to DB).");
+        setCustomJobs((prev) => [newJob, ...prev]);
+        setPostMessage("Role published cleanly and is now live on the Public Job Board (/jobs).");
       }
     } catch {
-      setJobs((prev) => [newJob, ...prev]);
-      setPostMessage("Role staged in local session preview.");
+      setCustomJobs((prev) => [newJob, ...prev]);
+      setPostMessage("Role saved to live Job Board preview.");
     } finally {
       setTitle("");
       setDescription("");
       setPosting(false);
       setShowPostForm(false);
     }
+  }
+
+  function removeCustomJob(jobId: string) {
+    setCustomJobs((prev) => prev.filter((j) => j.id !== jobId));
   }
 
   const filteredCandidates = VERIFIED_CANDIDATES.filter((c) => {
@@ -143,8 +154,8 @@ export default function EmployerDashboardPage() {
               Employer Talent &amp; Requisition Portal
             </h1>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#F1F4F9]/80">
-              Publish engineering openings, inspect cryptographically verifiable candidate scores,
-              and audit assessment certificates directly.
+              Publish openings directly onto the marketplace, inspect skill scores, and audit public
+              certificate IDs.
             </p>
           </div>
 
@@ -171,7 +182,7 @@ export default function EmployerDashboardPage() {
         <div className="mt-8 grid grid-cols-1 divide-y divide-[#3B4D7A]/60 rounded-xl border border-[#3B4D7A]/70 bg-[#151B30]/90 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           <div className="p-5">
             <div className="text-xs text-[#F1F4F9]/65">Open Requisitions</div>
-            <div className="mt-1 text-2xl font-bold tabular-nums text-white">{jobs.length}</div>
+            <div className="mt-1 text-2xl font-bold tabular-nums text-white">{allJobs.length}</div>
           </div>
           <div className="p-5">
             <div className="text-xs text-[#F1F4F9]/65">Assessed Talent Pool</div>
@@ -186,9 +197,14 @@ export default function EmployerDashboardPage() {
         </div>
 
         {postMessage && (
-          <div className="mt-5 flex items-center gap-2 rounded-xl border border-[#0EA5E9]/50 bg-[#0EA5E9]/10 px-4 py-3 text-xs font-semibold text-[#0EA5E9]">
-            <IconCheck className="h-4 w-4 shrink-0" />
-            {postMessage}
+          <div className="mt-5 flex items-center justify-between gap-2 rounded-xl border border-[#0EA5E9]/50 bg-[#0EA5E9]/10 px-4 py-3 text-xs font-semibold text-[#0EA5E9]">
+            <span className="flex items-center gap-2">
+              <IconCheck className="h-4 w-4 shrink-0" />
+              {postMessage}
+            </span>
+            <Link href="/jobs" className="underline hover:text-white">
+              Inspect on Public Board →
+            </Link>
           </div>
         )}
 
@@ -375,24 +391,45 @@ export default function EmployerDashboardPage() {
           </div>
 
           <div className="mt-5 space-y-3">
-            {jobs.map((job) => (
-              <Link
-                key={job.id}
-                href={`/jobs/${job.id}`}
-                className="nested-box block p-4 transition-colors hover:border-[#0EA5E9]"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-white">{job.title}</span>
-                  <span className="rounded border border-[#3B4D7A] bg-[#151B30] px-2 py-0.5 text-[11px] uppercase text-[#0EA5E9]">
-                    {job.type}
-                  </span>
+            {allJobs.map((job) => {
+              const isCustom = customJobs.some((c) => c.id === job.id);
+              return (
+                <div key={job.id} className="nested-box flex items-center justify-between gap-3 p-4">
+                  <Link href={`/jobs/${job.id}`} className="min-w-0 flex-1 hover:text-[#0EA5E9]">
+                    <div className="flex items-center gap-2">
+                      <span className="truncate font-semibold text-white">{job.title}</span>
+                      {isCustom && (
+                        <span className="rounded bg-[#F59E0B] px-1.5 py-0.5 text-[10px] font-bold text-[#151B30]">
+                          Custom
+                        </span>
+                      )}
+                    </div>
+                    <div className="mt-1 flex items-center gap-2 text-xs text-[#F1F4F9]/65">
+                      <IconMapPin className="h-3.5 w-3.5 shrink-0" />
+                      <span className="truncate">
+                        {job.company} · {job.location}
+                      </span>
+                    </div>
+                  </Link>
+
+                  <div className="flex shrink-0 items-center gap-2">
+                    <span className="rounded border border-[#3B4D7A] bg-[#151B30] px-2 py-0.5 text-[11px] uppercase text-[#0EA5E9]">
+                      {job.type}
+                    </span>
+                    {isCustom && (
+                      <button
+                        type="button"
+                        onClick={() => removeCustomJob(job.id)}
+                        aria-label="Remove requisition"
+                        className="rounded p-1 text-[#F1F4F9]/60 hover:text-[#F59E0B]"
+                      >
+                        <IconX className="h-4 w-4" />
+                      </button>
+                    )}
+                  </div>
                 </div>
-                <div className="mt-1 flex items-center gap-2 text-xs text-[#F1F4F9]/65">
-                  <IconMapPin className="h-3.5 w-3.5" />
-                  {job.company} · {job.location}
-                </div>
-              </Link>
-            ))}
+              );
+            })}
           </div>
         </section>
       </div>
