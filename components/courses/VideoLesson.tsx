@@ -1,118 +1,95 @@
 "use client";
-import { useState } from "react";
 
-interface VideoLessonProps {
-  videoUrl: string;
-  title: string;
+import { useState } from "react";
+import { IconPlay } from "@/components/ui/Icons";
+
+function extractYoutubeId(url: string): string | null {
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname.includes("youtu.be")) {
+      return parsed.pathname.slice(1) || null;
+    }
+    const v = parsed.searchParams.get("v");
+    if (v) return v;
+    const parts = parsed.pathname.split("/");
+    const embedIdx = parts.indexOf("embed");
+    if (embedIdx !== -1 && parts[embedIdx + 1]) {
+      return parts[embedIdx + 1];
+    }
+  } catch {
+    return null;
+  }
+  return null;
 }
 
-export function VideoLesson({ videoUrl, title }: VideoLessonProps) {
-  const [isPlaying, setIsPlaying] = useState(false);
+export function VideoLesson({ videoUrl, title }: { videoUrl?: string; title?: string }) {
+  const [playing, setPlaying] = useState(false);
 
-  // Extract embed URL from YouTube or Vimeo
-  const getEmbedUrl = (url: string) => {
-    if (url.includes("youtube.com/watch?v=")) {
-      return url.replace("watch?v=", "embed/");
-    }
-    if (url.includes("youtu.be/")) {
-      const id = url.split("youtu.be/")[1].split("?")[0];
-      return `https://www.youtube.com/embed/${id}`;
-    }
-    if (url.includes("vimeo.com/")) {
-      const id = url.split("vimeo.com/")[1];
-      return `https://player.vimeo.com/video/${id}`;
-    }
-    return url;
-  };
+  if (!videoUrl) return null;
 
-  const embedUrl = getEmbedUrl(videoUrl);
-  const thumbnailId = embedUrl.split("/embed/")[1]?.split("?")[0];
+  const videoId = extractYoutubeId(videoUrl);
+  const embedSrc = videoId
+    ? `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`
+    : videoUrl;
 
   return (
-    <div
-      style={{
-        margin: "24px 0",
-        borderRadius: 14,
-        overflow: "hidden",
-        border: "2px solid #3B4D7A",
-        backgroundColor: "#151B30",
-        aspectRatio: "16/9"
-      }}
-    >
-      {!isPlaying ? (
-        <div
-          style={{
-            position: "relative",
-            width: "100%",
-            height: "100%",
-            backgroundImage: thumbnailId
-              ? `url(https://img.youtube.com/vi/${thumbnailId}/hqdefault.jpg)`
-              : undefined,
-            backgroundColor: "#151B30",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            cursor: "pointer",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center"
-          }}
-          onClick={() => setIsPlaying(true)}
-        >
-          {/* Dark overlay */}
-          <div
-            style={{
-              position: "absolute", inset: 0,
-              backgroundColor: "rgba(21,27,48,0.55)"
-            }}
-          />
-
-          {/* Play button */}
-          <div
-            style={{
-              position: "relative", zIndex: 1,
-              width: 72, height: 72, borderRadius: "50%",
-              backgroundColor: "#F59E0B",
-              display: "flex", alignItems: "center", justifyContent: "center",
-              transition: "transform 0.2s, background-color 0.2s",
-              boxShadow: "0 8px 24px rgba(245,158,11,0.4)"
-            }}
-            onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.backgroundColor = "#d97706"; (e.currentTarget as HTMLDivElement).style.transform = "scale(1.1)"; }}
-            onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.backgroundColor = "#F59E0B"; (e.currentTarget as HTMLDivElement).style.transform = "scale(1)"; }}
-          >
-            {/* Triangle play icon */}
-            <div
-              style={{
-                width: 0, height: 0,
-                borderTop: "11px solid transparent",
-                borderBottom: "11px solid transparent",
-                borderLeft: "18px solid #151B30",
-                marginLeft: 4
-              }}
-            />
-          </div>
-
-          {/* Title overlay */}
-          <div
-            style={{
-              position: "absolute", bottom: 0, left: 0, right: 0,
-              padding: "12px 20px",
-              background: "linear-gradient(0deg, rgba(21,27,48,0.95) 0%, transparent 100%)"
-            }}
-          >
-            <p style={{ color: "#F1F4F9", fontWeight: 700, fontSize: 15, margin: 0 }}>
-              ▶ {title}
-            </p>
-          </div>
+    <div className="overflow-hidden rounded-2xl border border-[#3B4D7A] bg-[#151B30]">
+      <div className="flex items-center justify-between border-b border-[#3B4D7A]/60 bg-[#192038] px-4 py-2.5">
+        <div className="flex items-center gap-2 text-xs font-medium text-[#F1F4F9]/80">
+          <span className="h-2 w-2 rounded-full bg-[#0EA5E9]" />
+          <span>{title || "Guided Engineering Walkthrough"}</span>
         </div>
-      ) : (
-        <iframe
-          src={`${embedUrl}?autoplay=1`}
-          title={title}
-          style={{ width: "100%", height: "100%", border: "none", display: "block" }}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-        />
-      )}
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/60">
+          HD Stream
+        </span>
+      </div>
+
+      <div className="relative aspect-video w-full bg-[#151B30]">
+        {playing && videoId ? (
+          <iframe
+            className="h-full w-full border-0"
+            src={embedSrc}
+            title={title || "Course Video Lesson"}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          />
+        ) : (
+          <div
+            className="relative flex h-full w-full flex-col items-center justify-center p-6 text-center"
+            style={{
+              backgroundImage:
+                "radial-gradient(circle at 50% 35%, rgba(14,165,233,0.12), transparent 65%), linear-gradient(rgba(59,77,122,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(59,77,122,0.15) 1px, transparent 1px)",
+              backgroundSize: "100% 100%, 28px 28px, 28px 28px",
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setPlaying(true)}
+              aria-label="Play video lesson"
+              className="group flex h-16 w-16 items-center justify-center rounded-full border border-[#0EA5E9]/70 bg-[#192038]/95 text-[#0EA5E9] shadow-lg transition-transform hover:scale-105 hover:bg-[#0EA5E9] hover:text-[#151B30]"
+            >
+              <IconPlay className="ml-0.5 h-7 w-7" />
+            </button>
+            <div className="mt-4 text-sm font-semibold text-white">
+              {videoId ? "Launch Video Walkthrough" : "External Reference Video"}
+            </div>
+            {!videoId ? (
+              <a
+                href={videoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-cyan-outline mt-3 rounded-lg px-4 py-1.5 text-xs font-semibold"
+              >
+                Open Media Source
+              </a>
+            ) : (
+              <p className="mt-1 text-xs text-[#F1F4F9]/65">
+                Click play to load interactive lecture stream
+              </p>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

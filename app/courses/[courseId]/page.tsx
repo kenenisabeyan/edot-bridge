@@ -1,123 +1,191 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { mockCourses } from "@/lib/mock-data/courses";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import {
+  IconArrowLeft,
+  IconArrowRight,
+  IconAward,
+  IconBookOpen,
+  IconClock,
+  IconGlobe,
+  IconPlay,
+  IconShieldCheck,
+} from "@/components/ui/Icons";
 
-export default async function CourseDetailPage({ params }: { params: Promise<{ courseId: string }> }) {
+export default async function CourseDetailPage({
+  params,
+}: {
+  params: Promise<{ courseId: string }>;
+}) {
   const { courseId } = await params;
-  const course = mockCourses.find(c => c.id === courseId);
-  if (!course) return notFound();
+  const course = mockCourses.find((c) => c.id === courseId);
+
+  if (!course) {
+    notFound();
+  }
+
+  const firstLesson = course.lessons[0];
+  const estHours = Math.max(4, course.lessons.length * 2);
 
   return (
-    <div className="bg-[#151B30] min-h-screen text-[#F1F4F9]">
-      {/* Hero header */}
-      <section className="bg-gradient-to-b from-[#192038] to-[#151B30] border-b border-[#3B4D7A]/40 py-16 px-4">
-        <div className="container mx-auto max-w-5xl">
-          <Link
-            href="/courses"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0EA5E9] hover:underline transition-colors mb-6"
-          >
-            ← Back to All Courses
-          </Link>
-          <div className="flex flex-wrap items-center gap-2.5 mb-4">
-            <span className="text-xs font-black px-3 py-1 rounded-full bg-[#0EA5E9]/15 border border-[#0EA5E9]/40 text-[#0EA5E9] shadow-sm">
-              {course.lessons?.length || 0} Interactive Lessons
-            </span>
-            <span className="text-xs font-black px-3 py-1 rounded-full bg-[#F59E0B]/15 border border-[#F59E0B]/40 text-[#F59E0B] shadow-sm">
-              Beginner to Pro
-            </span>
-            <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#10B981]/40 text-[#10B981]">
-              Verified Certificate Included
-            </span>
-          </div>
-          <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight mb-4">
-            {course.title}
-          </h1>
-          <p className="text-sm sm:text-base text-[#F1F4F9]/85 font-medium max-w-2xl leading-relaxed">
-            {course.description}
-          </p>
-        </div>
-      </section>
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <Link
+        href="/courses"
+        className="inline-flex items-center gap-2 text-sm font-medium text-[#0EA5E9] transition-colors hover:text-white"
+      >
+        <IconArrowLeft className="h-4 w-4" />
+        Back to Engineering Catalog
+      </Link>
 
-      {/* Content */}
-      <div className="container mx-auto max-w-5xl px-4 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Lessons list */}
-          <div className="lg:col-span-2 space-y-4">
-            <h2 className="text-2xl font-black text-white mb-6">Course Modules & Lessons</h2>
-            <ul className="space-y-3.5">
+      <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        {/* Main Syllabus Dossier */}
+        <div className="space-y-6 lg:col-span-8">
+          <section className="luxury-box p-7 sm:p-9">
+            <div className="mb-3 flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-[#3B4D7A] bg-[#151B30] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0EA5E9]">
+                <IconBookOpen className="h-3.5 w-3.5" />
+                Track Dossier
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-[#3B4D7A] bg-[#151B30] px-3 py-1 text-xs font-medium text-[#F1F4F9]/80">
+                <IconGlobe className="h-3.5 w-3.5 text-[#0EA5E9]" />
+                Multilingual Translation Ready
+              </span>
+            </div>
+
+            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              {course.title}
+            </h1>
+            <p className="mt-3 text-base leading-relaxed text-[#F1F4F9]/85">
+              {course.description}
+            </p>
+
+            <div className="mt-6 grid grid-cols-2 gap-4 border-t border-[#3B4D7A]/60 pt-5 sm:grid-cols-3">
+              <div>
+                <div className="text-xs text-[#F1F4F9]/65">Syllabus Depth</div>
+                <div className="mt-1 text-base font-semibold tabular-nums text-white">
+                  {course.lessons.length} Structured Lessons
+                </div>
+              </div>
+              <div>
+                <div className="text-xs text-[#F1F4F9]/65">Estimated Effort</div>
+                <div className="mt-1 text-base font-semibold tabular-nums text-white">
+                  {estHours} Hours Guided
+                </div>
+              </div>
+              <div>
+                <div className="text-xs text-[#F1F4F9]/65">Verification Link</div>
+                <div className="mt-1 text-base font-semibold text-[#0EA5E9]">
+                  Assessment Eligible
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="luxury-box p-7 sm:p-9">
+            <div className="flex items-center justify-between border-b border-[#3B4D7A]/60 pb-4">
+              <h2 className="text-xl font-semibold text-white">Curriculum Modules</h2>
+              <span className="text-xs font-medium tabular-nums text-[#F1F4F9]/65">
+                {course.lessons.length} items
+              </span>
+            </div>
+
+            <div className="mt-5 space-y-3">
               {course.lessons.map((lesson, idx) => (
-                <li
+                <Link
                   key={lesson.id}
-                  className="luxury-box p-5 flex items-center justify-between gap-4 group"
+                  href={`/courses/${course.id}/learn/${lesson.id}`}
+                  className="nested-box group flex items-center justify-between gap-4 p-4 transition-colors hover:border-[#0EA5E9]"
                 >
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-xl flex items-center justify-center font-black text-xs bg-[#151B30] border border-[#3B4D7A]/60 text-[#0EA5E9] shadow-inner shrink-0 group-hover:scale-105 transition-transform">
+                  <div className="flex items-start gap-4">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#3B4D7A] bg-[#151B30] text-xs font-bold tabular-nums text-[#0EA5E9]">
                       {String(idx + 1).padStart(2, "0")}
-                    </div>
+                    </span>
                     <div>
-                      <span className="font-extrabold text-white text-sm group-hover:text-[#0EA5E9] transition-colors block leading-snug">
+                      <div className="font-semibold text-white transition-colors group-hover:text-[#0EA5E9]">
                         {lesson.title}
-                      </span>
-                      <span className="text-[11px] text-[#F1F4F9]/60 font-semibold mt-0.5 block">
-                        Interactive sandbox + AI Voiceover
-                      </span>
+                      </div>
+                      <p className="mt-1 line-clamp-1 text-sm text-[#F1F4F9]/70">
+                        {lesson.content}
+                      </p>
                     </div>
                   </div>
-                  <Button
-                    asChild
-                    className="btn-amber-cta text-xs px-4 py-2 rounded-xl font-black shrink-0 border-none shadow-md"
-                    size="sm"
-                  >
-                    <Link href={`/courses/${courseId}/learn/${lesson.id}`}>
-                      Start Lesson →
-                    </Link>
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          </div>
 
-          {/* Sidebar Overview Box */}
-          <div>
-            <div className="luxury-box p-7 sticky top-24 shadow-2xl space-y-6">
-              <h3 className="font-black text-white text-xl">Curriculum Spec</h3>
-              
-              <div className="space-y-3.5 text-xs">
-                <div className="flex justify-between items-center py-2 border-b border-[#3B4D7A]/30">
-                  <span className="text-[#F1F4F9]/70 font-semibold">Total Modules</span>
-                  <span className="font-black text-white">{course.lessons?.length || 0} Lessons</span>
-                </div>
-                <div className="flex justify-between items-center py-2 border-b border-[#3B4D7A]/30">
-                  <span className="text-[#F1F4F9]/70 font-semibold">Difficulty</span>
-                  <span className="font-black text-[#10B981]">Beginner Friendly</span>
-                </div>
-                <div className="flex justify-between items-center py-2 border-b border-[#3B4D7A]/30">
-                  <span className="text-[#F1F4F9]/70 font-semibold">Milestone Credential</span>
-                  <span className="font-black text-[#F59E0B]">Verified ID Included ✓</span>
-                </div>
-                <div className="flex justify-between items-center py-2 border-b border-[#3B4D7A]/30">
-                  <span className="text-[#F1F4F9]/70 font-semibold">AI Multilingual Voice</span>
-                  <span className="font-black text-[#0EA5E9]">Oromoo, Amharic & more</span>
-                </div>
-              </div>
-
-              <div className="nested-box p-4 text-xs font-semibold text-[#F1F4F9]/80 leading-relaxed">
-                🛡️ Complete all code exercises and pass the proctored quiz to publish an authenticated certificate.
-              </div>
-
-              <Button
-                asChild
-                className="btn-amber-cta w-full py-4 rounded-xl text-xs font-black shadow-lg border-none"
-              >
-                <Link href={`/courses/${courseId}/learn/${course.lessons[0]?.id}`} className="flex items-center justify-center gap-2">
-                  <span>Start Course Free</span>
-                  <span>→</span>
+                  <div className="flex shrink-0 items-center gap-3">
+                    {lesson.videoUrl && (
+                      <span className="hidden items-center gap-1 rounded-md border border-[#3B4D7A] bg-[#151B30] px-2.5 py-1 text-xs font-medium text-[#F1F4F9]/80 sm:inline-flex">
+                        <IconPlay className="h-3 w-3 text-[#0EA5E9]" />
+                        Video
+                      </span>
+                    )}
+                    <IconArrowRight className="h-4 w-4 text-[#F1F4F9]/60 transition-transform group-hover:translate-x-0.5 group-hover:text-[#0EA5E9]" />
+                  </div>
                 </Link>
-              </Button>
+              ))}
+            </div>
+          </section>
+        </div>
+
+        {/* Sticky Track Control Sidebar */}
+        <aside className="lg:col-span-4">
+          <div className="luxury-box sticky top-24 p-6 sm:p-7">
+            <h2 className="text-lg font-semibold text-white">Launch Workspace</h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#F1F4F9]/75">
+              Track progress locally and across sessions. Switch lesson language anytime inside the
+              learning IDE.
+            </p>
+
+            {firstLesson ? (
+              <Link
+                href={`/courses/${course.id}/learn/${firstLesson.id}`}
+                className="btn-amber-cta mt-6 flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
+              >
+                Start Lesson 01
+                <IconArrowRight className="h-4 w-4" />
+              </Link>
+            ) : null}
+
+            <div className="mt-6 space-y-3 border-t border-[#3B4D7A]/60 pt-5 text-sm">
+              <div className="flex items-center justify-between text-[#F1F4F9]/80">
+                <span className="inline-flex items-center gap-2 text-[#F1F4F9]/65">
+                  <IconClock className="h-4 w-4 text-[#0EA5E9]" />
+                  Pacing
+                </span>
+                <span className="font-medium text-white">Self-paced</span>
+              </div>
+              <div className="flex items-center justify-between text-[#F1F4F9]/80">
+                <span className="inline-flex items-center gap-2 text-[#F1F4F9]/65">
+                  <IconGlobe className="h-4 w-4 text-[#0EA5E9]" />
+                  Translation
+                </span>
+                <span className="font-medium text-white">EN / AM / OM / SW</span>
+              </div>
+              <div className="flex items-center justify-between text-[#F1F4F9]/80">
+                <span className="inline-flex items-center gap-2 text-[#F1F4F9]/65">
+                  <IconShieldCheck className="h-4 w-4 text-[#0EA5E9]" />
+                  Certificate
+                </span>
+                <span className="font-medium text-white">Skill Verified</span>
+              </div>
+            </div>
+
+            <div className="mt-6 rounded-xl border border-[#3B4D7A]/70 bg-[#151B30] p-4">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0EA5E9]">
+                <IconAward className="h-4 w-4" />
+                Next Milestone
+              </div>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#F1F4F9]/75">
+                Complete these modules, then validate proficiency to mint a public verification ID.
+              </p>
+              <Link
+                href="/assessments"
+                className="btn-cyan-outline mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold"
+              >
+                Open Skill Assessments
+                <IconArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
           </div>
-        </div>
+        </aside>
       </div>
     </div>
   );

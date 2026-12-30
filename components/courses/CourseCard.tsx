@@ -1,87 +1,159 @@
-"use client";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import type { Course } from "@/lib/mock-data/courses";
+import {
+  IconArrowRight,
+  IconBookOpen,
+  IconClock,
+  IconCode,
+  IconCpu,
+  IconGlobe,
+  IconLayers,
+  IconShieldCheck,
+} from "@/components/ui/Icons";
 
-export function CourseCard({ course }: { course: Course }) {
-  // Generate consistent mock metadata based on course id/title
-  const isAdvanced = course.title.toLowerCase().includes("advanced") || course.title.toLowerCase().includes("system");
-  const isBeginner = course.title.toLowerCase().includes("fundamental") || course.title.toLowerCase().includes("introduction");
-  const level = isAdvanced ? "Advanced" : isBeginner ? "Beginner" : "Intermediate";
-  const levelColor = isAdvanced ? "#F59E0B" : isBeginner ? "#10B981" : "#0EA5E9";
-  const hours = (course.lessons?.length || 5) * 1.5;
-  const xpReward = (course.lessons?.length || 5) * 50;
+function CourseTrackArtwork({ course }: { course: Course }) {
+  const titleLower = course.title.toLowerCase();
+  const isPython = titleLower.includes("python") || titleLower.includes("data");
+  const isJs = titleLower.includes("javascript");
+
+  const trackLabel = isPython
+    ? "DATA & ANALYTICS"
+    : isJs
+      ? "CORE RUNTIME"
+      : "FRONTEND ARCHITECTURE";
 
   return (
-    <div className="master-card rounded-3xl p-7 flex flex-col justify-between shadow-2xl group overflow-hidden">
-      <div>
-        {/* Top Badges */}
-        <div className="flex items-center justify-between gap-2 mb-5">
-          <span
-            className="px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider shadow-sm"
-            style={{
-              backgroundColor: `${levelColor}18`,
-              color: levelColor,
-              border: `1px solid ${levelColor}45`,
-            }}
-          >
-            {level}
-          </span>
+    <div className="relative h-36 w-full overflow-hidden rounded-t-2xl border-b border-[#3B4D7A]/70 bg-[#151B30] p-5">
+      {/* Subtle architectural grid */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-25"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 1px 1px, rgba(148,163,184,0.35) 1px, transparent 0)",
+          backgroundSize: "18px 18px",
+        }}
+      />
 
-          <div className="nested-box px-3 py-1 flex items-center gap-1.5 text-xs text-[#F1F4F9]/85 font-bold">
-            <span>⭐ 4.9</span>
-            <span>•</span>
-            <span className="text-[#F59E0B]">+{xpReward} XP</span>
-          </div>
+      {/* Domain-specific minimal vector diagram */}
+      {isPython ? (
+        <svg
+          className="pointer-events-none absolute right-4 bottom-3 h-24 w-44 opacity-85"
+          viewBox="0 0 180 96"
+          fill="none"
+          aria-hidden="true"
+        >
+          <rect x="18" y="54" width="16" height="28" rx="3" fill="#1E2640" stroke="#3B4D7A" />
+          <rect x="44" y="38" width="16" height="44" rx="3" fill="#1E2640" stroke="#0EA5E9" />
+          <rect x="70" y="24" width="16" height="58" rx="3" fill="#0EA5E9" fillOpacity="0.22" stroke="#0EA5E9" />
+          <rect x="96" y="42" width="16" height="40" rx="3" fill="#1E2640" stroke="#3B4D7A" />
+          <rect x="122" y="14" width="16" height="68" rx="3" fill="#F59E0B" fillOpacity="0.25" stroke="#F59E0B" />
+          <path
+            d="M26 48 L52 32 L78 20 L104 36 L130 12"
+            stroke="#0EA5E9"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <circle cx="130" cy="12" r="4" fill="#F59E0B" />
+        </svg>
+      ) : isJs ? (
+        <svg
+          className="pointer-events-none absolute right-4 bottom-3 h-24 w-44 opacity-85"
+          viewBox="0 0 180 96"
+          fill="none"
+          aria-hidden="true"
+        >
+          <rect x="16" y="18" width="60" height="24" rx="5" fill="#1E2640" stroke="#3B4D7A" />
+          <rect x="104" y="18" width="60" height="24" rx="5" fill="#1E2640" stroke="#0EA5E9" />
+          <rect x="58" y="58" width="64" height="24" rx="5" fill="#F59E0B" fillOpacity="0.16" stroke="#F59E0B" />
+          <path d="M76 30 H104" stroke="#0EA5E9" strokeWidth="1.75" strokeDasharray="3 3" />
+          <path d="M134 42 V70 H122" stroke="#F59E0B" strokeWidth="1.75" />
+          <path d="M46 42 V70 H58" stroke="#3B4D7A" strokeWidth="1.75" />
+          <circle cx="46" cy="30" r="3.5" fill="#0EA5E9" />
+          <circle cx="134" cy="30" r="3.5" fill="#F59E0B" />
+        </svg>
+      ) : (
+        <svg
+          className="pointer-events-none absolute right-4 bottom-3 h-24 w-44 opacity-85"
+          viewBox="0 0 180 96"
+          fill="none"
+          aria-hidden="true"
+        >
+          <rect x="14" y="14" width="152" height="68" rx="8" fill="#192038" stroke="#3B4D7A" />
+          <line x1="14" y1="30" x2="166" y2="30" stroke="#3B4D7A" />
+          <circle cx="26" cy="22" r="2.5" fill="#F59E0B" />
+          <circle cx="35" cy="22" r="2.5" fill="#0EA5E9" />
+          <circle cx="44" cy="22" r="2.5" fill="#3B4D7A" />
+          <rect x="24" y="39" width="44" height="33" rx="4" fill="#151B30" stroke="#0EA5E9" strokeOpacity="0.7" />
+          <rect x="76" y="39" width="80" height="14" rx="3" fill="#0EA5E9" fillOpacity="0.18" />
+          <rect x="76" y="58" width="54" height="14" rx="3" fill="#F59E0B" fillOpacity="0.2" stroke="#F59E0B" strokeOpacity="0.6" />
+        </svg>
+      )}
+
+      <div className="relative z-10 flex items-center justify-between">
+        <span className="inline-flex items-center gap-1.5 rounded-md border border-[#3B4D7A] bg-[#192038]/90 px-2.5 py-1 text-[11px] font-semibold tracking-wider text-[#0EA5E9]">
+          {isPython ? (
+            <IconCpu className="h-3.5 w-3.5" />
+          ) : isJs ? (
+            <IconCode className="h-3.5 w-3.5" />
+          ) : (
+            <IconLayers className="h-3.5 w-3.5" />
+          )}
+          {trackLabel}
+        </span>
+
+        <span className="inline-flex items-center gap-1 text-xs font-medium text-[#F1F4F9]/75">
+          <IconGlobe className="h-3.5 w-3.5 text-[#0EA5E9]" />
+          EN · AM · OM
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export function CourseCard({ course }: { course: Course }) {
+  const lessonCount = course.lessons.length;
+  const estHours = Math.max(4, lessonCount * 2);
+
+  return (
+    <article className="luxury-box group flex h-full flex-col overflow-hidden p-0">
+      <CourseTrackArtwork course={course} />
+
+      <div className="flex flex-1 flex-col p-6">
+        <div className="mb-3 flex items-center justify-between gap-2 text-xs font-medium text-[#F1F4F9]/70">
+          <span className="inline-flex items-center gap-1.5">
+            <IconBookOpen className="h-3.5 w-3.5 text-[#0EA5E9]" />
+            <span className="tabular-nums">{lessonCount} Modules</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <IconClock className="h-3.5 w-3.5 text-[#F59E0B]" />
+            <span className="tabular-nums">{estHours} hrs</span>
+          </span>
         </div>
 
-        {/* Title */}
-        <h3 className="text-xl sm:text-2xl font-black text-white mb-2.5 leading-snug group-hover:text-[#0EA5E9] transition-colors">
-          <Link href={`/courses/${course.id}`}>{course.title}</Link>
+        <h3 className="text-lg font-semibold leading-snug text-white transition-colors group-hover:text-[#0EA5E9]">
+          {course.title}
         </h3>
 
-        {/* Description */}
-        <p className="text-sm text-[#F1F4F9]/80 mb-6 line-clamp-2 leading-relaxed font-medium">
+        <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#F1F4F9]/80">
           {course.description}
         </p>
 
-        {/* Course Details Nested Pill Box */}
-        <div className="nested-box p-3 flex flex-wrap items-center justify-around gap-2 mb-6 text-xs font-bold text-center">
-          <span className="text-[#0EA5E9]">
-            📖 {course.lessons?.length || 0} Lessons
+        <div className="mt-5 flex items-center justify-between border-t border-[#3B4D7A]/60 pt-4">
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#F1F4F9]/75">
+            <IconShieldCheck className="h-3.5 w-3.5 text-[#0EA5E9]" />
+            Credential Ready
           </span>
-          <span className="text-[#3B4D7A]">•</span>
-          <span className="text-[#F1F4F9]/80">
-            ⏱️ ~{hours} Hours
-          </span>
-          <span className="text-[#3B4D7A]">•</span>
-          <span className="text-[#10B981]">
-            🛡️ Verified Cert
-          </span>
-        </div>
 
-        {/* Available Languages */}
-        <div className="pt-4 border-t border-[#3B4D7A]/35 mb-6">
-          <p className="text-[11px] font-black uppercase tracking-wider text-[#0EA5E9] mb-2.5">
-            Synchronized AI Languages:
-          </p>
-          <div className="flex flex-wrap gap-1.5 text-[11px] font-bold text-[#F1F4F9]">
-            <span className="px-2.5 py-1 rounded-lg bg-[#151B30] border border-[#3B4D7A]/60 shadow-inner">🇪🇹 Oromoo</span>
-            <span className="px-2.5 py-1 rounded-lg bg-[#151B30] border border-[#3B4D7A]/60 shadow-inner">🇪🇹 አማርኛ</span>
-            <span className="px-2.5 py-1 rounded-lg bg-[#151B30] border border-[#3B4D7A]/60 shadow-inner">🇰🇪 Swahili</span>
-            <span className="px-2.5 py-1 rounded-lg bg-[#151B30] border border-[#3B4D7A]/60 shadow-inner">🇬🇧 English</span>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <Button asChild className="btn-amber-cta w-full py-4 rounded-xl text-xs font-black shadow-lg border-none">
-          <Link href={`/courses/${course.id}`} className="flex items-center justify-center gap-2">
-            <span>Start Learning Free</span>
-            <span className="text-sm">→</span>
+          <Link
+            href={`/courses/${course.id}`}
+            className="btn-cyan-outline inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold"
+          >
+            Inspect Track
+            <IconArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
           </Link>
-        </Button>
+        </div>
       </div>
-    </div>
+    </article>
   );
 }
