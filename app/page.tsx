@@ -173,8 +173,8 @@ export default function Home() {
         <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Editorial Column (5 cols) */}
           <div className="min-w-0 lg:col-span-5">
-            <div className="sb-kicker mb-4 flex-wrap">
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0EA5E9]" />
+            <div className="sb-kicker mb-4 items-start">
+              <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0EA5E9]" />
               <span className="leading-snug">{ui.hero.badge}</span>
             </div>
 
