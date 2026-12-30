@@ -5,6 +5,11 @@ import { IconCheck, IconGlobe, IconSparkles } from "@/components/ui/Icons";
 
 interface TranslationButtonProps {
   text: string;
+  preloadedTranslations?: {
+    om?: string;
+    am?: string;
+    sw?: string;
+  };
   onTranslated: (translatedText: string) => void;
 }
 
@@ -15,7 +20,11 @@ const LANGUAGES = [
   { code: "sw", label: "Kiswahili" },
 ];
 
-export function TranslationButton({ text, onTranslated }: TranslationButtonProps) {
+export function TranslationButton({
+  text,
+  preloadedTranslations,
+  onTranslated,
+}: TranslationButtonProps) {
   const [selectedLang, setSelectedLang] = useState("en");
   const [loading, setLoading] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
@@ -27,7 +36,19 @@ export function TranslationButton({ text, onTranslated }: TranslationButtonProps
 
     if (langCode === "en") {
       onTranslated(text);
-      setStatusMessage("Original English technical reference");
+      setStatusMessage("Original English technical specification");
+      return;
+    }
+
+    // Immediate offline/curated resolution if provided on the lesson record
+    if (
+      preloadedTranslations &&
+      (langCode === "om" || langCode === "am" || langCode === "sw") &&
+      preloadedTranslations[langCode]
+    ) {
+      onTranslated(preloadedTranslations[langCode] as string);
+      const label = LANGUAGES.find((l) => l.code === langCode)?.label || langCode;
+      setStatusMessage(`Native ${label} edition (syntax symbols preserved)`);
       return;
     }
 
@@ -50,7 +71,7 @@ export function TranslationButton({ text, onTranslated }: TranslationButtonProps
         setStatusMessage(
           data.provider === "openai"
             ? `Translated into ${data.targetName} (Technical AI)`
-            : `Localized preview in ${data.targetName}`
+            : `Localized in ${data.targetName} (Curated Technical Glossary)`
         );
       }
     } catch (err) {
@@ -94,7 +115,7 @@ export function TranslationButton({ text, onTranslated }: TranslationButtonProps
       {loading && (
         <div className="mt-2.5 flex items-center gap-2 text-xs text-[#0EA5E9]">
           <IconSparkles className="h-3.5 w-3.5 animate-pulse" />
-          Adapting explanation while preserving syntax symbols...
+          Adapting technical prose while preserving code identifiers...
         </div>
       )}
 

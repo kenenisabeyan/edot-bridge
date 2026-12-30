@@ -112,6 +112,12 @@ export function Quiz({ assessment, onComplete }: QuizProps) {
         {currentQuestion.text}
       </h2>
 
+      {currentQuestion.codeSnippet && (
+        <pre className="mt-4 overflow-x-auto rounded-xl border border-[#3B4D7A] bg-[#0F1426] p-4 font-mono text-xs leading-relaxed text-[#0EA5E9]">
+          <code>{currentQuestion.codeSnippet}</code>
+        </pre>
+      )}
+
       {/* Option Selector */}
       <div className="mt-6 space-y-3">
         {currentQuestion.options.map((opt, idx) => {

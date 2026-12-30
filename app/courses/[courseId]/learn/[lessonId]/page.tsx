@@ -4,7 +4,9 @@ import { use, useState } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { mockCourses } from "@/lib/mock-data/courses";
+import { useLanguage } from "@/lib/language-context";
 import { TranslationButton } from "@/components/courses/TranslationButton";
+import { LessonCodePlayground } from "@/components/courses/LessonCodePlayground";
 import { VideoLesson } from "@/components/courses/VideoLesson";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import {
@@ -13,6 +15,7 @@ import {
   IconAward,
   IconBookOpen,
   IconCheck,
+  IconClock,
   IconCode,
   IconPlay,
 } from "@/components/ui/Icons";
@@ -23,6 +26,7 @@ export default function LessonPlayerPage({
   params: Promise<{ courseId: string; lessonId: string }>;
 }) {
   const { courseId, lessonId } = use(params);
+  const { lang, ui } = useLanguage();
 
   const course = mockCourses.find((c) => c.id === courseId);
   const currentIndex = course ? course.lessons.findIndex((l) => l.id === lessonId) : -1;
@@ -50,15 +54,22 @@ export default function LessonPlayerPage({
   ).length;
   const trackProgress = Math.round((completedInTrack / course.lessons.length) * 100);
 
+  function markComplete() {
+    setCompletedLessons((prev) => (prev.includes(lessonKey) ? prev : [...prev, lessonKey]));
+  }
+
   function toggleCompletion() {
     if (isCompleted) {
       setCompletedLessons((prev) => prev.filter((k) => k !== lessonKey));
     } else {
-      setCompletedLessons((prev) => (prev.includes(lessonKey) ? prev : [...prev, lessonKey]));
+      markComplete();
     }
   }
 
-  const activeContent = translatedText ?? lesson.content;
+  // Respect either explicit lesson translation toggle OR global Header language when available
+  const globalPreload =
+    lang === "om" || lang === "am" || lang === "sw" ? lesson.translations?.[lang] : undefined;
+  const activeContent = translatedText ?? globalPreload ?? lesson.content;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
@@ -78,6 +89,10 @@ export default function LessonPlayerPage({
               {String(course.lessons.length).padStart(2, "0")}
             </span>
             <h1 className="text-xl font-bold text-white sm:text-2xl">{lesson.title}</h1>
+            <span className="inline-flex items-center gap-1 text-xs text-[#F1F4F9]/60">
+              <IconClock className="h-3.5 w-3.5 text-[#0EA5E9]" />
+              {lesson.durationMinutes} min
+            </span>
           </div>
         </div>
 
@@ -103,7 +118,7 @@ export default function LessonPlayerPage({
             }`}
           >
             <IconCheck className="h-4 w-4" />
-            {isCompleted ? "Completed" : "Mark Complete"}
+            {isCompleted ? ui.lesson.completed : ui.lesson.markComplete}
           </button>
         </div>
       </div>
@@ -115,33 +130,63 @@ export default function LessonPlayerPage({
 
           <TranslationButton
             text={lesson.content}
+            preloadedTranslations={lesson.translations}
             onTranslated={(translated) =>
               setTranslatedText(translated === lesson.content ? null : translated)
             }
           />
 
-          {/* Lesson Reading Brief */}
+          {/* Lesson Conceptual Brief + Takeaways */}
           <article className="luxury-box p-6 sm:p-8">
             <div className="mb-4 flex items-center gap-2 border-b border-[#3B4D7A]/60 pb-3 text-xs font-semibold uppercase tracking-wider text-[#0EA5E9]">
               <IconBookOpen className="h-4 w-4" />
-              Core Engineering Concept
+              {ui.lesson.conceptsTitle}
             </div>
 
             <p className="text-base leading-relaxed text-[#F1F4F9]">{activeContent}</p>
 
-            {/* Technical Reference Note */}
+            {/* Key Architectural Takeaways */}
+            <div className="mt-6 space-y-2 border-t border-[#3B4D7A]/60 pt-5">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#F1F4F9]/65">
+                Engineering Takeaways
+              </div>
+              <ul className="space-y-2">
+                {lesson.keyTakeaways.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-[#F1F4F9]/85"
+                  >
+                    <IconCheck className="mt-1 h-3.5 w-3.5 shrink-0 text-[#0EA5E9]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Syntax Pattern Example */}
             <div className="mt-6 rounded-xl border border-[#3B4D7A] bg-[#151B30] p-4">
               <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-[#F1F4F9]/80">
                 <IconCode className="h-4 w-4 text-[#F59E0B]" />
-                Production Checkpoint
+                Reference Pattern
               </div>
-              <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-[#F1F4F9]/85">
-                <code>{`// Track: ${course.title}\n// Module ${currentIndex + 1}: ${lesson.title}\nconst verifiedSkill = await validateUnderstanding("${lesson.id}");`}</code>
+              <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-[#0EA5E9]">
+                <code>{lesson.codeExample}</code>
               </pre>
             </div>
           </article>
 
-          {/* Bottom Lesson Navigation */}
+          {/* Interactive Runnable Browser Code Playground */}
+          {lesson.playground && (
+            <LessonCodePlayground
+              key={lessonKey}
+              playground={lesson.playground}
+              headingLabel={ui.lesson.playgroundTitle}
+              runLabel={ui.lesson.runTests}
+              onAllPassed={markComplete}
+            />
+          )}
+
+          {/* Bottom Lesson Pagination */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             {prevLesson ? (
               <Link
@@ -165,10 +210,10 @@ export default function LessonPlayerPage({
               </Link>
             ) : (
               <Link
-                href="/assessments"
+                href={`/assessments/${course.assessmentId}`}
                 className="btn-amber-cta inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
               >
-                Verify Skill & Earn Certificate
+                Sit Track Exam &amp; Mint Certificate
                 <IconAward className="h-4 w-4" />
               </Link>
             )}
@@ -213,7 +258,12 @@ export default function LessonPlayerPage({
                       >
                         {done ? <IconCheck className="h-3.5 w-3.5" /> : idx + 1}
                       </span>
-                      <span className="truncate text-sm font-medium">{item.title}</span>
+                      <div className="min-w-0">
+                        <div className="truncate text-sm font-medium">{item.title}</div>
+                        <div className="text-[11px] text-[#F1F4F9]/55">
+                          {item.durationMinutes} min · Browser Lab
+                        </div>
+                      </div>
                     </div>
 
                     {item.videoUrl && (
@@ -223,6 +273,29 @@ export default function LessonPlayerPage({
                 );
               })}
             </nav>
+
+            <div className="mt-6 border-t border-[#3B4D7A]/60 pt-4">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/60">
+                Skills Verified by Track Exam
+              </div>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {course.skillsUnlocked.map((s) => (
+                  <span
+                    key={s}
+                    className="rounded border border-[#3B4D7A] bg-[#151B30] px-2 py-0.5 text-[11px] font-medium text-[#0EA5E9]"
+                  >
+                    {s}
+                  </span>
+                ))}
+              </div>
+              <Link
+                href={`/assessments/${course.assessmentId}`}
+                className="btn-cyan-outline mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold"
+              >
+                <IconAward className="h-3.5 w-3.5 text-[#F59E0B]" />
+                Go to Track Exam
+              </Link>
+            </div>
           </div>
         </aside>
       </div>
