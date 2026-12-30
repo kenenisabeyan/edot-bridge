@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { IconBuilding, IconGlobe, IconMessageSquare } from "@/components/ui/Icons";
 
@@ -7,18 +8,21 @@ const CHANNELS = [
     label: "Engineering & Support Email",
     value: "hello@skillbridge.dev",
     href: "mailto:hello@skillbridge.dev",
+    external: true,
   },
   {
     icon: IconBuilding,
     label: "Employer Partnerships",
     value: "Addis Ababa Innovation Corridor",
     href: "/employer/dashboard",
+    external: false,
   },
   {
     icon: IconGlobe,
     label: "Localization & Open API",
     value: "Inspect Platform Endpoints",
     href: "/api-docs",
+    external: false,
   },
 ];
 
@@ -44,12 +48,8 @@ export default function ContactPage() {
           <div className="space-y-3">
             {CHANNELS.map((ch) => {
               const Icon = ch.icon;
-              return (
-                <a
-                  key={ch.label}
-                  href={ch.href}
-                  className="luxury-box flex items-center gap-4 p-5 transition-colors hover:border-[#0EA5E9]"
-                >
+              const inner = (
+                <>
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#3B4D7A] bg-[#151B30] text-[#0EA5E9]">
                     <Icon className="h-5 w-5" />
                   </div>
@@ -57,7 +57,29 @@ export default function ContactPage() {
                     <div className="text-xs text-[#F1F4F9]/65">{ch.label}</div>
                     <div className="text-sm font-semibold text-white">{ch.value}</div>
                   </div>
-                </a>
+                </>
+              );
+
+              if (ch.external) {
+                return (
+                  <a
+                    key={ch.label}
+                    href={ch.href}
+                    className="luxury-box flex items-center gap-4 p-5 transition-colors hover:border-[#0EA5E9]"
+                  >
+                    {inner}
+                  </a>
+                );
+              }
+
+              return (
+                <Link
+                  key={ch.label}
+                  href={ch.href}
+                  className="luxury-box flex items-center gap-4 p-5 transition-colors hover:border-[#0EA5E9]"
+                >
+                  {inner}
+                </Link>
               );
             })}
           </div>

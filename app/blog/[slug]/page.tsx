@@ -1,173 +1,60 @@
-import { notFound } from "next/navigation";
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { blogPosts } from "@/lib/mock-data/blog";
+import { IconArrowLeft, IconClock } from "@/components/ui/Icons";
 
-const postsContent: Record<string, { title: string; content: string; date: string; author: string; tag: string; readTime: string }> = {
-  "top-skills-2026": {
-    title: "Top 10 Skills Employers Want in 2026",
-    content: `Employers are rapidly shifting their hiring priorities as AI, automation, and global connectivity reshape every industry. In 2026, the most sought-after candidates combine technical fluency with strong communication and adaptability.
-
-The top skills include: AI and Machine Learning literacy, Data Analysis and Visualization, Cloud Computing (AWS, GCP, Azure), Cybersecurity awareness, Full-Stack Web Development, Prompt Engineering, Digital Marketing & SEO, Project Management (Agile/Scrum), Emotional Intelligence, and Cross-Cultural Communication.
-
-Candidates who invest in verifiable credentials — like those offered by SkillBridge — consistently stand out in applicant pools. Our AI-powered assessments ensure that your certificates reflect real, applied knowledge, not just course completion.
-
-Start your skill journey today and get certified in the skills that matter most to global employers.`,
-    date: "June 10, 2026",
-    author: "SkillBridge Team",
-    tag: "Career",
-    readTime: "5 min read"
-  },
-  "ai-translation": {
-    title: "How AI Translation Opens Doors to Global Learning",
-    content: `Language has long been the greatest barrier to equal access to education. SkillBridge is proud to be breaking that barrier with our AI-powered real-time translation engine, supporting Amharic, Afaan Oromo, Somali, Swahili, and more.
-
-Learners across East Africa can now access world-class tech courses in their native language. Our translation layer is embedded directly into the course player — every lesson, quiz, and certificate is fully localized.
-
-The technology behind this is a fine-tuned multilingual transformer model trained on domain-specific educational content, ensuring accuracy goes beyond word-for-word translation to true conceptual understanding.
-
-SkillBridge believes that talent is universal, but opportunity is not — yet. We're changing that, one language at a time.`,
-    date: "June 5, 2026",
-    author: "Kenenisa B.",
-    tag: "Technology",
-    readTime: "4 min read"
-  },
-  "portfolio-tips": {
-    title: "5 Tips to Build a Standout Portfolio",
-    content: `Your portfolio is your professional story. For tech candidates in 2026, a great portfolio is more powerful than a traditional resume. Here are five expert tips to make yours stand out.
-
-1. Lead with Impact — Start each project with the outcome, not the process. Employers want to know what you built and why it matters.
-
-2. Show Real Projects — Even personal or academic projects count. Build a full-stack app, contribute to open source, or solve a local problem with code.
-
-3. Include Verified Certificates — Use SkillBridge's verified certificates to add credibility. Each one links to a live score report that employers can check.
-
-4. Write a Clear Bio — Keep your bio under 60 words. Focus on who you help, what you do, and what makes you different.
-
-5. Keep It Updated — A stale portfolio suggests stale skills. Add new projects and certificates at least every quarter.
-
-Use SkillBridge's built-in Portfolio Builder to create a shareable, professionally designed profile in minutes.`,
-    date: "May 28, 2026",
-    author: "Career Coach",
-    tag: "Tips",
-    readTime: "6 min read"
-  }
-};
-
-export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function BlogArticlePage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
-  const post = postsContent[slug];
-  if (!post) return notFound();
+  const post = blogPosts.find((item) => item.slug === slug);
 
-  const tagColor = post.tag === "Career" ? "#F59E0B" : post.tag === "Technology" ? "#0EA5E9" : "#3B4D7A";
+  if (!post) {
+    notFound();
+  }
 
   return (
-    <div style={{ backgroundColor: "#151B30", minHeight: "100vh", color: "#F1F4F9" }}>
-      {/* Hero Header */}
-      <div style={{ backgroundColor: "#192038", padding: "52px 24px 44px", borderBottom: "1px solid #3B4D7A" }}>
-        <div style={{ maxWidth: 760, margin: "0 auto" }}>
-          {/* Back link */}
-          <Link
-            href="/blog"
-            style={{
-              color: "#0EA5E9", textDecoration: "none", fontSize: 14,
-              fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 6,
-              marginBottom: 24
-            }}
-          >
-            ← Back to Blog
-          </Link>
+    <article className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
+      <Link
+        href="/blog"
+        className="inline-flex items-center gap-2 text-sm font-medium text-[#0EA5E9] transition-colors hover:text-white"
+      >
+        <IconArrowLeft className="h-4 w-4" />
+        Back to Journal
+      </Link>
 
-          {/* Tag + read time */}
-          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
-            <span
-              style={{
-                backgroundColor: tagColor, color: "#151B30",
-                borderRadius: 999, padding: "4px 14px",
-                fontSize: 12, fontWeight: 700
-              }}
-            >
-              {post.tag}
-            </span>
-            <span style={{ color: "#F1F4F9", fontSize: 13, opacity: 0.75 }}>
-              {post.readTime}
-            </span>
-          </div>
-
-          <h1 style={{ color: "#FFFFFF", fontSize: 32, fontWeight: 800, lineHeight: 1.3, margin: "0 0 16px" }}>
-            {post.title}
-          </h1>
-
-          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            {/* Author avatar */}
-            <div
-              style={{
-                width: 40, height: 40, borderRadius: "50%",
-                backgroundColor: "#3B4D7A", color: "#F1F4F9",
-                display: "flex", alignItems: "center", justifyContent: "center",
-                fontWeight: 700, fontSize: 15, flexShrink: 0
-              }}
-            >
-              {post.author[0].toUpperCase()}
-            </div>
-            <div>
-              <p style={{ color: "#FFFFFF", fontWeight: 600, fontSize: 14, margin: 0 }}>{post.author}</p>
-              <p style={{ color: "#F1F4F9", fontSize: 13, margin: 0, opacity: 0.7 }}>{post.date}</p>
-            </div>
-          </div>
+      <header className="luxury-box mt-6 p-7 sm:p-9">
+        <div className="flex flex-wrap items-center gap-3 text-xs">
+          <span className="rounded-md bg-[#0EA5E9] px-2.5 py-1 font-semibold text-[#151B30]">
+            {post.category}
+          </span>
+          <span className="inline-flex items-center gap-1 text-[#F1F4F9]/70">
+            <IconClock className="h-3.5 w-3.5" />
+            {post.readTime}
+          </span>
+          <span className="text-[#F1F4F9]/60">
+            {post.publishedAt} · {post.author}
+          </span>
         </div>
+
+        <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          {post.title}
+        </h1>
+        <p className="mt-3 text-base leading-relaxed text-[#F1F4F9]/85">{post.excerpt}</p>
+      </header>
+
+      <div className="luxury-box mt-6 space-y-6 p-7 sm:p-9">
+        {post.sections.map((section) => (
+          <section key={section.heading}>
+            <h2 className="text-xl font-semibold text-white">{section.heading}</h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-[#F1F4F9]/85 sm:text-base">
+              {section.body}
+            </p>
+          </section>
+        ))}
       </div>
-
-      {/* Article Body */}
-      <div style={{ maxWidth: 780, margin: "0 auto", padding: "40px 24px 64px" }}>
-        <div
-          className="luxury-box"
-          style={{
-            padding: "40px 44px",
-          }}
-        >
-          {post.content.split("\n\n").map((paragraph, i) => (
-            <p
-              key={i}
-              style={{
-                color: "#F1F4F9", fontSize: 16.5, lineHeight: 1.85,
-                margin: i === 0 ? 0 : "22px 0 0",
-                opacity: 0.92
-              }}
-            >
-              {paragraph}
-            </p>
-          ))}
-        </div>
-
-        {/* Share + CTA */}
-        <div
-          className="luxury-box-amber"
-          style={{
-            marginTop: 32,
-            padding: "32px 36px",
-            display: "flex", alignItems: "center", justifyContent: "space-between",
-            flexWrap: "wrap", gap: 20
-          }}
-        >
-          <div>
-            <p style={{ color: "#FFFFFF", fontWeight: 800, fontSize: 18, margin: "0 0 6px" }}>
-              Ready to learn and earn your verified credentials?
-            </p>
-            <p style={{ color: "#F1F4F9", opacity: 0.8, fontSize: 14, margin: 0 }}>
-              Join SkillBridge today and fast-track your career with AI-guided courses in your language.
-            </p>
-          </div>
-          <Link
-            href="/courses"
-            className="btn-amber-cta"
-            style={{
-              borderRadius: 12, padding: "14px 28px", fontWeight: 800, fontSize: 14,
-              textDecoration: "none"
-            }}
-          >
-            Explore Courses →
-          </Link>
-        </div>
-      </div>
-    </div>
+    </article>
   );
 }

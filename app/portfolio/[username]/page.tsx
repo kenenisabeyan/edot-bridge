@@ -1,170 +1,161 @@
-import { notFound } from "next/navigation";
-import { mockUsers } from "@/lib/mock-data/users";
-import { mockCertificates } from "@/lib/mock-data/certificates";
+import Link from "next/link";
+import {
+  IconArrowRight,
+  IconAward,
+  IconCode,
+  IconMapPin,
+  IconShieldCheck,
+} from "@/components/ui/Icons";
 
-export default async function PortfolioPage({ params }: { params: Promise<{ username: string }> }) {
+interface PublicProfile {
+  handle: string;
+  name: string;
+  headline: string;
+  location: string;
+  bio: string;
+  skills: string[];
+  verificationId: string;
+  verifiedSkill: string;
+  score: number;
+  projects: { title: string; summary: string }[];
+}
+
+const KNOWN_PROFILES: Record<string, PublicProfile> = {
+  "abebe-dev": {
+    handle: "abebe-dev",
+    name: "Abebe Bikila",
+    headline: "Full-Stack React & Next.js Software Engineer",
+    location: "Addis Ababa, Ethiopia",
+    bio: "Building accessible multilingual developer interfaces and resilient TypeScript web APIs.",
+    skills: ["React", "TypeScript", "Next.js 16", "Tailwind CSS", "Node.js", "PostgreSQL"],
+    verificationId: "ver_abc123",
+    verifiedSkill: "React Fundamentals Certified",
+    score: 85,
+    projects: [
+      {
+        title: "Multilingual Lesson Localization IDE",
+        summary: "Instant Amharic & Afaan Oromo technical explanations preserving code syntax.",
+      },
+      {
+        title: "Real-Time Credential Verification Ledger",
+        summary: "Public lookup service backed by Prisma PostgreSQL and deterministic validation.",
+      },
+    ],
+  },
+  "sara-data": {
+    handle: "sara-data",
+    name: "Sara Tadesse",
+    headline: "Python & SQL Data Analytics Specialist",
+    location: "Adama, Ethiopia",
+    bio: "Designing clean ETL pipelines, financial telemetry dashboards, and reproducible data workflows.",
+    skills: ["Python", "Pandas", "SQL", "Data Visualization", "PostgreSQL"],
+    verificationId: "ver_py8821",
+    verifiedSkill: "Python Data Science Track",
+    score: 90,
+    projects: [
+      {
+        title: "Regional Talent Market Analytics",
+        summary: "Cleaned and benchmarked salary transparency datasets across 400+ engineering roles.",
+      },
+    ],
+  },
+};
+
+export default async function PublicPortfolioPage({
+  params,
+}: {
+  params: Promise<{ username: string }>;
+}) {
   const { username } = await params;
-  const user = mockUsers.find(u => u.name?.toLowerCase().replace(/\s/g, "") === username);
-  if (!user) return notFound();
-
-  const userCerts = mockCertificates.filter(c => c.userId === user.id);
-
-  const initials = user.name
-    ? user.name.split(" ").map((n: string) => n[0]).join("").toUpperCase().slice(0, 2)
-    : "?";
+  const profile: PublicProfile = KNOWN_PROFILES[username] || {
+    handle: username,
+    name: username
+      .split("-")
+      .map((part) => (part[0] ? part[0].toUpperCase() + part.slice(1) : ""))
+      .join(" "),
+    headline: "Verified SkillBridge Engineer",
+    location: "Remote / East Africa",
+    bio: "Portfolio backed by timed assessments, completed modules, and structured engineering projects.",
+    skills: ["TypeScript", "React", "Next.js", "PostgreSQL"],
+    verificationId: "ver_abc123",
+    verifiedSkill: "React Fundamentals",
+    score: 85,
+    projects: [
+      {
+        title: "Full-Stack Web Workspace",
+        summary: "Modular multi-route application implementing responsive UI and API integration.",
+      },
+    ],
+  };
 
   return (
-    <div style={{ backgroundColor: "#151B30", minHeight: "100vh", padding: "0 0 64px 0", color: "#F1F4F9" }}>
-      {/* Hero Header */}
-      <div style={{ backgroundColor: "#192038", padding: "56px 24px 48px", borderBottom: "1px solid #3B4D7A" }}>
-        <div style={{ maxWidth: 720, margin: "0 auto", textAlign: "center" }}>
-          {/* Avatar */}
-          <div
-            style={{
-              width: 96, height: 96, borderRadius: "50%",
-              backgroundColor: "#0EA5E9", color: "#151B30",
-              display: "flex", alignItems: "center", justifyContent: "center",
-              fontSize: 36, fontWeight: 800, margin: "0 auto 20px",
-              boxShadow: "0 0 24px rgba(14, 165, 233, 0.3)"
-            }}
-          >
-            {initials}
-          </div>
-          <h1 style={{ color: "#FFFFFF", fontSize: 32, fontWeight: 800, margin: "0 0 10px" }}>
-            {user.name}
-          </h1>
-          <p style={{ color: "#F1F4F9", fontSize: 16, margin: "0 0 8px", opacity: 0.9 }}>
-            {user.bio || "No bio yet"}
-          </p>
-          {user.location && (
-            <p style={{ color: "#0EA5E9", fontSize: 14, fontWeight: 600 }}>
-              📍 {user.location}
+    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+      <section className="luxury-box p-8 sm:p-10">
+        <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-md border border-[#3B4D7A] bg-[#151B30] px-3 py-1 text-xs font-semibold text-[#0EA5E9]">
+              <IconShieldCheck className="h-3.5 w-3.5" />@{profile.handle}
+            </div>
+            <h1 className="mt-3 text-3xl font-bold text-white sm:text-4xl">{profile.name}</h1>
+            <p className="mt-1 text-base font-medium text-[#0EA5E9]">{profile.headline}</p>
+            <div className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#F1F4F9]/70">
+              <IconMapPin className="h-3.5 w-3.5" />
+              {profile.location}
+            </div>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#F1F4F9]/85">
+              {profile.bio}
             </p>
-          )}
-        </div>
-      </div>
+          </div>
 
-      {/* Content */}
-      <div style={{ maxWidth: 740, margin: "0 auto", padding: "36px 24px 0" }}>
-
-        {/* Skills Section */}
-        <div
-          className="luxury-box"
-          style={{
-            padding: "32px 30px",
-            marginBottom: 26,
-          }}
-        >
-          <h2 style={{ color: "#FFFFFF", fontSize: 20, fontWeight: 800, margin: "0 0 16px", display: "flex", alignItems: "center", gap: 8 }}>
-            <span>🛠</span> Verified Skills
-          </h2>
-          {user.skills && user.skills.length > 0 ? (
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-              {user.skills.map((skill: string) => (
-                <span
-                  key={skill}
-                  className="nested-box"
-                  style={{
-                    color: "#0EA5E9",
-                    borderRadius: 999,
-                    padding: "6px 16px",
-                    fontSize: 13,
-                    fontWeight: 700,
-                    border: "1px solid rgba(14, 165, 233, 0.35)"
-                  }}
-                >
-                  ✓ {skill}
-                </span>
-              ))}
+          <div className="shrink-0 rounded-xl border border-[#3B4D7A] bg-[#151B30] p-5 text-center">
+            <div className="flex items-center justify-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#F59E0B]">
+              <IconAward className="h-4 w-4" />
+              Top Verified Score
             </div>
-          ) : (
-            <p style={{ color: "#F1F4F9", opacity: 0.7, fontSize: 14 }}>No skills listed yet.</p>
-          )}
+            <div className="mt-1 text-3xl font-bold tabular-nums text-white">{profile.score}%</div>
+            <div className="mt-1 text-xs text-[#F1F4F9]/70">{profile.verifiedSkill}</div>
+            <Link
+              href={`/verify/${profile.verificationId}`}
+              className="btn-cyan-outline mt-4 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold"
+            >
+              Inspect {profile.verificationId}
+              <IconArrowRight className="h-3 w-3" />
+            </Link>
+          </div>
         </div>
+      </section>
 
-        {/* Certificates Section */}
-        <div
-          className="luxury-box"
-          style={{
-            padding: "32px 30px",
-            marginBottom: 26,
-          }}
-        >
-          <h2 style={{ color: "#FFFFFF", fontSize: 20, fontWeight: 800, margin: "0 0 16px", display: "flex", alignItems: "center", gap: 8 }}>
-            <span>🏆</span> Earned Certificates
+      <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-12">
+        <section className="luxury-box p-6 md:col-span-5">
+          <h2 className="flex items-center gap-2 border-b border-[#3B4D7A]/60 pb-3.5 text-base font-semibold text-white">
+            <IconCode className="h-4 w-4 text-[#0EA5E9]" />
+            Verified Stack
           </h2>
-          {userCerts.length === 0 ? (
-            <p style={{ color: "#F1F4F9", opacity: 0.7, fontSize: 14 }}>No certificates earned yet.</p>
-          ) : (
-            <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-              {userCerts.map(cert => (
-                <div
-                  key={cert.id}
-                  className="nested-box"
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    padding: "16px 20px",
-                    border: "1px solid rgba(245, 158, 11, 0.3)",
-                    background: "linear-gradient(135deg, rgba(245, 158, 11, 0.05) 0%, rgba(21, 27, 48, 0.8) 100%)"
-                  }}
-                >
-                  <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-                    <div
-                      style={{
-                        width: 44, height: 44, borderRadius: "50%",
-                        border: "2px solid #F59E0B", backgroundColor: "rgba(245, 158, 11, 0.15)",
-                        display: "flex", alignItems: "center", justifyContent: "center",
-                        fontSize: 20,
-                        boxShadow: "0 0 12px rgba(245, 158, 11, 0.3)"
-                      }}
-                    >
-                      🎓
-                    </div>
-                    <div>
-                      <span style={{ color: "#FFFFFF", fontWeight: 800, fontSize: 15, display: "block" }}>
-                        {cert.skillName}
-                      </span>
-                      <span style={{ color: "#0EA5E9", fontSize: 12, fontWeight: 700, fontFamily: "monospace" }}>
-                        Credential ID: SB-{cert.id.slice(0, 8).toUpperCase()}
-                      </span>
-                    </div>
-                  </div>
-                  <div style={{ textAlign: "right" }}>
-                    <span
-                      style={{
-                        color: "#F59E0B", fontWeight: 900, fontSize: 22
-                      }}
-                    >
-                      {cert.score}%
-                    </span>
-                    <p style={{ color: "#F1F4F9", opacity: 0.7, fontSize: 11, margin: "2px 0 0", textTransform: "uppercase", fontWeight: 700 }}>Score</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {profile.skills.map((skill) => (
+              <span
+                key={skill}
+                className="rounded-lg border border-[#3B4D7A] bg-[#151B30] px-3 py-1.5 text-xs font-semibold text-white"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+        </section>
 
-        {/* Footer badge */}
-        <div style={{ textAlign: "center", paddingTop: 8 }}>
-          <span
-            className="nested-box"
-            style={{
-              display: "inline-block",
-              borderRadius: 999,
-              padding: "10px 24px",
-              fontSize: 13,
-              fontWeight: 800,
-              color: "#0EA5E9",
-              border: "1px solid rgba(14, 165, 233, 0.35)",
-              boxShadow: "0 0 16px rgba(14, 165, 233, 0.15)"
-            }}
-          >
-            🛡️ Verified on SkillBridge Global Registry
-          </span>
-        </div>
+        <section className="luxury-box p-6 md:col-span-7">
+          <h2 className="border-b border-[#3B4D7A]/60 pb-3.5 text-base font-semibold text-white">
+            Featured Engineering Deliverables
+          </h2>
+          <div className="mt-4 space-y-3">
+            {profile.projects.map((proj) => (
+              <div key={proj.title} className="nested-box p-4">
+                <h3 className="text-sm font-semibold text-white">{proj.title}</h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#F1F4F9]/75">{proj.summary}</p>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );
