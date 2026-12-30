@@ -25,9 +25,9 @@ export function PageHeader({
   metrics,
 }: PageHeaderProps) {
   return (
-    <header className="border-b border-[#3B4D7A]/25 pb-8 mb-8">
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-        <div className="space-y-3">
+    <header className="mb-8 border-b border-[#3B4D7A]/25 pb-8">
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div className="min-w-0 space-y-3">
           <div className="sb-kicker">
             {kickerIcon || <span className="h-1.5 w-1.5 rounded-full bg-[#0EA5E9]" />}
             <span>{kicker}</span>

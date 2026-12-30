@@ -76,7 +76,7 @@ export default function LessonPlayerPage({
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Top IDE Control Bar */}
       <div className="mb-8 flex flex-col gap-4 border-b border-[#3B4D7A]/24 pb-6 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-col gap-2">
+        <div className="flex min-w-0 flex-col gap-2">
           <Breadcrumbs
             items={[
               { label: "Courses", href: "/courses" },
@@ -97,7 +97,7 @@ export default function LessonPlayerPage({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex shrink-0 flex-wrap items-center gap-3 sm:flex-nowrap">
           <div className="hidden items-center gap-2.5 rounded-[10px] border border-[#3B4D7A]/28 bg-[#12182B] px-3.5 py-2 sm:flex">
             <span className="text-xs text-[#F1F4F9]/65">Progress</span>
             <div className="h-1.5 w-24 overflow-hidden rounded-full bg-[#192038]">
@@ -128,7 +128,7 @@ export default function LessonPlayerPage({
 
       {/* Main Responsive 12-Col IDE Grid */}
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        <div className="space-y-6 lg:col-span-8">
+        <div className="min-w-0 space-y-6 lg:col-span-8">
           <VideoLesson videoUrl={lesson.videoUrl} title={lesson.title} />
 
           <TranslationButton

@@ -172,28 +172,28 @@ export default function Home() {
 
         <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Editorial Column (5 cols) */}
-          <div className="lg:col-span-5">
-            <div className="sb-kicker mb-4">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#0EA5E9]" />
-              <span>{ui.hero.badge}</span>
+          <div className="min-w-0 lg:col-span-5">
+            <div className="sb-kicker mb-4 flex-wrap">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0EA5E9]" />
+              <span className="leading-snug">{ui.hero.badge}</span>
             </div>
 
-            <h1 className="mb-5 text-4xl font-bold tracking-[-0.03em] leading-[1.07] text-white sm:text-5xl">
+            <h1 className="mb-5 text-[2.15rem] font-bold tracking-[-0.03em] leading-[1.08] text-white sm:text-5xl">
               {ui.hero.titleStart}
               <span className="text-[#0EA5E9]">{ui.hero.titleHighlight}</span>
               {ui.hero.titleEnd}
             </h1>
 
-            <p className="mb-7 text-base leading-[1.65] text-[#F1F4F9]/78">
+            <p className="mb-7 text-sm leading-[1.65] text-[#F1F4F9]/78 sm:text-base">
               {ui.hero.subtitle}
             </p>
 
             <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Link href="/courses" className="btn-amber-cta h-11 px-6">
+              <Link href="/courses" className="btn-amber-cta h-11 w-full px-6 sm:w-auto">
                 <span>{ui.hero.primaryCta}</span>
                 <IconArrowRight size={15} />
               </Link>
-              <Link href="/verify" className="btn-cyan-outline h-11 px-5">
+              <Link href="/verify" className="btn-cyan-outline h-11 w-full px-5 sm:w-auto">
                 <IconShieldCheck size={15} className="text-[#0EA5E9]" />
                 <span>{ui.hero.secondaryCta}</span>
               </Link>
@@ -213,7 +213,7 @@ export default function Home() {
           </div>
 
           {/* Right Elevated Split Studio Workbench (7 cols) */}
-          <div className="sb-workbench lg:col-span-7">
+          <div className="sb-workbench min-w-0 lg:col-span-7">
             {/* Window Title & Tab Switcher */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#3B4D7A]/28 bg-[#12182B] px-4 py-2.5 sm:px-5">
               <div className="flex items-center gap-1">
@@ -249,13 +249,13 @@ export default function Home() {
             {workbenchTab === "code" && (
               <div className="grid grid-cols-1 divide-y divide-[#3B4D7A]/26 md:grid-cols-12 md:divide-x md:divide-y-0">
                 {/* Left IDE Code Pane */}
-                <div className="flex flex-col justify-between p-5 md:col-span-7">
+                <div className="flex min-w-0 flex-col justify-between p-4 sm:p-5 md:col-span-7">
                   <div>
-                    <div className="mb-3.5 flex items-center justify-between border-b border-[#3B4D7A]/22 pb-2.5 text-xs">
-                      <div className="flex items-center gap-2 font-mono">
-                        <IconCode size={14} className="text-[#0EA5E9]" />
-                        <span className="font-semibold text-white">App.tsx</span>
-                        <span className="text-[#F1F4F9]/40">· TypeScript</span>
+                    <div className="mb-3.5 flex items-center justify-between gap-2 border-b border-[#3B4D7A]/22 pb-2.5 text-xs">
+                      <div className="flex min-w-0 items-center gap-2 font-mono">
+                        <IconCode size={14} className="shrink-0 text-[#0EA5E9]" />
+                        <span className="truncate font-semibold text-white">App.tsx</span>
+                        <span className="hidden text-[#F1F4F9]/40 sm:inline">· TypeScript</span>
                       </div>
                       <button
                         type="button"
@@ -263,14 +263,14 @@ export default function Home() {
                           setCodeRan(true);
                           setTimeout(() => setCodeRan(false), 4000);
                         }}
-                        className="btn-cyan-solid h-7 px-3 text-[11px]"
+                        className="btn-cyan-solid h-7 shrink-0 px-3 text-[11px]"
                       >
                         <IconPlay size={11} />
                         <span>Run Test</span>
                       </button>
                     </div>
 
-                    <pre className="font-mono-code overflow-x-auto py-1 text-xs leading-relaxed text-[#F1F4F9]">
+                    <pre className="font-mono-code max-w-full overflow-x-auto py-1 text-xs leading-relaxed text-[#F1F4F9]">
                       <span className="text-[#0EA5E9]">{currentDemo.codeComment}</span>
                       {"\n"}
                       <span className="text-[#F59E0B]">import</span> {"{ useState }"}{" "}
@@ -291,7 +291,7 @@ export default function Home() {
                 </div>
 
                 {/* Right Language & Credential Seam Pane */}
-                <div className="flex flex-col justify-between bg-[#13192D] p-5 md:col-span-5">
+                <div className="flex min-w-0 flex-col justify-between bg-[#13192D] p-4 sm:p-5 md:col-span-5">
                   <div>
                     <div className="mb-3 flex items-center justify-between border-b border-[#3B4D7A]/22 pb-2.5">
                       <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#0EA5E9]">
@@ -435,13 +435,13 @@ export default function Home() {
         <div className="mx-auto grid max-w-6xl grid-cols-2 divide-y divide-[#3B4D7A]/24 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
           {[
             { value: "10,000+", label: "Active Learners", sub: "30+ emerging tech hubs", accent: "text-white" },
-            { value: "4 Native", label: "Synced Languages", sub: "Oromoo, Amharic, Swahili & EN", accent: "text-[#0EA5E9]" },
-            { value: "7 Coding Labs", label: "Browser Assertion Tests", sub: "Live execution across 3 tracks", accent: "text-white" },
+            { value: "4 Languages", label: "Synced Native UI", sub: "Oromoo, Amharic, Swahili & EN", accent: "text-[#0EA5E9]" },
+            { value: "7 Code Labs", label: "Browser Assertions", sub: "Live execution across 3 tracks", accent: "text-white" },
             { value: "4 Exams", label: "Verified Benchmarks", sub: "Auto-syncs to Job Skill Match", accent: "text-[#F59E0B]" },
           ].map((stat) => (
-            <div key={stat.label} className="px-6 py-9 text-center sm:py-11 lg:text-left">
+            <div key={stat.label} className="px-6 py-8 text-left sm:py-10">
               <p
-                className={`mb-1 text-3xl font-bold tracking-tight tabular-nums sm:text-4xl ${stat.accent}`}
+                className={`mb-1 text-2xl font-bold tracking-tight tabular-nums sm:text-3xl ${stat.accent}`}
               >
                 {stat.value}
               </p>

@@ -75,7 +75,7 @@ export const mockCourses: Course[] = [
         playground: {
           language: "javascript",
           prompt:
-            "Write a pure formatter `formatSkillBadge(skill, score)` returning `\"<skill> — Certified (<score>%)\"` when score >= 70, or `\"<skill> — In Progress (<score>%)\"` otherwise.",
+            'Write a pure formatter formatSkillBadge(skill, score) returning "<skill> — Certified (<score>%)" when score >= 70, or "<skill> — In Progress (<score>%)" otherwise.',
           starterCode: `function formatSkillBadge(skill, score) {\n  // Return Certified (>= 70) or In Progress (< 70)\n  return skill + " — In Progress (" + score + "%)";\n}`,
           solutionCode: `function formatSkillBadge(skill, score) {\n  const status = score >= 70 ? "Certified" : "In Progress";\n  return skill + " — " + status + " (" + score + "%)";\n}`,
           tests: [
@@ -120,7 +120,7 @@ export const mockCourses: Course[] = [
         playground: {
           language: "javascript",
           prompt:
-            "Implement `addUniqueSkill(skills, candidate)` cleanly without mutating the original `skills` array. Ignore blank whitespace and duplicates.",
+            "Implement addUniqueSkill(skills, candidate) cleanly without mutating the original skills array. Ignore blank whitespace and duplicates.",
           starterCode: `function addUniqueSkill(skills, candidate) {\n  // Return a new array without mutating skills\n  return skills;\n}`,
           solutionCode: `function addUniqueSkill(skills, candidate) {\n  const clean = String(candidate || "").trim();\n  if (!clean || skills.includes(clean)) return [...skills];\n  return [...skills, clean];\n}`,
           tests: [
@@ -165,7 +165,7 @@ export const mockCourses: Course[] = [
         playground: {
           language: "javascript",
           prompt:
-            "Write `calculateTrackProgress(totalModules, completedIds)` returning a whole integer percentage (0–100), safely returning 0 when `totalModules <= 0`.",
+            "Write calculateTrackProgress(totalModules, completedIds) returning a whole integer percentage (0–100), safely returning 0 when totalModules <= 0.",
           starterCode: `function calculateTrackProgress(totalModules, completedIds) {\n  // Guard division by zero and cap at 100\n  return 0;\n}`,
           solutionCode: `function calculateTrackProgress(totalModules, completedIds) {\n  if (totalModules <= 0) return 0;\n  const uniqueCount = new Set(completedIds).size;\n  return Math.min(100, Math.round((uniqueCount / totalModules) * 100));\n}`,
           tests: [
@@ -224,7 +224,7 @@ export const mockCourses: Course[] = [
         playground: {
           language: "javascript",
           prompt:
-            "Solve the normalization task in JS runtime (mirroring Python dict counting): write `normalizeSkillCounts(rawTags)` that trims whitespace, lowercases tags, and returns `{ tag: count }`.",
+            "Solve the normalization task in JS runtime (mirroring Python dict counting): write normalizeSkillCounts(rawTags) that trims whitespace, lowercases tags, and returns { tag: count }.",
           starterCode: `function normalizeSkillCounts(rawTags) {\n  // Trim, lowercase, skip empty strings, and count occurrences\n  return {};\n}`,
           solutionCode: `function normalizeSkillCounts(rawTags) {\n  const counts = {};\n  for (const tag of rawTags) {\n    const clean = String(tag || "").trim().toLowerCase();\n    if (!clean) continue;\n    counts[clean] = (counts[clean] || 0) + 1;\n  }\n  return counts;\n}`,
           tests: [
@@ -263,7 +263,7 @@ export const mockCourses: Course[] = [
         playground: {
           language: "javascript",
           prompt:
-            "Write `averageValidSalaries(records)` receiving objects `{ role, salary }`. Ignore entries where `salary` is null or `<= 0`, returning rounded integer mean (or `0` if empty).",
+            "Write averageValidSalaries(records) receiving objects { role, salary }. Ignore entries where salary is null or <= 0, returning rounded integer mean (or 0 if empty).",
           starterCode: `function averageValidSalaries(records) {\n  // Filter positive numeric salaries and return Math.round(mean)\n  return 0;\n}`,
           solutionCode: `function averageValidSalaries(records) {\n  const valid = records.filter((r) => typeof r.salary === "number" && r.salary > 0);\n  if (valid.length === 0) return 0;\n  const total = valid.reduce((acc, r) => acc + r.salary, 0);\n  return Math.round(total / valid.length);\n}`,
           tests: [
@@ -316,7 +316,7 @@ export const mockCourses: Course[] = [
         playground: {
           language: "javascript",
           prompt:
-            "Build a closure `createStepTracker(start)` returning a function that increments and returns the step counter on each call (`start + 1`, `start + 2`, ...).",
+            "Build a closure createStepTracker(start) returning a function that increments and returns the step counter on each call (start + 1, start + 2, ...).",
           starterCode: `function createStepTracker(start) {\n  // Capture count in lexical closure\n  return function nextStep() {\n    return start;\n  };\n}`,
           solutionCode: `function createStepTracker(start) {\n  let current = start;\n  return function nextStep() {\n    current += 1;\n    return current;\n  };\n}`,
           tests: [
@@ -355,7 +355,7 @@ export const mockCourses: Course[] = [
         playground: {
           language: "javascript",
           prompt:
-            "Write `matchCandidateSkills(requiredSkills, candidateSkills)` (case-insensitive) returning rounded integer percentage match (0–100).",
+            "Write matchCandidateSkills(requiredSkills, candidateSkills) (case-insensitive) returning rounded integer percentage match (0–100).",
           starterCode: `function matchCandidateSkills(requiredSkills, candidateSkills) {\n  // Compare requiredSkills against candidateSkills case-insensitively\n  return 0;\n}`,
           solutionCode: `function matchCandidateSkills(requiredSkills, candidateSkills) {\n  if (!requiredSkills.length) return 100;\n  const have = new Set(candidateSkills.map((s) => s.toLowerCase().trim()));\n  const matched = requiredSkills.filter((r) => have.has(r.toLowerCase().trim())).length;\n  return Math.round((matched / requiredSkills.length) * 100);\n}`,
           tests: [

@@ -47,6 +47,24 @@ export function useAuth() {
 
   const loginDemo = (role: "STUDENT" | "EMPLOYER") => {
     setDemoUser(DEMO_USERS[role]);
+    if (role === "STUDENT" && typeof window !== "undefined") {
+      try {
+        if (!window.localStorage.getItem("skillbridge_portfolio_draft")) {
+          window.localStorage.setItem(
+            "skillbridge_portfolio_draft",
+            JSON.stringify({
+              bio: "Full-stack React & TypeScript engineer building multilingual interfaces across Addis Ababa and remote engineering teams.",
+              skills: "React, TypeScript, Tailwind",
+              projects:
+                "SkillBridge Multilingual Module Localization — Interactive code playground and glossary preservation pipeline.",
+            })
+          );
+          window.dispatchEvent(new Event("skillbridge-storage"));
+        }
+      } catch {
+        // Ignore storage errors
+      }
+    }
   };
 
   const logout = async () => {

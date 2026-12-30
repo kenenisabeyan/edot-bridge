@@ -89,7 +89,7 @@ export function CareerRoadmapSimulator() {
 
       {/* Unified Split Dossier With Vertical Seam */}
       <div className="grid grid-cols-1 divide-y divide-[#3B4D7A]/26 rounded-xl border border-[#3B4D7A]/28 bg-[#101629] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
-        <div className="flex flex-col justify-between p-6 lg:col-span-7">
+        <div className="flex min-w-0 flex-col justify-between p-6 lg:col-span-7">
           <div>
             <div className="mb-4 flex items-center justify-between border-b border-[#3B4D7A]/22 pb-3 text-xs">
               <span className="font-semibold uppercase tracking-wider text-[#0EA5E9]">
@@ -130,7 +130,7 @@ export function CareerRoadmapSimulator() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between divide-y divide-[#3B4D7A]/22 lg:col-span-5">
+        <div className="flex min-w-0 flex-col justify-between divide-y divide-[#3B4D7A]/22 lg:col-span-5">
           <div className="p-6">
             <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
               Remote Market Range

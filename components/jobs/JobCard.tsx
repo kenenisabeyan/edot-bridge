@@ -86,29 +86,41 @@ export function JobCard({ job }: { job: Job }) {
         </span>
       </div>
 
-      {/* Inline Skill Match Meter (Flush Bar, No Box Stacking) */}
+      {/* Inline Skill Match Meter (Flush Bar, Clean Cold-Start State) */}
       <div className="mt-4 border-y border-[#3B4D7A]/22 py-3">
         <div className="mb-1.5 flex items-center justify-between text-xs">
           <span className="font-medium text-[#F1F4F9]/70">
-            {match.hasCandidateData ? "Live Skill Match" : "Skill Readiness"}
+            {match.hasCandidateData ? "Live Skill Match" : "Required Track Scope"}
           </span>
-          <span
-            className={`font-mono font-bold tabular-nums ${
-              match.score >= 67 ? "text-[#0EA5E9]" : "text-[#F59E0B]"
-            }`}
-          >
-            {match.score}%
-          </span>
+          {match.hasCandidateData ? (
+            <span
+              className={`font-mono font-bold tabular-nums ${
+                match.score >= 67 ? "text-[#0EA5E9]" : "text-[#F59E0B]"
+              }`}
+            >
+              {match.score}%
+            </span>
+          ) : (
+            <span className="font-mono text-[11px] font-semibold text-[#0EA5E9]">
+              {job.requiredSkills.length} Core Skills
+            </span>
+          )}
         </div>
-        <div className="h-1.5 overflow-hidden rounded-full bg-[#12182B]">
-          <div
-            className="h-full rounded-full transition-all"
-            style={{
-              width: `${Math.max(8, match.score)}%`,
-              backgroundColor: match.score >= 67 ? "#0EA5E9" : "#F59E0B",
-            }}
-          />
-        </div>
+        {match.hasCandidateData ? (
+          <div className="h-1.5 overflow-hidden rounded-full bg-[#12182B]">
+            <div
+              className="h-full rounded-full transition-all"
+              style={{
+                width: `${Math.max(8, match.score)}%`,
+                backgroundColor: match.score >= 67 ? "#0EA5E9" : "#F59E0B",
+              }}
+            />
+          </div>
+        ) : (
+          <p className="text-[11px] text-[#F1F4F9]/50">
+            Complete a course lab or exam to score live skill fit
+          </p>
+        )}
       </div>
 
       <p className="mt-4 flex-1 text-sm leading-relaxed text-[#F1F4F9]/75">

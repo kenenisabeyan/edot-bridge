@@ -103,7 +103,7 @@ export function InteractiveTranslationDemo() {
       {/* Single Framed Split Pane Connected by a Hairline Seam */}
       <div className="grid grid-cols-1 divide-y divide-[#3B4D7A]/26 rounded-xl border border-[#3B4D7A]/28 bg-[#101629] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
         {/* Left Code Pane */}
-        <div className="flex flex-col justify-between p-5 lg:col-span-6">
+        <div className="flex min-w-0 flex-col justify-between p-5 lg:col-span-6">
           <div>
             <div className="mb-4 flex items-center justify-between border-b border-[#3B4D7A]/22 pb-3">
               <div className="flex items-center gap-2 font-mono text-xs text-[#F1F4F9]/80">
@@ -146,7 +146,7 @@ export function InteractiveTranslationDemo() {
         </div>
 
         {/* Right Native Explanation Pane */}
-        <div className="flex flex-col justify-between space-y-5 p-5 lg:col-span-6">
+        <div className="flex min-w-0 flex-col justify-between space-y-5 p-5 lg:col-span-6">
           <div>
             <div className="mb-4 flex items-center justify-between border-b border-[#3B4D7A]/22 pb-3">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#0EA5E9]">

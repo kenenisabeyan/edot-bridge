@@ -50,9 +50,9 @@ export default function Header() {
       <CommandPalette isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
 
       <header className="sticky top-0 z-50 w-full border-b border-[#3B4D7A]/45 bg-[#151B30]/92 backdrop-blur-xl">
-        <div className="container mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
           {/* Brand */}
-          <div className="flex items-center gap-6">
+          <div className="flex min-w-0 items-center gap-6">
             <Link
               href="/"
               className="group flex shrink-0 items-center gap-2.5 text-lg font-bold tracking-tight"
