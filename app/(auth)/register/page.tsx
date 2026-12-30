@@ -48,32 +48,32 @@ export default function RegisterPage() {
 
   return (
     <div className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-md flex-col justify-center px-4 py-12">
-      <div className="luxury-box p-8">
+      <div className="sb-panel p-7 sm:p-8">
         <div className="mb-6 flex items-center gap-3">
           <IconBrandMark size={36} />
           <div>
-            <h1 className="text-xl font-bold text-white">Create Your Account</h1>
-            <p className="text-xs text-[#F1F4F9]/70">
+            <h1 className="text-xl font-bold tracking-tight text-white">Create Your Account</h1>
+            <p className="text-xs text-[#F1F4F9]/65">
               Start verified engineering courses &amp; credentials
             </p>
           </div>
         </div>
 
         {error && (
-          <div className="mb-5 rounded-xl border border-[#F59E0B]/50 bg-[#F59E0B]/10 p-3 text-xs font-medium text-[#F59E0B]">
+          <div className="mb-5 rounded-xl border border-[#F59E0B]/45 bg-[#F59E0B]/10 p-3 text-xs font-medium text-[#F59E0B]">
             {error}
           </div>
         )}
 
         {success && (
-          <div className="mb-5 flex items-center gap-2 rounded-xl border border-[#0EA5E9]/50 bg-[#0EA5E9]/10 p-3 text-xs font-semibold text-[#0EA5E9]">
+          <div className="mb-5 flex items-center gap-2 rounded-xl border border-[#0EA5E9]/45 bg-[#0EA5E9]/10 p-3 text-xs font-semibold text-[#0EA5E9]">
             <IconCheck className="h-4 w-4" />
             Account registered. Redirecting to sign in...
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid grid-cols-2 gap-2 rounded-xl border border-[#3B4D7A] bg-[#151B30] p-1">
+          <div className="sb-segment-bar grid w-full grid-cols-2">
             {(["STUDENT", "EMPLOYER"] as const).map((r) => {
               const active = role === r;
               return (
@@ -81,8 +81,8 @@ export default function RegisterPage() {
                   key={r}
                   type="button"
                   onClick={() => setRole(r)}
-                  className={`rounded-lg py-2 text-xs font-semibold transition-colors ${
-                    active ? "bg-[#0EA5E9] text-[#151B30]" : "text-[#F1F4F9]/75 hover:text-white"
+                  className={`sb-segment-item w-full justify-center ${
+                    active ? "sb-segment-item-active" : "sb-segment-item-idle"
                   }`}
                 >
                   {r === "STUDENT" ? "Learner Profile" : "Employer / Recruiter"}
@@ -92,7 +92,7 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/80">
+            <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/75">
               Full Name
             </label>
             <input
@@ -101,12 +101,12 @@ export default function RegisterPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Abebe Bikila"
-              className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] px-4 py-2.5 text-sm text-white placeholder:text-[#F1F4F9]/40 focus:border-[#0EA5E9] focus:outline-none"
+              className="sb-input h-10 px-4"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/80">
+            <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/75">
               Work or Study Email
             </label>
             <input
@@ -115,12 +115,12 @@ export default function RegisterPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@domain.com"
-              className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] px-4 py-2.5 text-sm text-white placeholder:text-[#F1F4F9]/40 focus:border-[#0EA5E9] focus:outline-none"
+              className="sb-input h-10 px-4"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/80">
+            <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/75">
               Password (8+ characters)
             </label>
             <input
@@ -130,21 +130,21 @@ export default function RegisterPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="At least 8 characters"
-              className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] px-4 py-2.5 text-sm text-white placeholder:text-[#F1F4F9]/40 focus:border-[#0EA5E9] focus:outline-none"
+              className="sb-input h-10 px-4"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="btn-amber-cta flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold disabled:opacity-60"
+            className="btn-amber-cta h-10 w-full disabled:opacity-60"
           >
             {loading ? "Creating Account..." : "Register Account"}
             <IconArrowRight className="h-4 w-4" />
           </button>
         </form>
 
-        <div className="mt-6 border-t border-[#3B4D7A]/60 pt-4 text-center text-xs text-[#F1F4F9]/75">
+        <div className="mt-6 border-t border-[#3B4D7A]/22 pt-4 text-center text-xs text-[#F1F4F9]/70">
           Already have an account?{" "}
           <Link href="/login" className="font-semibold text-[#0EA5E9] hover:underline">
             Sign in

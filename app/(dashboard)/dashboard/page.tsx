@@ -30,53 +30,58 @@ export default function DashboardOverviewPage() {
 
   return (
     <div className="space-y-6">
-      {/* Executive Workspace Header */}
-      <section className="luxury-box p-6 sm:p-8">
+      {/* Flush Workspace Overview Header + Hairline KPI Strip */}
+      <section className="border-b border-[#3B4D7A]/24 pb-6">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-md border border-[#3B4D7A] bg-[#151B30] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#0EA5E9]">
+            <div className="sb-kicker">
               <IconTrendingUp className="h-3.5 w-3.5" />
-              Workspace Telemetry
+              <span>Workspace Telemetry</span>
             </div>
-            <h1 className="mt-2.5 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            <h1 className="sb-page-title mt-2 text-2xl sm:text-3xl">
               Candidate Command Center
             </h1>
-            <p className="mt-1.5 text-sm text-[#F1F4F9]/75">
-              Monitor lesson progress, public skill verification hashes, and submitted hiring roles.
+            <p className="mt-1.5 text-sm text-[#F1F4F9]/70">
+              Monitor coding lab progress, verification hashes, and skill-matched applications.
             </p>
           </div>
 
-          <Link
-            href="/courses/1/learn/l1"
-            className="btn-amber-cta inline-flex shrink-0 items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
-          >
+          <Link href="/courses/1/learn/l1" className="btn-amber-cta h-10 shrink-0 px-5">
             Resume Learning
             <IconArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
         {/* 4-Metric Hairline Strip */}
-        <div className="mt-6 grid grid-cols-2 divide-y divide-[#3B4D7A]/60 rounded-xl border border-[#3B4D7A]/70 bg-[#151B30] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+        <div className="mt-6 grid grid-cols-2 divide-y divide-[#3B4D7A]/24 rounded-xl border border-[#3B4D7A]/28 bg-[#12182B] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
           <div className="p-4">
-            <div className="text-xs text-[#F1F4F9]/65">Curriculum Completion</div>
+            <div className="text-[11px] font-medium uppercase tracking-wider text-[#F1F4F9]/55">
+              Curriculum
+            </div>
             <div className="mt-1 text-2xl font-bold tabular-nums text-white">
               {overallProgress}%
             </div>
           </div>
           <div className="p-4">
-            <div className="text-xs text-[#F1F4F9]/65">Modules Finished</div>
+            <div className="text-[11px] font-medium uppercase tracking-wider text-[#F1F4F9]/55">
+              Labs Passed
+            </div>
             <div className="mt-1 text-2xl font-bold tabular-nums text-[#0EA5E9]">
               {completedCount}/{totalLessons}
             </div>
           </div>
           <div className="p-4">
-            <div className="text-xs text-[#F1F4F9]/65">Verified Credentials</div>
+            <div className="text-[11px] font-medium uppercase tracking-wider text-[#F1F4F9]/55">
+              Credentials
+            </div>
             <div className="mt-1 text-2xl font-bold tabular-nums text-[#F59E0B]">
               {totalCerts}
             </div>
           </div>
           <div className="p-4">
-            <div className="text-xs text-[#F1F4F9]/65">Submitted Roles</div>
+            <div className="text-[11px] font-medium uppercase tracking-wider text-[#F1F4F9]/55">
+              Applications
+            </div>
             <div className="mt-1 text-2xl font-bold tabular-nums text-white">
               {appliedJobs.length}
             </div>
@@ -87,18 +92,18 @@ export default function DashboardOverviewPage() {
       {/* Dual Operational Panels */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Track Progress List */}
-        <section className="luxury-box p-6 lg:col-span-7">
-          <div className="flex items-center justify-between border-b border-[#3B4D7A]/60 pb-3.5">
-            <h2 className="flex items-center gap-2 text-base font-semibold text-white">
+        <section className="sb-workbench lg:col-span-7">
+          <div className="flex items-center justify-between border-b border-[#3B4D7A]/24 bg-[#12182B] px-6 py-4">
+            <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-white">
               <IconBookOpen className="h-4 w-4 text-[#0EA5E9]" />
               Active Curriculum Tracks
             </h2>
             <Link href="/my-courses" className="text-xs font-semibold text-[#0EA5E9] hover:text-white">
-              View All
+              View All →
             </Link>
           </div>
 
-          <div className="mt-4 space-y-3">
+          <div className="divide-y divide-[#3B4D7A]/22">
             {mockCourses.map((course) => {
               const doneCount = course.lessons.filter((l) =>
                 completedLessons.includes(`${course.id}:${l.id}`)
@@ -110,22 +115,22 @@ export default function DashboardOverviewPage() {
                 ) || course.lessons[0];
 
               return (
-                <div key={course.id} className="nested-box p-4">
+                <div key={course.id} className="p-5">
                   <div className="flex items-center justify-between gap-3">
                     <div>
                       <div className="text-sm font-semibold text-white">{course.title}</div>
-                      <div className="mt-0.5 text-xs tabular-nums text-[#F1F4F9]/65">
-                        {doneCount} of {course.lessons.length} modules complete
+                      <div className="mt-0.5 text-xs tabular-nums text-[#F1F4F9]/60">
+                        {doneCount} of {course.lessons.length} labs complete
                       </div>
                     </div>
                     <Link
                       href={`/courses/${course.id}/learn/${nextLesson.id}`}
-                      className="btn-cyan-outline shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold"
+                      className="btn-cyan-outline h-8 shrink-0 px-3 text-xs"
                     >
                       {pct === 100 ? "Review" : "Open"}
                     </Link>
                   </div>
-                  <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#192038]">
+                  <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#12182B]">
                     <div
                       className="h-full rounded-full bg-[#0EA5E9]"
                       style={{ width: `${pct}%` }}
@@ -139,23 +144,23 @@ export default function DashboardOverviewPage() {
 
         {/* Verified Ledger & Priority Jobs */}
         <div className="space-y-6 lg:col-span-5">
-          <section className="luxury-box p-6">
-            <div className="flex items-center justify-between border-b border-[#3B4D7A]/60 pb-3.5">
-              <h2 className="flex items-center gap-2 text-base font-semibold text-white">
+          <section className="sb-workbench">
+            <div className="flex items-center justify-between border-b border-[#3B4D7A]/24 bg-[#12182B] px-6 py-4">
+              <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-white">
                 <IconAward className="h-4 w-4 text-[#F59E0B]" />
-                Latest Verification IDs
+                Verification IDs
               </h2>
               <Link
                 href="/my-certificates"
                 className="text-xs font-semibold text-[#0EA5E9] hover:text-white"
               >
-                All Badges
+                All Badges →
               </Link>
             </div>
 
-            <div className="mt-4 space-y-3">
+            <div className="divide-y divide-[#3B4D7A]/22">
               {activeCertList.slice(0, 2).map((cert) => (
-                <div key={cert.verificationId} className="nested-box flex items-center justify-between p-3.5">
+                <div key={cert.verificationId} className="flex items-center justify-between p-4 px-6">
                   <div>
                     <div className="text-sm font-semibold text-white">{cert.skillName}</div>
                     <div className="mt-0.5 font-mono text-xs text-[#0EA5E9]">
@@ -164,7 +169,7 @@ export default function DashboardOverviewPage() {
                   </div>
                   <Link
                     href={`/verify/${cert.verificationId}`}
-                    className="inline-flex items-center gap-1 rounded-md border border-[#3B4D7A] bg-[#151B30] px-2.5 py-1 text-xs font-semibold text-white hover:border-[#0EA5E9]"
+                    className="btn-cyan-outline h-8 px-3 text-xs"
                   >
                     <IconShieldCheck className="h-3.5 w-3.5 text-[#0EA5E9]" />
                     Verify
@@ -174,29 +179,29 @@ export default function DashboardOverviewPage() {
             </div>
           </section>
 
-          <section className="luxury-box p-6">
-            <div className="flex items-center justify-between border-b border-[#3B4D7A]/60 pb-3.5">
-              <h2 className="flex items-center gap-2 text-base font-semibold text-white">
+          <section className="sb-workbench">
+            <div className="flex items-center justify-between border-b border-[#3B4D7A]/24 bg-[#12182B] px-6 py-4">
+              <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-white">
                 <IconBriefcase className="h-4 w-4 text-[#0EA5E9]" />
                 Recommended Openings
               </h2>
               <Link href="/jobs" className="text-xs font-semibold text-[#0EA5E9] hover:text-white">
-                Browse All
+                Browse All →
               </Link>
             </div>
 
-            <div className="mt-4 space-y-3">
+            <div className="divide-y divide-[#3B4D7A]/22">
               {mockJobs.slice(0, 2).map((job) => {
                 const applied = appliedJobs.includes(job.id);
                 return (
                   <Link
                     key={job.id}
                     href={`/jobs/${job.id}`}
-                    className="nested-box flex items-center justify-between p-3.5 transition-colors hover:border-[#0EA5E9]"
+                    className="flex items-center justify-between px-6 py-4 transition-colors hover:bg-[#192038]/60"
                   >
                     <div>
                       <div className="text-sm font-semibold text-white">{job.title}</div>
-                      <div className="text-xs text-[#F1F4F9]/65">
+                      <div className="text-xs text-[#F1F4F9]/60">
                         {job.company} · {job.location}
                       </div>
                     </div>
@@ -206,7 +211,7 @@ export default function DashboardOverviewPage() {
                         Applied
                       </span>
                     ) : (
-                      <IconArrowRight className="h-4 w-4 text-[#F1F4F9]/60" />
+                      <IconArrowRight className="h-4 w-4 text-[#F1F4F9]/55" />
                     )}
                   </Link>
                 );

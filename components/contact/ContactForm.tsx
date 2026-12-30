@@ -49,34 +49,34 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="luxury-box space-y-5 p-7 sm:p-8">
-      <div className="border-b border-[#3B4D7A]/60 pb-4">
-        <h2 className="text-lg font-semibold text-white">Direct Partnership &amp; Support</h2>
-        <p className="mt-1 text-xs text-[#F1F4F9]/70">
+    <form onSubmit={handleSubmit} className="sb-panel space-y-5 p-7 sm:p-8">
+      <div className="border-b border-[#3B4D7A]/24 pb-4">
+        <h2 className="sb-card-title text-lg">Direct Partnership &amp; Support</h2>
+        <p className="mt-1 text-xs text-[#F1F4F9]/65">
           Use this channel for hiring integrations, curriculum localization, or API access.
         </p>
       </div>
 
       {error && (
-        <div className="rounded-xl border border-[#F59E0B]/50 bg-[#F59E0B]/10 px-4 py-3 text-xs font-medium text-[#F59E0B]">
+        <div className="rounded-xl border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-4 py-3 text-xs font-medium text-[#F59E0B]">
           {error}
         </div>
       )}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/80">Full Name</label>
+          <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/75">Full Name</label>
           <input
             type="text"
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your name"
-            className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] px-4 py-2.5 text-sm text-white placeholder:text-[#F1F4F9]/40 focus:border-[#0EA5E9] focus:outline-none"
+            className="sb-input h-10 px-4"
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/80">
+          <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/75">
             Email Address
           </label>
           <input
@@ -85,17 +85,17 @@ export function ContactForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@organization.com"
-            className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] px-4 py-2.5 text-sm text-white placeholder:text-[#F1F4F9]/40 focus:border-[#0EA5E9] focus:outline-none"
+            className="sb-input h-10 px-4"
           />
         </div>
       </div>
 
       <div>
-        <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/80">Inquiry Topic</label>
+        <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/75">Inquiry Topic</label>
         <select
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
-          className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] px-3.5 py-2.5 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
+          className="sb-input h-10 px-3.5"
         >
           <option value="Employer Verification Inquiry">Employer Verification Inquiry</option>
           <option value="Curriculum & Translation Partnership">
@@ -107,27 +107,24 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/80">Message</label>
+        <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/75">Message</label>
         <textarea
           rows={4}
           required
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Outline your question or team requirements..."
-          className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] p-3.5 text-sm leading-relaxed text-white placeholder:text-[#F1F4F9]/40 focus:border-[#0EA5E9] focus:outline-none"
+          className="sb-input p-3.5 leading-relaxed"
         />
       </div>
 
-      <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
-        <span className="inline-flex items-center gap-1.5 text-xs text-[#F1F4F9]/65">
+      <div className="flex flex-col gap-3 border-t border-[#3B4D7A]/22 pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <span className="inline-flex items-center gap-1.5 text-xs text-[#F1F4F9]/60">
           <IconShieldCheck className="h-3.5 w-3.5 text-[#0EA5E9]" />
           Direct encrypted routing
         </span>
 
-        <button
-          type="submit"
-          className="btn-amber-cta inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold"
-        >
+        <button type="submit" className="btn-amber-cta h-10 px-6">
           <IconSend className="h-4 w-4" />
           Send Message
         </button>

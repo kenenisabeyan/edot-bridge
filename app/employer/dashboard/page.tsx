@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { mockJobs, type Job } from "@/lib/mock-data/jobs";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { PageHeader } from "@/components/ui/PageHeader";
 import {
   IconArrowRight,
   IconAward,
@@ -142,179 +143,166 @@ export default function EmployerDashboardPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      {/* Header */}
-      <section className="luxury-box p-8 sm:p-10">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <div className="mb-3 inline-flex items-center gap-2 rounded-md border border-[#3B4D7A] bg-[#151B30] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0EA5E9]">
-              <IconBuilding className="h-3.5 w-3.5" />
-              Partner Hiring Console
-            </div>
-            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Employer Talent &amp; Requisition Portal
-            </h1>
-            <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#F1F4F9]/80">
-              Publish openings directly onto the marketplace, inspect skill scores, and audit public
-              certificate IDs.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/verify"
-              className="btn-cyan-outline inline-flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold"
-            >
+      <PageHeader
+        kicker="Partner Hiring Console"
+        kickerIcon={<IconBuilding className="h-3.5 w-3.5" />}
+        title="Employer Talent &amp; Requisition Portal"
+        subtitle="Publish openings directly onto the marketplace, inspect skill scores, and audit public certificate IDs."
+        actions={
+          <>
+            <Link href="/verify" className="btn-cyan-outline h-10 px-4 text-xs">
               <IconShieldCheck className="h-4 w-4" />
               Audit Certificate ID
             </Link>
             <button
               type="button"
               onClick={() => setShowPostForm((prev) => !prev)}
-              className="btn-amber-cta inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
+              className="btn-amber-cta h-10 px-5"
             >
               <IconPlus className="h-4 w-4" />
               {showPostForm ? "Close Form" : "Post Engineering Role"}
             </button>
-          </div>
+          </>
+        }
+        metrics={[
+          {
+            label: "Open Requisitions",
+            value: `${allJobs.length}`,
+            sublabel: "Active On Job Board",
+          },
+          {
+            label: "Assessed Talent Pool",
+            value: `${VERIFIED_CANDIDATES.length} Verified`,
+            sublabel: "Pre-Screened Engineers",
+            accent: "cyan",
+          },
+          {
+            label: "Screening Standard",
+            value: "70%+ Benchmark",
+            sublabel: "Public Hash Auditable",
+            accent: "amber",
+          },
+        ]}
+      />
+
+      {postMessage && (
+        <div className="mb-6 flex items-center justify-between gap-2 rounded-xl border border-[#0EA5E9]/45 bg-[#0EA5E9]/10 px-4 py-3 text-xs font-semibold text-[#0EA5E9]">
+          <span className="flex items-center gap-2">
+            <IconCheck className="h-4 w-4 shrink-0" />
+            {postMessage}
+          </span>
+          <Link href="/jobs" className="underline hover:text-white">
+            Inspect on Public Board →
+          </Link>
         </div>
+      )}
 
-        {/* Metrics Strip */}
-        <div className="mt-8 grid grid-cols-1 divide-y divide-[#3B4D7A]/60 rounded-xl border border-[#3B4D7A]/70 bg-[#151B30]/90 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          <div className="p-5">
-            <div className="text-xs text-[#F1F4F9]/65">Open Requisitions</div>
-            <div className="mt-1 text-2xl font-bold tabular-nums text-white">{allJobs.length}</div>
-          </div>
-          <div className="p-5">
-            <div className="text-xs text-[#F1F4F9]/65">Assessed Talent Pool</div>
-            <div className="mt-1 text-2xl font-bold tabular-nums text-[#0EA5E9]">
-              {VERIFIED_CANDIDATES.length} Verified
-            </div>
-          </div>
-          <div className="p-5">
-            <div className="text-xs text-[#F1F4F9]/65">Screening Standard</div>
-            <div className="mt-1 text-2xl font-bold text-[#F59E0B]">70%+ Benchmark</div>
-          </div>
-        </div>
-
-        {postMessage && (
-          <div className="mt-5 flex items-center justify-between gap-2 rounded-xl border border-[#0EA5E9]/50 bg-[#0EA5E9]/10 px-4 py-3 text-xs font-semibold text-[#0EA5E9]">
-            <span className="flex items-center gap-2">
-              <IconCheck className="h-4 w-4 shrink-0" />
-              {postMessage}
-            </span>
-            <Link href="/jobs" className="underline hover:text-white">
-              Inspect on Public Board →
-            </Link>
-          </div>
-        )}
-
-        {/* Inline Requisition Composer */}
-        {showPostForm && (
-          <form
-            onSubmit={handleCreateJob}
-            className="mt-6 space-y-4 rounded-xl border border-[#3B4D7A] bg-[#151B30] p-6"
-          >
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/75">
-                  Role Title
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  placeholder="e.g. Senior Next.js Engineer"
-                  className="w-full rounded-xl border border-[#3B4D7A] bg-[#192038] px-4 py-2.5 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/75">
-                  Organization
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={company}
-                  onChange={(e) => setCompany(e.target.value)}
-                  className="w-full rounded-xl border border-[#3B4D7A] bg-[#192038] px-4 py-2.5 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/75">
-                  Location
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={location}
-                  onChange={(e) => setLocation(e.target.value)}
-                  className="w-full rounded-xl border border-[#3B4D7A] bg-[#192038] px-4 py-2.5 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/75">
-                  Engagement Type
-                </label>
-                <select
-                  value={type}
-                  onChange={(e) => setType(e.target.value as Job["type"])}
-                  className="w-full rounded-xl border border-[#3B4D7A] bg-[#192038] px-3 py-2.5 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
-                >
-                  <option value="full-time">Full-Time</option>
-                  <option value="remote">Remote</option>
-                  <option value="contract">Contract</option>
-                  <option value="part-time">Part-Time</option>
-                </select>
-              </div>
-            </div>
-
+      {/* Inline Requisition Composer */}
+      {showPostForm && (
+        <form
+          onSubmit={handleCreateJob}
+          className="sb-panel mb-8 space-y-4 p-6 sm:p-7"
+        >
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/75">
-                Required Technical Skills (Comma Separated)
+                Role Title
               </label>
               <input
                 type="text"
-                value={skillsInput}
-                onChange={(e) => setSkillsInput(e.target.value)}
-                className="w-full rounded-xl border border-[#3B4D7A] bg-[#192038] px-4 py-2.5 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
+                required
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="e.g. Senior Next.js Engineer"
+                className="sb-input h-10 px-4"
               />
             </div>
-
             <div>
               <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/75">
-                Role Specification
+                Organization
               </label>
-              <textarea
-                rows={3}
+              <input
+                type="text"
                 required
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                placeholder="Outline technical deliverables and engineering stack..."
-                className="w-full rounded-xl border border-[#3B4D7A] bg-[#192038] p-3.5 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
+                value={company}
+                onChange={(e) => setCompany(e.target.value)}
+                className="sb-input h-10 px-4"
               />
             </div>
-
-            <div className="flex justify-end">
-              <button
-                type="submit"
-                disabled={posting}
-                className="btn-amber-cta inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-semibold disabled:opacity-60"
-              >
-                <IconCheck className="h-4 w-4" />
-                {posting ? "Publishing..." : "Publish Opening"}
-              </button>
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/75">
+                Location
+              </label>
+              <input
+                type="text"
+                required
+                value={location}
+                onChange={(e) => setLocation(e.target.value)}
+                className="sb-input h-10 px-4"
+              />
             </div>
-          </form>
-        )}
-      </section>
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/75">
+                Engagement Type
+              </label>
+              <select
+                value={type}
+                onChange={(e) => setType(e.target.value as Job["type"])}
+                className="sb-input h-10 px-3"
+              >
+                <option value="full-time">Full-Time</option>
+                <option value="remote">Remote</option>
+                <option value="contract">Contract</option>
+                <option value="part-time">Part-Time</option>
+              </select>
+            </div>
+          </div>
 
-      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div>
+            <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/75">
+              Required Technical Skills (Comma Separated)
+            </label>
+            <input
+              type="text"
+              value={skillsInput}
+              onChange={(e) => setSkillsInput(e.target.value)}
+              className="sb-input h-10 px-4"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/75">
+              Role Specification
+            </label>
+            <textarea
+              rows={3}
+              required
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              placeholder="Outline technical deliverables and engineering stack..."
+              className="sb-input p-3.5"
+            />
+          </div>
+
+          <div className="flex justify-end">
+            <button
+              type="submit"
+              disabled={posting}
+              className="btn-amber-cta h-10 px-5 disabled:opacity-60"
+            >
+              <IconCheck className="h-4 w-4" />
+              {posting ? "Publishing..." : "Publish Opening"}
+            </button>
+          </div>
+        </form>
+      )}
+
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Verified Talent Roster */}
-        <section className="luxury-box p-6 sm:p-8 lg:col-span-7">
-          <div className="flex flex-col gap-4 border-b border-[#3B4D7A]/60 pb-5 sm:flex-row sm:items-center sm:justify-between">
-            <h2 className="flex items-center gap-2 text-lg font-semibold text-white">
-              <IconAward className="h-5 w-5 text-[#F59E0B]" />
+        <section className="sb-workbench lg:col-span-7">
+          <div className="flex flex-col gap-4 border-b border-[#3B4D7A]/24 bg-[#12182B] px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-white">
+              <IconAward className="h-4 w-4 text-[#F59E0B]" />
               Pre-Verified Candidates
             </h2>
 
@@ -325,22 +313,22 @@ export default function EmployerDashboardPage() {
                 value={skillFilter}
                 onChange={(e) => setSkillFilter(e.target.value)}
                 placeholder="Filter skill or role..."
-                className="w-full rounded-lg border border-[#3B4D7A] bg-[#151B30] py-2 pr-3 pl-9 text-xs text-white placeholder:text-[#F1F4F9]/45 focus:border-[#0EA5E9] focus:outline-none"
+                className="sb-input h-9 pr-3 pl-9 text-xs"
               />
             </div>
           </div>
 
-          <div className="mt-5 space-y-3">
+          <div className="divide-y divide-[#3B4D7A]/22">
             {filteredCandidates.map((cand) => (
-              <div key={cand.verificationId} className="nested-box p-4">
+              <div key={cand.verificationId} className="p-5 sm:px-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="text-base font-semibold text-white">{cand.name}</div>
-                    <div className="text-xs text-[#F1F4F9]/70">{cand.roleFocus}</div>
+                    <div className="text-xs text-[#F1F4F9]/65">{cand.roleFocus}</div>
                   </div>
 
-                  <span className="rounded-md bg-[#0EA5E9] px-2.5 py-1 text-xs font-bold tabular-nums text-[#151B30]">
-                    Score: {cand.score}%
+                  <span className="rounded bg-[#0EA5E9] px-2.5 py-1 font-mono text-xs font-bold tabular-nums text-[#151B30]">
+                    {cand.score}%
                   </span>
                 </div>
 
@@ -348,25 +336,25 @@ export default function EmployerDashboardPage() {
                   {cand.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="rounded border border-[#3B4D7A] bg-[#151B30] px-2 py-0.5 text-[11px] text-[#F1F4F9]/85"
+                      className="rounded border border-[#3B4D7A]/32 bg-[#12182B] px-2 py-0.5 text-[11px] text-[#F1F4F9]/85"
                     >
                       {skill}
                     </span>
                   ))}
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#3B4D7A]/50 pt-3 text-xs">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="font-mono text-[#0EA5E9]">{cand.verificationId}</span>
                   <div className="flex gap-2">
                     <Link
                       href={`/verify/${cand.verificationId}`}
-                      className="btn-cyan-outline rounded-md px-2.5 py-1 text-[11px] font-semibold"
+                      className="btn-cyan-outline h-8 px-3 text-[11px]"
                     >
                       Audit Credential
                     </Link>
                     <Link
                       href={`/portfolio/${cand.handle}`}
-                      className="inline-flex items-center gap-1 rounded-md border border-[#3B4D7A] bg-[#151B30] px-2.5 py-1 text-[11px] font-semibold text-white hover:border-[#0EA5E9]"
+                      className="btn-cyan-outline h-8 px-3 text-[11px]"
                     >
                       Portfolio
                       <IconArrowRight className="h-3 w-3" />
@@ -379,33 +367,33 @@ export default function EmployerDashboardPage() {
         </section>
 
         {/* Active Requisitions Sidebar */}
-        <section className="luxury-box p-6 sm:p-8 lg:col-span-5">
-          <div className="flex items-center justify-between border-b border-[#3B4D7A]/60 pb-5">
-            <h2 className="flex items-center gap-2 text-lg font-semibold text-white">
-              <IconBriefcase className="h-5 w-5 text-[#0EA5E9]" />
+        <section className="sb-workbench lg:col-span-5">
+          <div className="flex items-center justify-between border-b border-[#3B4D7A]/24 bg-[#12182B] px-6 py-4">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-white">
+              <IconBriefcase className="h-4 w-4 text-[#0EA5E9]" />
               Active Openings
             </h2>
             <Link href="/jobs" className="text-xs font-semibold text-[#0EA5E9] hover:text-white">
-              Public Board
+              Public Board →
             </Link>
           </div>
 
-          <div className="mt-5 space-y-3">
+          <div className="divide-y divide-[#3B4D7A]/22">
             {allJobs.map((job) => {
               const isCustom = customJobs.some((c) => c.id === job.id);
               return (
-                <div key={job.id} className="nested-box flex items-center justify-between gap-3 p-4">
+                <div key={job.id} className="flex items-center justify-between gap-3 px-6 py-4">
                   <Link href={`/jobs/${job.id}`} className="min-w-0 flex-1 hover:text-[#0EA5E9]">
                     <div className="flex items-center gap-2">
-                      <span className="truncate font-semibold text-white">{job.title}</span>
+                      <span className="truncate text-sm font-semibold text-white">{job.title}</span>
                       {isCustom && (
                         <span className="rounded bg-[#F59E0B] px-1.5 py-0.5 text-[10px] font-bold text-[#151B30]">
                           Custom
                         </span>
                       )}
                     </div>
-                    <div className="mt-1 flex items-center gap-2 text-xs text-[#F1F4F9]/65">
-                      <IconMapPin className="h-3.5 w-3.5 shrink-0" />
+                    <div className="mt-0.5 flex items-center gap-2 text-xs text-[#F1F4F9]/60">
+                      <IconMapPin className="h-3 w-3 shrink-0" />
                       <span className="truncate">
                         {job.company} · {job.location}
                       </span>
@@ -413,7 +401,7 @@ export default function EmployerDashboardPage() {
                   </Link>
 
                   <div className="flex shrink-0 items-center gap-2">
-                    <span className="rounded border border-[#3B4D7A] bg-[#151B30] px-2 py-0.5 text-[11px] uppercase text-[#0EA5E9]">
+                    <span className="rounded border border-[#3B4D7A]/32 bg-[#12182B] px-2 py-0.5 text-[10px] font-semibold uppercase text-[#0EA5E9]">
                       {job.type}
                     </span>
                     {isCustom && (
