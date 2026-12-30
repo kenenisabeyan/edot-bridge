@@ -1,26 +1,24 @@
 import { VerifyLookup } from "@/components/verify/VerifyLookup";
+import { IconShieldCheck } from "@/components/ui/Icons";
 
 export default function VerifyPage() {
   return (
-    <div className="bg-[#151B30] min-h-screen text-[#F1F4F9]">
-      <section className="bg-gradient-to-b from-[#192038] to-[#151B30] border-b border-[#3B4D7A]/40 py-16 px-4">
-        <div className="container mx-auto max-w-4xl text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#151B30] border border-[#3B4D7A] text-[#0EA5E9] text-xs font-black uppercase tracking-wider mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
-            <span>Public Employer Verification Registry</span>
-          </div>
-          <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight mb-3">
-            Verify SkillBridge Credentials.
-          </h1>
-          <p className="text-sm sm:text-base text-[#F1F4F9]/80 max-w-2xl mx-auto font-medium leading-relaxed">
-            Instantly authenticate candidate skill certificates, verify proctored exam scores, and confirm issuance integrity in one click.
-          </p>
+    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+      <header className="mb-8">
+        <div className="mb-3 inline-flex items-center gap-2 rounded-md border border-[#3B4D7A] bg-[#192038] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0EA5E9]">
+          <IconShieldCheck className="h-3.5 w-3.5" />
+          Employer Audit Portal
         </div>
-      </section>
+        <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          Verify Credential Authenticity
+        </h1>
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#F1F4F9]/80">
+          Validate candidate SkillBridge certificates directly against the assessment registry using
+          the unique public verification hash.
+        </p>
+      </header>
 
-      <div className="container mx-auto max-w-4xl px-4 py-12">
-        <VerifyLookup />
-      </div>
+      <VerifyLookup />
     </div>
   );
 }

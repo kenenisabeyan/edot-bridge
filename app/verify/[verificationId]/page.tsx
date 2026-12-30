@@ -1,5 +1,6 @@
-import { VerifyLookup } from "@/components/verify/VerifyLookup";
 import Link from "next/link";
+import { VerifyLookup } from "@/components/verify/VerifyLookup";
+import { IconArrowLeft, IconShieldCheck } from "@/components/ui/Icons";
 
 export default async function VerifyDetailPage({
   params,
@@ -9,27 +10,27 @@ export default async function VerifyDetailPage({
   const { verificationId } = await params;
 
   return (
-    <div className="bg-[#151B30] min-h-screen text-[#F1F4F9]">
-      <section className="bg-gradient-to-b from-[#192038] to-[#151B30] border-b border-[#3B4D7A]/40 py-14 px-4">
-        <div className="container mx-auto max-w-4xl">
-          <Link
-            href="/verify"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0EA5E9] hover:underline mb-5"
-          >
-            ← Back to Verification Search
-          </Link>
-          <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight mb-2">
-            Credential Audit: <span className="text-[#0EA5E9] font-mono">{verificationId}</span>
-          </h1>
-          <p className="text-sm text-[#F1F4F9]/80 font-medium">
-            Direct cryptographic registry verification record for employer background checks.
-          </p>
-        </div>
-      </section>
+    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+      <Link
+        href="/verify"
+        className="inline-flex items-center gap-2 text-sm font-medium text-[#0EA5E9] transition-colors hover:text-white"
+      >
+        <IconArrowLeft className="h-4 w-4" />
+        Verify Another ID
+      </Link>
 
-      <div className="container mx-auto max-w-4xl px-4 py-12">
-        <VerifyLookup initialCode={verificationId} />
-      </div>
+      <header className="mt-5 mb-8">
+        <div className="mb-2 inline-flex items-center gap-2 rounded-md border border-[#3B4D7A] bg-[#192038] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0EA5E9]">
+          <IconShieldCheck className="h-3.5 w-3.5" />
+          Registry Inspection
+        </div>
+        <h1 className="text-3xl font-bold tracking-tight text-white">
+          Credential Record{" "}
+          <span className="font-mono text-[#0EA5E9]">{verificationId}</span>
+        </h1>
+      </header>
+
+      <VerifyLookup initialVerificationId={verificationId} />
     </div>
   );
 }
