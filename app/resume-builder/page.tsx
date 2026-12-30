@@ -1,602 +1,428 @@
 "use client";
+
 import { useState } from "react";
+import type { Certificate } from "@/lib/mock-data/certificates";
+import { useLocalStorage } from "@/hooks/useLocalStorage";
+import {
+  IconAward,
+  IconCheck,
+  IconFileText,
+  IconPlus,
+  IconPrinter,
+  IconX,
+} from "@/components/ui/Icons";
 
-const availableSkillTags = [
-  "React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS",
-  "Node.js", "PostgreSQL", "Prisma", "Python", "Docker", "Git & GitHub", "Figma"
-];
+interface ExperienceEntry {
+  role: string;
+  company: string;
+  period: string;
+  bullets: string;
+}
 
-const summaryTemplates = [
-  "Driven Full-Stack Developer with hands-on experience in React, Next.js, and TypeScript. Passionate about building accessible, performant web applications with verified certifications in frontend engineering.",
-  "Results-oriented Software Engineer specializing in modern frontend architecture and clean APIs. Proven track record of shipping fast, responsive user experiences with strong problem-solving skills.",
-  "Emerging tech talent passionate about digital products in East Africa. Certified in React Fundamentals with strong background in component systems, database design, and collaborative agile workflows."
-];
+interface ResumeState {
+  fullName: string;
+  headline: string;
+  email: string;
+  phone: string;
+  location: string;
+  summary: string;
+  skills: string;
+  experience: ExperienceEntry[];
+  education: string;
+  verificationNotes: string[];
+}
+
+const DEFAULT_RESUME: ResumeState = {
+  fullName: "Abebe Bikila",
+  headline: "Full-Stack React & TypeScript Software Engineer",
+  email: "abebe.bikila@skillbridge.dev",
+  phone: "+251 911 000 000",
+  location: "Addis Ababa, Ethiopia",
+  summary:
+    "Product-focused software engineer specializing in React 19, Next.js App Router, TypeScript, and resilient REST APIs. Passionate about multilingual accessibility and testable web systems.",
+  skills: "TypeScript, React, Next.js 16, Tailwind CSS, Node.js, PostgreSQL, Prisma ORM",
+  experience: [
+    {
+      role: "Frontend Developer",
+      company: "TechCorp Ethiopia",
+      period: "2024 – Present",
+      bullets:
+        "Architected responsive React interfaces, optimized Tailwind token consistency, and built multilingual technical localization pipelines.",
+    },
+    {
+      role: "Junior Web Contributor",
+      company: "Innovate Hub",
+      period: "2023 – 2024",
+      bullets:
+        "Implemented accessible forms, REST endpoints, and interactive student learning dashboards.",
+    },
+  ],
+  education: "B.Sc. in Software Engineering · Addis Ababa Science & Technology",
+  verificationNotes: ["React Fundamentals Certified (85% · ID: ver_abc123)"],
+};
 
 export default function ResumeBuilderPage() {
-  const [form, setForm] = useState({
-    name: "Kenenisa Beyan",
-    title: "Full-Stack Software Engineer",
-    email: "kenenisa@skillbridge.com",
-    phone: "+251 912 345678",
-    location: "Addis Ababa, Ethiopia",
-    summary: "Driven Full-Stack Developer with hands-on experience in React, Next.js, and TypeScript. Passionate about building accessible, performant web applications with verified certifications in frontend engineering.",
-    experience: "Software Engineer Intern • TechCorp Ethiopia (2024–2025)\n• Built responsive web applications using Next.js 16 and TypeScript\n• Developed and integrated REST APIs with PostgreSQL backend\n• Improved web vital scores by 35% through image optimization and component caching",
-    education: "BSc in Computer Science • Addis Ababa University (2025)\n• Relevant Coursework: Data Structures, Web Systems, Database Management",
-    skills: ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL", "Tailwind CSS"]
-  });
+  const [resume, setResume] = useLocalStorage<ResumeState>(
+    "skillbridge_resume_state",
+    DEFAULT_RESUME
+  );
+  const [earnedCerts] = useLocalStorage<Certificate[]>("skillbridge_earned_certificates", []);
+  const [syncedNotice, setSyncedNotice] = useState<string | null>(null);
 
-  const [activeTheme, setActiveTheme] = useState<"navy" | "minimal" | "slate">("navy");
+  function updateField<K extends keyof ResumeState>(key: K, value: ResumeState[K]) {
+    setResume((prev) => ({ ...prev, [key]: value }));
+  }
 
-  const addSkill = (skill: string) => {
-    if (!form.skills.includes(skill)) {
-      setForm({ ...form, skills: [...form.skills, skill] });
+  function updateExperience(index: number, field: keyof ExperienceEntry, value: string) {
+    setResume((prev) => ({
+      ...prev,
+      experience: prev.experience.map((item, i) =>
+        i === index ? { ...item, [field]: value } : item
+      ),
+    }));
+  }
+
+  function addExperience() {
+    setResume((prev) => ({
+      ...prev,
+      experience: [
+        ...prev.experience,
+        {
+          role: "Software Developer",
+          company: "New Organization",
+          period: "2026 – Present",
+          bullets: "Key technical deliverables and verifiable engineering impact.",
+        },
+      ],
+    }));
+  }
+
+  function removeExperience(index: number) {
+    setResume((prev) => ({
+      ...prev,
+      experience: prev.experience.filter((_, i) => i !== index),
+    }));
+  }
+
+  function syncCredentials() {
+    if (earnedCerts.length === 0) {
+      setSyncedNotice("Included reference certificate ver_abc123. Pass any exam to sync yours.");
+      return;
     }
-  };
+    const notes = earnedCerts.map(
+      (c) => `${c.skillName} Certified (${c.score}% · ID: ${c.verificationId})`
+    );
+    updateField("verificationNotes", notes);
+    setSyncedNotice(`Synced ${notes.length} earned SkillBridge credentials into your resume.`);
+    setTimeout(() => setSyncedNotice(null), 2500);
+  }
 
-  const removeSkill = (skill: string) => {
-    setForm({ ...form, skills: form.skills.filter(s => s !== skill) });
-  };
-
-  const setSummaryAI = (idx: number) => {
-    setForm({ ...form, summary: summaryTemplates[idx] });
-  };
-
-  const handlePrint = () => {
-    window.print();
-  };
-
-  // Calculate resume strength
-  const strengthScore = [
-    Boolean(form.name),
-    Boolean(form.title),
-    Boolean(form.email),
-    Boolean(form.summary.length > 40),
-    Boolean(form.experience.length > 50),
-    Boolean(form.education.length > 20),
-    Boolean(form.skills.length >= 4)
-  ].filter(Boolean).length;
-  const strengthPercentage = Math.round((strengthScore / 7) * 100);
+  const parsedSkills = resume.skills
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
 
   return (
-    <div style={{ backgroundColor: "#151B30", minHeight: "100vh", padding: "0 0 64px" }}>
-      {/* Print CSS styles injected */}
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <style jsx global>{`
         @media print {
-          body {
-            background-color: #FFFFFF !important;
-          }
-          nav, header, footer, .no-print {
+          header,
+          footer,
+          .no-print {
             display: none !important;
           }
-          .resume-container {
-            max-width: 100% !important;
-            padding: 0 !important;
-            margin: 0 !important;
+          body {
+            background: #ffffff !important;
+            color: #151b30 !important;
           }
           .resume-sheet {
             box-shadow: none !important;
-            border: 1px solid #151B30 !important;
+            border: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            width: 100% !important;
           }
         }
       `}</style>
 
-      {/* Header bar */}
-      <div className="no-print" style={{ backgroundColor: "#151B30", borderBottom: "1.5px solid rgba(59,77,122,0.4)", padding: "40px 24px 32px" }}>
-        <div style={{ maxWidth: 1200, margin: "0 auto" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 16 }}>
-            <div>
-              <h1 style={{ color: "#FFFFFF", fontSize: 28, fontWeight: 800, margin: "0 0 6px" }}>
-                Interactive Resume Builder
-              </h1>
-              <p style={{ color: "#F1F4F9", fontSize: 14, margin: 0, opacity: 0.8 }}>
-                Craft a tailored tech resume and export as PDF with SkillBridge verified credentials
-              </p>
-            </div>
-
-            <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
-              {/* Strength indicator */}
-              <div
-                style={{
-                  backgroundColor: "rgba(255,255,255,0.08)",
-                  border: "1px solid rgba(255,255,255,0.15)",
-                  borderRadius: 12,
-                  padding: "8px 16px",
-                  textAlign: "right"
-                }}
-              >
-                <span style={{ color: "#0EA5E9", fontWeight: 800, fontSize: 15 }}>
-                  {strengthPercentage}%
-                </span>
-                <p style={{ color: "#F1F4F9", fontSize: 11, margin: 0, opacity: 0.75 }}>
-                  Resume Strength
-                </p>
-              </div>
-
-              <button
-                onClick={handlePrint}
-                className="btn-amber-cta"
-                style={{
-                  padding: "12px 24px",
-                  fontWeight: 800,
-                  fontSize: 14,
-                  cursor: "pointer",
-                }}
-              >
-                📄 Export / Print PDF
-              </button>
-            </div>
+      {/* Top Action Bar (Hidden in Print) */}
+      <header className="no-print luxury-box mb-8 flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <div className="inline-flex items-center gap-2 rounded-md border border-[#3B4D7A] bg-[#151B30] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#0EA5E9]">
+            <IconFileText className="h-3.5 w-3.5" />
+            ATS Export Studio
           </div>
+          <h1 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
+            Verified Engineering Resume Builder
+          </h1>
         </div>
-      </div>
 
-      <div className="resume-container" style={{ maxWidth: 1200, margin: "0 auto", padding: "32px 24px 0" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(420px, 1fr))", gap: 32 }}>
+        <div className="flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={syncCredentials}
+            className="btn-cyan-outline inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold"
+          >
+            <IconAward className="h-4 w-4 text-[#F59E0B]" />
+            Sync Skill Badges
+          </button>
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="btn-amber-cta inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
+          >
+            <IconPrinter className="h-4 w-4" />
+            Print / Save PDF
+          </button>
+        </div>
+      </header>
 
-          {/* Left Column: Form Editor */}
-          <div className="no-print" style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-            <div
-              className="luxury-box"
-              style={{
-                padding: "28px 24px",
-              }}
-            >
-              <h2 style={{ color: "#FFFFFF", fontSize: 18, fontWeight: 800, margin: "0 0 20px" }}>
-                1. Personal Details
-              </h2>
+      {syncedNotice && (
+        <div className="no-print mb-6 flex items-center gap-2 rounded-xl border border-[#0EA5E9]/50 bg-[#0EA5E9]/10 px-4 py-3 text-xs font-semibold text-[#0EA5E9]">
+          <IconCheck className="h-4 w-4" />
+          {syncedNotice}
+        </div>
+      )}
 
-              <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-                <div>
-                  <label style={{ color: "#F1F4F9", fontSize: 13, fontWeight: 700, display: "block", marginBottom: 6 }}>Full Name</label>
-                  <input
-                    value={form.name}
-                    onChange={e => setForm({ ...form, name: e.target.value })}
-                    className="nested-box"
-                    style={{ width: "100%", padding: "10px 14px", color: "#FFFFFF", fontSize: 14, outline: "none" }}
-                  />
-                </div>
-
-                <div>
-                  <label style={{ color: "#F1F4F9", fontSize: 13, fontWeight: 700, display: "block", marginBottom: 6 }}>Target Job Title</label>
-                  <input
-                    value={form.title}
-                    onChange={e => setForm({ ...form, title: e.target.value })}
-                    className="nested-box"
-                    style={{ width: "100%", padding: "10px 14px", color: "#FFFFFF", fontSize: 14, outline: "none" }}
-                  />
-                </div>
-
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-                  <div>
-                    <label style={{ color: "#F1F4F9", fontSize: 13, fontWeight: 700, display: "block", marginBottom: 6 }}>Email</label>
-                    <input
-                      value={form.email}
-                      onChange={e => setForm({ ...form, email: e.target.value })}
-                      className="nested-box"
-                      style={{ width: "100%", padding: "10px 14px", color: "#FFFFFF", fontSize: 14, outline: "none" }}
-                    />
-                  </div>
-                  <div>
-                    <label style={{ color: "#F1F4F9", fontSize: 13, fontWeight: 700, display: "block", marginBottom: 6 }}>Phone</label>
-                    <input
-                      value={form.phone}
-                      onChange={e => setForm({ ...form, phone: e.target.value })}
-                      className="nested-box"
-                      style={{ width: "100%", padding: "10px 14px", color: "#FFFFFF", fontSize: 14, outline: "none" }}
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label style={{ color: "#F1F4F9", fontSize: 13, fontWeight: 700, display: "block", marginBottom: 6 }}>Location</label>
-                  <input
-                    value={form.location}
-                    onChange={e => setForm({ ...form, location: e.target.value })}
-                    className="nested-box"
-                    style={{ width: "100%", padding: "10px 14px", color: "#FFFFFF", fontSize: 14, outline: "none" }}
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* AI Summary Suggestions */}
-            <div
-              className="luxury-box"
-              style={{
-                padding: "28px 24px",
-              }}
-            >
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-                <h2 style={{ color: "#FFFFFF", fontSize: 18, fontWeight: 800, margin: 0 }}>
-                  2. Professional Summary
-                </h2>
-                <span style={{ color: "#0EA5E9", fontSize: 12, fontWeight: 700 }}>
-                  ✨ AI Templates
-                </span>
-              </div>
-
-              <div style={{ display: "flex", gap: 8, marginBottom: 14 }}>
-                {["Template 1", "Template 2", "Template 3"].map((t, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setSummaryAI(idx)}
-                    className="nested-box"
-                    style={{
-                      color: "#0EA5E9",
-                      padding: "4px 12px",
-                      fontSize: 12,
-                      fontWeight: 700,
-                      cursor: "pointer"
-                    }}
-                  >
-                    {t}
-                  </button>
-                ))}
-              </div>
-
-              <textarea
-                rows={4}
-                value={form.summary}
-                onChange={e => setForm({ ...form, summary: e.target.value })}
-                className="nested-box"
-                style={{
-                  width: "100%",
-                  padding: "12px 14px",
-                  color: "#FFFFFF",
-                  fontSize: 14,
-                  outline: "none",
-                  resize: "vertical",
-                  lineHeight: 1.6
-                }}
+      {/* Responsive Split Workspace: Form (5 cols) + Printable Sheet (7 cols) */}
+      <div className="grid grid-cols-1 gap-8 xl:grid-cols-12">
+        {/* Editor Form */}
+        <section className="no-print luxury-box space-y-5 p-6 xl:col-span-5">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-[#F1F4F9]/75">
+                Full Name
+              </label>
+              <input
+                type="text"
+                value={resume.fullName}
+                onChange={(e) => updateField("fullName", e.target.value)}
+                className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] px-3.5 py-2 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
               />
             </div>
-
-            {/* Skills manager */}
-            <div
-              className="luxury-box"
-              style={{
-                padding: "28px 24px",
-              }}
-            >
-              <h2 style={{ color: "#FFFFFF", fontSize: 18, fontWeight: 800, margin: "0 0 14px" }}>
-                3. Skills & Technologies
-              </h2>
-
-              <p style={{ color: "#F1F4F9", fontSize: 12, fontWeight: 600, margin: "0 0 10px", opacity: 0.75 }}>
-                Click to add relevant skills:
-              </p>
-
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 18 }}>
-                {availableSkillTags.map(skill => {
-                  const isSelected = form.skills.includes(skill);
-                  return (
-                    <button
-                      key={skill}
-                      type="button"
-                      onClick={() => isSelected ? removeSkill(skill) : addSkill(skill)}
-                      style={{
-                        backgroundColor: isSelected ? "#0EA5E9" : "rgba(21, 27, 48, 0.7)",
-                        color: isSelected ? "#151B30" : "#F1F4F9",
-                        border: isSelected ? "1px solid #0EA5E9" : "1px solid rgba(59, 77, 122, 0.5)",
-                        borderRadius: 999,
-                        padding: "5px 14px",
-                        fontSize: 12,
-                        fontWeight: 700,
-                        cursor: "pointer",
-                        transition: "all 0.15s ease"
-                      }}
-                    >
-                      {isSelected ? "✓ " : "+ "} {skill}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                {form.skills.map(s => (
-                  <span
-                    key={s}
-                    className="nested-box"
-                    style={{
-                      color: "#FFFFFF",
-                      borderRadius: 999,
-                      padding: "4px 12px",
-                      fontSize: 12,
-                      fontWeight: 700,
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 6
-                    }}
-                  >
-                    {s}
-                    <button
-                      type="button"
-                      onClick={() => removeSkill(s)}
-                      style={{
-                        background: "none",
-                        border: "none",
-                        color: "#F59E0B",
-                        cursor: "pointer",
-                        fontWeight: 800,
-                        padding: 0
-                      }}
-                    >
-                      ×
-                    </button>
-                  </span>
-                ))}
-              </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-[#F1F4F9]/75">
+                Target Headline
+              </label>
+              <input
+                type="text"
+                value={resume.headline}
+                onChange={(e) => updateField("headline", e.target.value)}
+                className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] px-3.5 py-2 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
+              />
             </div>
-
-            {/* Experience & Education */}
-            <div
-              className="luxury-box"
-              style={{
-                padding: "28px 24px",
-              }}
-            >
-              <h2 style={{ color: "#FFFFFF", fontSize: 18, fontWeight: 800, margin: "0 0 16px" }}>
-                4. Experience & Education
-              </h2>
-
-              <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-                <div>
-                  <label style={{ color: "#F1F4F9", fontSize: 13, fontWeight: 700, display: "block", marginBottom: 6 }}>
-                    Work Experience
-                  </label>
-                  <textarea
-                    rows={5}
-                    value={form.experience}
-                    onChange={e => setForm({ ...form, experience: e.target.value })}
-                    className="nested-box"
-                    style={{
-                      width: "100%",
-                      padding: "12px 14px",
-                      color: "#FFFFFF",
-                      fontSize: 13,
-                      outline: "none",
-                      resize: "vertical",
-                      lineHeight: 1.6
-                    }}
-                  />
-                </div>
-
-                <div>
-                  <label style={{ color: "#F1F4F9", fontSize: 13, fontWeight: 700, display: "block", marginBottom: 6 }}>
-                    Education & Certifications
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={form.education}
-                    onChange={e => setForm({ ...form, education: e.target.value })}
-                    className="nested-box"
-                    style={{
-                      width: "100%",
-                      padding: "12px 14px",
-                      color: "#FFFFFF",
-                      fontSize: 13,
-                      outline: "none",
-                      resize: "vertical",
-                      lineHeight: 1.6
-                    }}
-                  />
-                </div>
-              </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-[#F1F4F9]/75">Email</label>
+              <input
+                type="email"
+                value={resume.email}
+                onChange={(e) => updateField("email", e.target.value)}
+                className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] px-3.5 py-2 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-[#F1F4F9]/75">Phone</label>
+              <input
+                type="text"
+                value={resume.phone}
+                onChange={(e) => updateField("phone", e.target.value)}
+                className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] px-3.5 py-2 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
+              />
             </div>
           </div>
 
-          {/* Right Column: Live Resume Preview Paper */}
           <div>
-            {/* Theme Selector Toolbar */}
-            <div
-              className="no-print"
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                marginBottom: 16,
-                backgroundColor: "#192038",
-                borderRadius: 12,
-                padding: "10px 18px",
-                border: "1px solid #3B4D7A",
-                boxShadow: "0 4px 16px rgba(0,0,0,0.2)"
-              }}
-            >
-              <span style={{ color: "#FFFFFF", fontSize: 13, fontWeight: 700 }}>
-                Print Preview Palette:
+            <label className="mb-1 block text-xs font-semibold text-[#F1F4F9]/75">Location</label>
+            <input
+              type="text"
+              value={resume.location}
+              onChange={(e) => updateField("location", e.target.value)}
+              className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] px-3.5 py-2 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-[#F1F4F9]/75">
+              Professional Summary
+            </label>
+            <textarea
+              rows={3}
+              value={resume.summary}
+              onChange={(e) => updateField("summary", e.target.value)}
+              className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] p-3 text-sm leading-relaxed text-white focus:border-[#0EA5E9] focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-[#F1F4F9]/75">
+              Technical Skills (Comma Separated)
+            </label>
+            <input
+              type="text"
+              value={resume.skills}
+              onChange={(e) => updateField("skills", e.target.value)}
+              className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] px-3.5 py-2 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
+            />
+          </div>
+
+          {/* Experience Entries */}
+          <div className="space-y-3 border-t border-[#3B4D7A]/60 pt-4">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#0EA5E9]">
+                Work Experience
               </span>
-              <div style={{ display: "flex", gap: 8 }}>
-                {([
-                  { id: "navy", label: "Midnight Navy" },
-                  { id: "slate", label: "Slate Accent" },
-                  { id: "minimal", label: "Clean Minimal" }
-                ] as const).map(th => (
-                  <button
-                    key={th.id}
-                    onClick={() => setActiveTheme(th.id)}
-                    style={{
-                      backgroundColor: activeTheme === th.id ? "#0EA5E9" : "#151B30",
-                      color: activeTheme === th.id ? "#151B30" : "#F1F4F9",
-                      border: "1px solid #3B4D7A",
-                      borderRadius: 8,
-                      padding: "6px 12px",
-                      fontSize: 12,
-                      fontWeight: 700,
-                      cursor: "pointer"
-                    }}
-                  >
-                    {th.label}
-                  </button>
-                ))}
-              </div>
+              <button
+                type="button"
+                onClick={addExperience}
+                className="btn-cyan-outline inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold"
+              >
+                <IconPlus className="h-3.5 w-3.5" />
+                Add Role
+              </button>
             </div>
 
-            {/* Paper Resume Sheet */}
-            <div
-              className="resume-sheet"
-              style={{
-                backgroundColor: "#FFFFFF",
-                borderRadius: 16,
-                overflow: "hidden",
-                border: "1.5px solid #3B4D7A",
-                boxShadow: "0 10px 30px rgba(21,27,48,0.12)"
-              }}
-            >
-              {/* Header section based on theme */}
-              <div
-                style={{
-                  backgroundColor: activeTheme === "navy" ? "#151B30" : activeTheme === "slate" ? "#3B4D7A" : "#FFFFFF",
-                  color: activeTheme === "minimal" ? "#151B30" : "#FFFFFF",
-                  padding: "36px 36px 30px",
-                  borderBottom: activeTheme === "minimal" ? "2px solid #151B30" : "none"
-                }}
-              >
-                <h2 style={{ fontSize: 26, fontWeight: 800, margin: "0 0 4px" }}>
-                  {form.name || "Your Name"}
-                </h2>
-                <p style={{ color: activeTheme === "minimal" ? "#3B4D7A" : "#0EA5E9", fontSize: 16, fontWeight: 700, margin: "0 0 12px" }}>
-                  {form.title || "Target Position"}
-                </p>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 14, fontSize: 13, opacity: 0.9 }}>
-                  {form.email && <span>📧 {form.email}</span>}
-                  {form.phone && <span>📱 {form.phone}</span>}
-                  {form.location && <span>📍 {form.location}</span>}
-                </div>
-              </div>
-
-              {/* Body */}
-              <div style={{ padding: "32px 36px", display: "flex", flexDirection: "column", gap: 24 }}>
-                {/* Summary */}
-                {form.summary && (
-                  <div>
-                    <h3
-                      style={{
-                        color: "#151B30",
-                        fontSize: 14,
-                        fontWeight: 800,
-                        textTransform: "uppercase",
-                        letterSpacing: "0.05em",
-                        borderBottom: "1.5px solid #3B4D7A",
-                        paddingBottom: 6,
-                        margin: "0 0 10px"
-                      }}
-                    >
-                      Professional Summary
-                    </h3>
-                    <p style={{ color: "#151B30", fontSize: 13, lineHeight: 1.7, margin: 0 }}>
-                      {form.summary}
-                    </p>
-                  </div>
-                )}
-
-                {/* Skills */}
-                {form.skills.length > 0 && (
-                  <div>
-                    <h3
-                      style={{
-                        color: "#151B30",
-                        fontSize: 14,
-                        fontWeight: 800,
-                        textTransform: "uppercase",
-                        letterSpacing: "0.05em",
-                        borderBottom: "1.5px solid #3B4D7A",
-                        paddingBottom: 6,
-                        margin: "0 0 12px"
-                      }}
-                    >
-                      Core Technical Skills
-                    </h3>
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                      {form.skills.map(skill => (
-                        <span
-                          key={skill}
-                          style={{
-                            backgroundColor: "#F1F4F9",
-                            border: "1px solid #3B4D7A",
-                            color: "#151B30",
-                            borderRadius: 6,
-                            padding: "4px 10px",
-                            fontSize: 12,
-                            fontWeight: 700
-                          }}
-                        >
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Experience */}
-                {form.experience && (
-                  <div>
-                    <h3
-                      style={{
-                        color: "#151B30",
-                        fontSize: 14,
-                        fontWeight: 800,
-                        textTransform: "uppercase",
-                        letterSpacing: "0.05em",
-                        borderBottom: "1.5px solid #3B4D7A",
-                        paddingBottom: 6,
-                        margin: "0 0 10px"
-                      }}
-                    >
-                      Work & Project Experience
-                    </h3>
-                    <div style={{ color: "#151B30", fontSize: 13, lineHeight: 1.8, whiteSpace: "pre-line" }}>
-                      {form.experience}
-                    </div>
-                  </div>
-                )}
-
-                {/* Education */}
-                {form.education && (
-                  <div>
-                    <h3
-                      style={{
-                        color: "#151B30",
-                        fontSize: 14,
-                        fontWeight: 800,
-                        textTransform: "uppercase",
-                        letterSpacing: "0.05em",
-                        borderBottom: "1.5px solid #3B4D7A",
-                        paddingBottom: 6,
-                        margin: "0 0 10px"
-                      }}
-                    >
-                      Education & Verified Certifications
-                    </h3>
-                    <div style={{ color: "#151B30", fontSize: 13, lineHeight: 1.7, whiteSpace: "pre-line" }}>
-                      {form.education}
-                    </div>
-                  </div>
-                )}
-
-                {/* Verified Watermark */}
-                <div
-                  style={{
-                    marginTop: 12,
-                    padding: "12px 16px",
-                    backgroundColor: "#F1F4F9",
-                    borderRadius: 10,
-                    border: "1px solid #3B4D7A",
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center"
-                  }}
-                >
-                  <span style={{ color: "#151B30", fontSize: 12, fontWeight: 700 }}>
-                    ⚡ Verified SkillBridge Candidate Profile
+            {resume.experience.map((exp, idx) => (
+              <div key={idx} className="nested-box space-y-2.5 p-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-[#F1F4F9]/60">
+                    Role #{idx + 1}
                   </span>
-                  <span style={{ color: "#0EA5E9", fontSize: 12, fontWeight: 800 }}>
-                    skillbridge.et/portfolio/{form.name.toLowerCase().replace(/\s/g, "")}
-                  </span>
+                  {resume.experience.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => removeExperience(idx)}
+                      aria-label="Remove role"
+                      className="text-[#F1F4F9]/55 hover:text-[#F59E0B]"
+                    >
+                      <IconX className="h-4 w-4" />
+                    </button>
+                  )}
                 </div>
+
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <input
+                    type="text"
+                    value={exp.role}
+                    onChange={(e) => updateExperience(idx, "role", e.target.value)}
+                    placeholder="Role Title"
+                    className="rounded-lg border border-[#3B4D7A] bg-[#151B30] px-3 py-1.5 text-xs text-white focus:border-[#0EA5E9] focus:outline-none"
+                  />
+                  <input
+                    type="text"
+                    value={exp.company}
+                    onChange={(e) => updateExperience(idx, "company", e.target.value)}
+                    placeholder="Company"
+                    className="rounded-lg border border-[#3B4D7A] bg-[#151B30] px-3 py-1.5 text-xs text-white focus:border-[#0EA5E9] focus:outline-none"
+                  />
+                </div>
+                <input
+                  type="text"
+                  value={exp.period}
+                  onChange={(e) => updateExperience(idx, "period", e.target.value)}
+                  placeholder="Period"
+                  className="w-full rounded-lg border border-[#3B4D7A] bg-[#151B30] px-3 py-1.5 text-xs text-white focus:border-[#0EA5E9] focus:outline-none"
+                />
+                <textarea
+                  rows={2}
+                  value={exp.bullets}
+                  onChange={(e) => updateExperience(idx, "bullets", e.target.value)}
+                  className="w-full rounded-lg border border-[#3B4D7A] bg-[#151B30] p-2.5 text-xs text-white focus:border-[#0EA5E9] focus:outline-none"
+                />
               </div>
+            ))}
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-[#F1F4F9]/75">
+              Education
+            </label>
+            <input
+              type="text"
+              value={resume.education}
+              onChange={(e) => updateField("education", e.target.value)}
+              className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] px-3.5 py-2 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
+            />
+          </div>
+        </section>
+
+        {/* Live Printable A4 Sheet */}
+        <section className="xl:col-span-7">
+          <div className="resume-sheet rounded-2xl border border-[#3B4D7A] bg-white p-8 text-[#151B30] shadow-2xl sm:p-11">
+            <header className="border-b-2 border-[#151B30] pb-5">
+              <h2 className="text-3xl font-bold tracking-tight text-[#151B30]">
+                {resume.fullName}
+              </h2>
+              <p className="mt-1 text-base font-semibold text-[#0284C7]">{resume.headline}</p>
+              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs font-medium text-[#3B4D7A]">
+                <span>{resume.email}</span>
+                <span>{resume.phone}</span>
+                <span>{resume.location}</span>
+              </div>
+            </header>
+
+            <div className="mt-6 space-y-6">
+              <section>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#3B4D7A]">
+                  Engineering Summary
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#1E293B]">{resume.summary}</p>
+              </section>
+
+              <section>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#3B4D7A]">
+                  Core Competencies
+                </h3>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {parsedSkills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded border border-slate-300 bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-[#151B30]"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </section>
+
+              <section>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#3B4D7A]">
+                  Experience
+                </h3>
+                <div className="mt-2.5 space-y-4">
+                  {resume.experience.map((exp, idx) => (
+                    <div key={idx}>
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <div className="text-sm font-bold text-[#151B30]">
+                          {exp.role} · <span className="font-semibold text-[#3B4D7A]">{exp.company}</span>
+                        </div>
+                        <span className="text-xs font-medium text-slate-600">{exp.period}</span>
+                      </div>
+                      <p className="mt-1 text-xs leading-relaxed text-slate-700">{exp.bullets}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              <section>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#3B4D7A]">
+                  Verified SkillBridge Credentials
+                </h3>
+                <ul className="mt-2 space-y-1 text-xs font-medium text-[#151B30]">
+                  {resume.verificationNotes.map((note, idx) => (
+                    <li key={idx}>• {note}</li>
+                  ))}
+                </ul>
+              </section>
+
+              <section>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#3B4D7A]">
+                  Education
+                </h3>
+                <p className="mt-1 text-xs font-medium text-slate-800">{resume.education}</p>
+              </section>
             </div>
           </div>
-        </div>
+        </section>
       </div>
     </div>
   );

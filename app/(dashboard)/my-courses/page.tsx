@@ -1,111 +1,103 @@
 "use client";
-import { mockCourses } from "@/lib/mock-data/courses";
-import { Button } from "@/components/ui/button";
-import { useLocalStorage } from "@/hooks/useLocalStorage";
-import Link from "next/link";
 
-const BASELINE_PROGRESS: Record<string, number> = { "1": 45, "2": 10, "3": 0 };
+import Link from "next/link";
+import { mockCourses } from "@/lib/mock-data/courses";
+import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { IconArrowRight, IconBookOpen, IconCheck, IconClock } from "@/components/ui/Icons";
 
 export default function MyCoursesPage() {
   const [completedLessons] = useLocalStorage<string[]>("skillbridge_completed_lessons", []);
 
   return (
-    <div style={{ maxWidth: 1000, margin: "0 auto" }}>
-      <div style={{ marginBottom: 32 }}>
-        <h1 style={{ color: "#FFFFFF", fontSize: 32, fontWeight: 900, margin: "0 0 6px" }}>
-          My Enrolled Courses
-        </h1>
-        <p style={{ color: "#F1F4F9", fontSize: 15, margin: 0, opacity: 0.8 }}>
-          Track your live lesson completion across modules and launch the interactive coding playground.
-        </p>
-      </div>
+    <div className="space-y-6">
+      <header className="luxury-box flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div>
+          <div className="inline-flex items-center gap-2 rounded-md border border-[#3B4D7A] bg-[#151B30] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#0EA5E9]">
+            <IconBookOpen className="h-3.5 w-3.5" />
+            Enrolled Curriculum
+          </div>
+          <h1 className="mt-2.5 text-2xl font-bold text-white sm:text-3xl">My Course Progress</h1>
+          <p className="mt-1 text-sm text-[#F1F4F9]/75">
+            Track lesson completions cleanly across desktop and mobile sessions.
+          </p>
+        </div>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+        <Link
+          href="/courses"
+          className="btn-cyan-outline inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold"
+        >
+          Explore Full Catalog
+          <IconArrowRight className="h-3.5 w-3.5" />
+        </Link>
+      </header>
+
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {mockCourses.map((course) => {
-          const totalLessons = course.lessons?.length || 1;
-          const completedInCourse = (course.lessons || []).filter((l) =>
+          const completedInCourse = course.lessons.filter((l) =>
             completedLessons.includes(`${course.id}:${l.id}`)
           ).length;
-          const livePct = Math.round((completedInCourse / totalLessons) * 100);
-          const progress = completedInCourse > 0 ? livePct : BASELINE_PROGRESS[course.id] || 0;
+          const pct = Math.round((completedInCourse / course.lessons.length) * 100);
+          const nextLesson =
+            course.lessons.find((l) => !completedLessons.includes(`${course.id}:${l.id}`)) ||
+            course.lessons[0];
 
           return (
-            <div
-              key={course.id}
-              className="luxury-box"
-              style={{
-                padding: "26px 30px",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  flexWrap: "wrap",
-                  gap: 16,
-                  marginBottom: 20,
-                }}
-              >
-                <div>
-                  <h3 style={{ color: "#FFFFFF", fontSize: 20, fontWeight: 800, margin: "0 0 4px" }}>
-                    {course.title}
-                  </h3>
-                  <p style={{ color: "#0EA5E9", fontSize: 13, fontWeight: 700, margin: 0 }}>
-                    {course.lessons?.length || 0} lessons
-                    {completedInCourse > 0 ? ` • ${completedInCourse} completed live` : " • Verified curriculum"}
-                  </p>
-                </div>
-
-                <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                  <span
-                    className="nested-box"
-                    style={{
-                      fontSize: 12,
-                      fontWeight: 800,
-                      padding: "4px 14px",
-                      borderRadius: 999,
-                      color: progress === 0 ? "#F1F4F9" : progress >= 100 ? "#0EA5E9" : "#F59E0B",
-                      border: `1px solid ${progress === 0 ? "rgba(59,77,122,0.5)" : progress >= 100 ? "#0EA5E9" : "#F59E0B"}`,
-                    }}
-                  >
-                    {progress === 0 ? "Not Started" : progress >= 100 ? "Completed" : "In Progress"}
+            <article key={course.id} className="luxury-box flex flex-col justify-between p-6">
+              <div>
+                <div className="flex items-center justify-between text-xs text-[#F1F4F9]/70">
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-[#0EA5E9]">
+                    <IconClock className="h-3.5 w-3.5" />
+                    {course.lessons.length} Modules
                   </span>
-                  <Button asChild className="btn-amber-cta rounded-xl font-bold px-6 py-2.5">
-                    <Link href={`/courses/${course.id}`}>
-                      {progress === 0 ? "Start Course →" : "Continue →"}
-                    </Link>
-                  </Button>
+                  <span className="font-mono font-bold tabular-nums text-white">{pct}%</span>
+                </div>
+
+                <h2 className="mt-3 text-xl font-semibold text-white">{course.title}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-[#F1F4F9]/75">
+                  {course.description}
+                </p>
+
+                <div className="mt-5 h-2 w-full overflow-hidden rounded-full bg-[#151B30]">
+                  <div
+                    className="h-full rounded-full bg-[#0EA5E9] transition-all"
+                    style={{ width: `${pct}%` }}
+                  />
+                </div>
+
+                <div className="mt-4 space-y-2">
+                  {course.lessons.map((lesson) => {
+                    const done = completedLessons.includes(`${course.id}:${lesson.id}`);
+                    return (
+                      <Link
+                        key={lesson.id}
+                        href={`/courses/${course.id}/learn/${lesson.id}`}
+                        className="flex items-center justify-between rounded-lg border border-[#3B4D7A]/60 bg-[#151B30] px-3 py-2 text-xs transition-colors hover:border-[#0EA5E9]"
+                      >
+                        <span className="truncate font-medium text-[#F1F4F9]">{lesson.title}</span>
+                        {done ? (
+                          <span className="inline-flex items-center gap-1 text-[#0EA5E9]">
+                            <IconCheck className="h-3.5 w-3.5" />
+                            Done
+                          </span>
+                        ) : (
+                          <span className="text-[#F1F4F9]/50">Open</span>
+                        )}
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
 
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, fontWeight: 700, marginBottom: 8 }}>
-                <span style={{ color: "#F1F4F9", opacity: 0.75 }}>Curriculum Progress</span>
-                <span style={{ color: "#0EA5E9" }}>{progress}%</span>
+              <div className="mt-6 border-t border-[#3B4D7A]/60 pt-4">
+                <Link
+                  href={`/courses/${course.id}/learn/${nextLesson.id}`}
+                  className="btn-amber-cta flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold"
+                >
+                  {pct === 100 ? "Review Completed Modules" : `Continue: ${nextLesson.title}`}
+                  <IconArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </div>
-              <div
-                style={{
-                  height: 8,
-                  borderRadius: 999,
-                  backgroundColor: "rgba(0,0,0,0.5)",
-                  overflow: "hidden",
-                  border: "1px solid rgba(59,77,122,0.4)",
-                }}
-              >
-                <div
-                  style={{
-                    height: "100%",
-                    width: `${progress}%`,
-                    backgroundColor: progress >= 80 ? "#F59E0B" : "#0EA5E9",
-                    borderRadius: 999,
-                    boxShadow:
-                      progress >= 80
-                        ? "0 0 10px rgba(245,158,11,0.7)"
-                        : "0 0 10px rgba(14,165,233,0.7)",
-                  }}
-                />
-              </div>
-            </div>
+            </article>
           );
         })}
       </div>

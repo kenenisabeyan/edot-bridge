@@ -1,4 +1,7 @@
+"use client";
+
 import * as React from "react";
+import { IconCheck } from "@/components/ui/Icons";
 
 interface SelectContextValue {
   value?: string;
@@ -11,12 +14,20 @@ interface SelectContextValue {
 
 const SelectContext = React.createContext<SelectContextValue>({});
 
-export function Select({ value, onValueChange, children }: { value?: string; onValueChange?: (value: string) => void; children: React.ReactNode }) {
+export function Select({
+  value,
+  onValueChange,
+  children,
+}: {
+  value?: string;
+  onValueChange?: (value: string) => void;
+  children: React.ReactNode;
+}) {
   const [open, setOpen] = React.useState(false);
   const [labels, setLabels] = React.useState<Record<string, string>>({});
 
   const registerLabel = React.useCallback((val: string, label: string) => {
-    setLabels(prev => {
+    setLabels((prev) => {
       if (prev[val] === label) return prev;
       return { ...prev, [val]: label };
     });
@@ -34,7 +45,9 @@ export function Select({ value, onValueChange, children }: { value?: string; onV
   }, []);
 
   return (
-    <SelectContext.Provider value={{ value, onValueChange, open, setOpen, labels, registerLabel }}>
+    <SelectContext.Provider
+      value={{ value, onValueChange, open, setOpen, labels, registerLabel }}
+    >
       <div ref={ref} className="relative w-full">
         {children}
       </div>
@@ -42,60 +55,78 @@ export function Select({ value, onValueChange, children }: { value?: string; onV
   );
 }
 
-export function SelectTrigger({ className, children, ...props }: React.HTMLAttributes<HTMLButtonElement>) {
+export function SelectTrigger({
+  className = "",
+  children,
+  ...props
+}: React.HTMLAttributes<HTMLButtonElement>) {
   const context = React.useContext(SelectContext);
   return (
     <button
       type="button"
       onClick={() => context.setOpen?.(!context.open)}
-      className={`flex h-10 w-full items-center justify-between rounded-lg px-3 py-2 text-sm cursor-pointer transition-all focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 ${className || ""}`}
-      style={{
-        backgroundColor: "#F1F4F9",
-        border: `1.5px solid ${context.open ? "#0EA5E9" : "#3B4D7A"}`,
-        color: "#151B30"
-      }}
+      className={`flex h-10 w-full cursor-pointer items-center justify-between rounded-xl border bg-[#151B30] px-3.5 py-2 text-sm text-white transition-colors focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 ${
+        context.open ? "border-[#0EA5E9]" : "border-[#3B4D7A]"
+      } ${className}`}
       {...props}
     >
       {children}
-      <span
-        style={{
-          marginLeft: 8, fontSize: 11, color: "#3B4D7A",
-          transform: context.open ? "rotate(180deg)" : "rotate(0deg)",
-          transition: "transform 0.2s"
-        }}
+      <svg
+        className={`ml-2 h-4 w-4 text-[#0EA5E9] transition-transform ${
+          context.open ? "rotate-180" : ""
+        }`}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
       >
-        ▼
-      </span>
+        <polyline points="6 9 12 15 18 9" />
+      </svg>
     </button>
   );
 }
 
 export function SelectValue({ placeholder }: { placeholder?: string }) {
   const context = React.useContext(SelectContext);
-  const displayValue = context.value && context.labels && context.labels[context.value] ? context.labels[context.value] : placeholder;
+  const displayValue =
+    context.value && context.labels && context.labels[context.value]
+      ? context.labels[context.value]
+      : placeholder;
+
   return (
-    <span style={{ color: displayValue === placeholder ? "#3B4D7A" : "#151B30" }}>
+    <span className={displayValue === placeholder ? "text-[#F1F4F9]/55" : "text-white"}>
       {displayValue}
     </span>
   );
 }
 
-export function SelectContent({ className, children, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+export function SelectContent({
+  className = "",
+  children,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
   const context = React.useContext(SelectContext);
   if (!context.open) return null;
 
   return (
     <div
-      className={`absolute z-50 min-w-[8rem] overflow-hidden rounded-xl shadow-lg w-full mt-1 ${className || ""}`}
-      style={{ backgroundColor: "#FFFFFF", border: "1.5px solid #3B4D7A" }}
+      className={`absolute z-50 mt-1.5 w-full min-w-[8rem] overflow-hidden rounded-xl border border-[#3B4D7A] bg-[#192038] p-1 shadow-xl ${className}`}
       {...props}
     >
-      <div className="p-1">{children}</div>
+      {children}
     </div>
   );
 }
 
-export function SelectItem({ className, value, children, ...props }: { value: string } & React.HTMLAttributes<HTMLDivElement>) {
+export function SelectItem({
+  className = "",
+  value,
+  children,
+  ...props
+}: { value: string } & React.HTMLAttributes<HTMLDivElement>) {
   const context = React.useContext(SelectContext);
   const selected = context.value === value;
   const registerLabel = context.registerLabel;
@@ -116,22 +147,14 @@ export function SelectItem({ className, value, children, ...props }: { value: st
   return (
     <div
       onClick={handleClick}
-      className={`relative flex w-full cursor-pointer select-none items-center rounded-lg py-2 pl-8 pr-3 text-sm outline-none transition-colors ${className || ""}`}
-      style={{
-        backgroundColor: selected ? "#F1F4F9" : "transparent",
-        color: selected ? "#151B30" : "#151B30",
-        fontWeight: selected ? 700 : 400
-      }}
-      onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.backgroundColor = "#F1F4F9"; }}
-      onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.backgroundColor = selected ? "#F1F4F9" : "transparent"; }}
+      className={`relative flex w-full cursor-pointer select-none items-center rounded-lg py-2 pr-3 pl-8 text-sm transition-colors hover:bg-[#151B30] ${
+        selected ? "bg-[#0EA5E9]/15 font-semibold text-[#0EA5E9]" : "text-[#F1F4F9]"
+      } ${className}`}
       {...props}
     >
       {selected && (
-        <span
-          className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center text-xs"
-          style={{ color: "#0EA5E9" }}
-        >
-          ✓
+        <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center text-[#0EA5E9]">
+          <IconCheck className="h-3.5 w-3.5" />
         </span>
       )}
       {children}

@@ -1,121 +1,123 @@
 "use client";
+
+import Link from "next/link";
 import { mockJobs } from "@/lib/mock-data/jobs";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
-import Link from "next/link";
-
-const statusColors: Record<string, { bg: string; text: string; label: string }> = {
-  submitted: { bg: "rgba(16,185,129,0.15)", text: "#10B981", label: "Dispatched via Portfolio" },
-  pending: { bg: "rgba(245,158,11,0.15)", text: "#F59E0B", label: "Pending Review" },
-  interview: { bg: "rgba(14,165,233,0.15)", text: "#0EA5E9", label: "Interview Scheduled" },
-  rejected: { bg: "rgba(59,77,122,0.3)", text: "#F1F4F9", label: "Not Selected" },
-};
+import {
+  IconArrowRight,
+  IconBriefcase,
+  IconBuilding,
+  IconCheck,
+  IconMapPin,
+  IconX,
+} from "@/components/ui/Icons";
 
 export default function JobApplicationsPage() {
-  const [appliedJobs] = useLocalStorage<string[]>("skillbridge_applied_jobs", []);
+  const [appliedJobs, setAppliedJobs] = useLocalStorage<string[]>("skillbridge_applied_jobs", []);
 
-  const liveApps = appliedJobs
-    .map((id) => mockJobs.find((j) => j.id === id))
-    .filter((j): j is (typeof mockJobs)[number] => Boolean(j))
-    .map((job) => ({
-      ...job,
-      status: "submitted",
-      appliedAt: "Just now",
-    }));
+  const appliedRoleDetails = mockJobs.filter((job) => appliedJobs.includes(job.id));
 
-  const baselineApps = mockJobs
-    .slice(0, 2)
-    .filter((job) => !appliedJobs.includes(job.id))
-    .map((job, i) => ({
-      ...job,
-      status: i === 0 ? "pending" : "interview",
-      appliedAt: i === 0 ? "3 days ago" : "1 week ago",
-    }));
-
-  const apps = [...liveApps, ...baselineApps];
+  function withdrawApplication(jobId: string) {
+    setAppliedJobs((prev) => prev.filter((id) => id !== jobId));
+  }
 
   return (
-    <div style={{ maxWidth: 1000, margin: "0 auto" }}>
-      <div style={{ marginBottom: 32 }}>
-        <h1 style={{ color: "#FFFFFF", fontSize: 32, fontWeight: 900, margin: "0 0 6px" }}>
-          My Job Applications
-        </h1>
-        <p style={{ color: "#F1F4F9", fontSize: 15, margin: 0, opacity: 0.8 }}>
-          Track your verified One-Click submissions, interview invitations, and active recruiter matches.
-        </p>
-      </div>
+    <div className="space-y-6">
+      <header className="luxury-box flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div>
+          <div className="inline-flex items-center gap-2 rounded-md border border-[#3B4D7A] bg-[#151B30] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#0EA5E9]">
+            <IconBriefcase className="h-3.5 w-3.5" />
+            Hiring Pipeline
+          </div>
+          <h1 className="mt-2.5 text-2xl font-bold text-white sm:text-3xl">Job Applications</h1>
+          <p className="mt-1 text-sm text-[#F1F4F9]/75">
+            Track submitted engineering roles accompanied by your verified skill credentials.
+          </p>
+        </div>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-        {apps.map((job) => {
-          const s = statusColors[job.status] || statusColors.pending;
-          return (
-            <div
-              key={job.id}
-              className="luxury-box"
-              style={{
-                padding: "24px 28px",
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                flexWrap: "wrap",
-                gap: 16,
-              }}
-            >
-              <div>
-                <h3 style={{ color: "#FFFFFF", fontSize: 20, fontWeight: 800, margin: "0 0 4px" }}>
-                  <Link href={`/jobs/${job.id}`} style={{ color: "inherit", textDecoration: "none" }}>
-                    {job.title}
-                  </Link>
-                </h3>
-                <p style={{ color: "#0EA5E9", fontSize: 14, fontWeight: 700, margin: "0 0 4px" }}>
-                  {job.company} • {job.location}
-                </p>
-                <p style={{ color: "#F1F4F9", fontSize: 12, margin: 0, opacity: 0.6 }}>
-                  Applied {job.appliedAt}
-                </p>
-              </div>
-
-              <span
-                className="nested-box"
-                style={{
-                  color: s.text,
-                  border: `1px solid ${s.text}`,
-                  padding: "6px 16px",
-                  borderRadius: 999,
-                  fontSize: 12,
-                  fontWeight: 800,
-                }}
-              >
-                {s.label}
-              </span>
-            </div>
-          );
-        })}
-
-        <div
-          className="luxury-box"
-          style={{
-            border: "1.5px dashed rgba(59, 77, 122, 0.6)",
-            padding: 28,
-            textAlign: "center",
-            marginTop: 12,
-          }}
+        <Link
+          href="/jobs"
+          className="btn-amber-cta inline-flex shrink-0 items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-semibold"
         >
-          <p style={{ color: "#F1F4F9", fontSize: 14, margin: "0 0 12px", opacity: 0.85 }}>
-            🚀 Want more verified employer matches? Keep your certificates and portfolio updated.
+          Browse Open Roles
+          <IconArrowRight className="h-3.5 w-3.5" />
+        </Link>
+      </header>
+
+      {appliedRoleDetails.length === 0 ? (
+        <section className="luxury-box p-12 text-center">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-[#3B4D7A] bg-[#151B30] text-[#0EA5E9]">
+            <IconBriefcase className="h-5 w-5" />
+          </div>
+          <h2 className="mt-4 text-lg font-semibold text-white">No submitted applications yet</h2>
+          <p className="mx-auto mt-2 max-w-md text-sm text-[#F1F4F9]/75">
+            Inspect active positions on the Job Marketplace and apply with one click to attach
+            your SkillBridge verification ID.
           </p>
           <Link
             href="/jobs"
-            style={{
-              color: "#0EA5E9",
-              fontWeight: 800,
-              fontSize: 14,
-              textDecoration: "none",
-            }}
+            className="btn-cyan-outline mt-6 inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-semibold"
           >
-            Explore Open Tech Jobs →
+            Explore Verified Positions
+            <IconArrowRight className="h-3.5 w-3.5" />
           </Link>
+        </section>
+      ) : (
+        <div className="space-y-4">
+          {appliedRoleDetails.map((job) => (
+            <article
+              key={job.id}
+              className="luxury-box flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center"
+            >
+              <div>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-[#0EA5E9] px-2.5 py-0.5 text-xs font-semibold text-[#151B30]">
+                    <IconCheck className="h-3.5 w-3.5" />
+                    Submitted
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-xs text-[#F1F4F9]/75">
+                    <IconBuilding className="h-3.5 w-3.5 text-[#0EA5E9]" />
+                    {job.company}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-xs text-[#F1F4F9]/65">
+                    <IconMapPin className="h-3.5 w-3.5" />
+                    {job.location}
+                  </span>
+                </div>
+
+                <h2 className="mt-2 text-lg font-semibold text-white">{job.title}</h2>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {job.requiredSkills.map((s) => (
+                    <span
+                      key={s}
+                      className="rounded border border-[#3B4D7A] bg-[#151B30] px-2 py-0.5 text-[11px] text-[#F1F4F9]/80"
+                    >
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex shrink-0 items-center gap-2.5">
+                <Link
+                  href={`/jobs/${job.id}`}
+                  className="btn-cyan-outline rounded-lg px-3.5 py-2 text-xs font-semibold"
+                >
+                  Inspect Role
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => withdrawApplication(job.id)}
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#3B4D7A] bg-[#151B30] px-3 py-2 text-xs font-medium text-[#F1F4F9]/75 transition-colors hover:border-[#F59E0B] hover:text-[#F59E0B]"
+                >
+                  <IconX className="h-3.5 w-3.5" />
+                  Withdraw
+                </button>
+              </div>
+            </article>
+          ))}
         </div>
-      </div>
+      )}
     </div>
   );
 }

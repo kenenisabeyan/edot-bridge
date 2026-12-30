@@ -46,11 +46,14 @@ export function Tabs({
   );
 }
 
-export function TabsList({ className = "", children, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+export function TabsList({
+  className = "",
+  children,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={`inline-flex h-11 items-center justify-center rounded-xl p-1 ${className}`}
-      style={{ backgroundColor: "#FFFFFF", border: "1.5px solid #3B4D7A" }}
+      className={`inline-flex h-11 items-center justify-center rounded-xl border border-[#3B4D7A] bg-[#151B30] p-1 ${className}`}
       {...props}
     >
       {children}
@@ -62,7 +65,12 @@ export interface TabsTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonE
   value: string;
 }
 
-export function TabsTrigger({ value, className = "", children, style, ...props }: TabsTriggerProps) {
+export function TabsTrigger({
+  value,
+  className = "",
+  children,
+  ...props
+}: TabsTriggerProps) {
   const context = React.useContext(TabsContext);
   const isActive = context?.value === value;
 
@@ -70,14 +78,11 @@ export function TabsTrigger({ value, className = "", children, style, ...props }
     <button
       type="button"
       onClick={() => context?.onValueChange(value)}
-      className={`inline-flex items-center justify-center whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold transition-all focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 ${className}`}
-      style={{
-        backgroundColor: isActive ? "#151B30" : "transparent",
-        color: isActive ? "#FFFFFF" : "#3B4D7A",
-        border: "none",
-        cursor: "pointer",
-        ...style
-      }}
+      className={`inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 ${
+        isActive
+          ? "bg-[#0EA5E9] text-[#151B30]"
+          : "text-[#F1F4F9]/75 hover:text-white"
+      } ${className}`}
       {...props}
     >
       {children}
@@ -89,15 +94,17 @@ export interface TabsContentProps extends React.HTMLAttributes<HTMLDivElement> {
   value: string;
 }
 
-export function TabsContent({ value, className = "", children, ...props }: TabsContentProps) {
+export function TabsContent({
+  value,
+  className = "",
+  children,
+  ...props
+}: TabsContentProps) {
   const context = React.useContext(TabsContext);
   if (context?.value !== value) return null;
 
   return (
-    <div
-      className={`focus-visible:outline-none ${className}`}
-      {...props}
-    >
+    <div className={`focus-visible:outline-none ${className}`} {...props}>
       {children}
     </div>
   );

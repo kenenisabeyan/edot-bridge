@@ -1,54 +1,72 @@
 import { ContactForm } from "@/components/contact/ContactForm";
+import { IconBuilding, IconGlobe, IconMessageSquare } from "@/components/ui/Icons";
+
+const CHANNELS = [
+  {
+    icon: IconMessageSquare,
+    label: "Engineering & Support Email",
+    value: "hello@skillbridge.dev",
+    href: "mailto:hello@skillbridge.dev",
+  },
+  {
+    icon: IconBuilding,
+    label: "Employer Partnerships",
+    value: "Addis Ababa Innovation Corridor",
+    href: "/employer/dashboard",
+  },
+  {
+    icon: IconGlobe,
+    label: "Localization & Open API",
+    value: "Inspect Platform Endpoints",
+    href: "/api-docs",
+  },
+];
 
 export default function ContactPage() {
   return (
-    <div className="bg-[#151B30] min-h-screen text-[#F1F4F9]">
-      {/* Header */}
-      <section className="bg-[#192038] py-20 px-4 text-center border-b border-[#3B4D7A]/40">
-        <div className="container mx-auto max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold bg-[#151B30] border border-[#3B4D7A] text-[#0EA5E9] mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#0EA5E9]" />
-            Direct Support & Partnerships
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="space-y-6 lg:col-span-5">
+          <div className="luxury-box p-7 sm:p-8">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-md border border-[#3B4D7A] bg-[#151B30] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0EA5E9]">
+              <IconMessageSquare className="h-3.5 w-3.5" />
+              Contact SkillBridge
+            </div>
+            <h1 className="text-3xl font-bold tracking-tight text-white">
+              Partner With Our Engineering Team
+            </h1>
+            <p className="mt-3 text-sm leading-relaxed text-[#F1F4F9]/80">
+              Reach out for cohort onboarding, employer certificate verification integrations, or
+              curriculum feedback.
+            </p>
           </div>
-          <h1 className="text-4xl font-extrabold text-white mb-3">Get in Touch</h1>
-          <p className="text-[#F1F4F9]/80 font-medium text-lg">
-            We&apos;d love to hear from you. Reach out for enterprise partnerships, university cohorts, or learner support.
-          </p>
+
+          <div className="space-y-3">
+            {CHANNELS.map((ch) => {
+              const Icon = ch.icon;
+              return (
+                <a
+                  key={ch.label}
+                  href={ch.href}
+                  className="luxury-box flex items-center gap-4 p-5 transition-colors hover:border-[#0EA5E9]"
+                >
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#3B4D7A] bg-[#151B30] text-[#0EA5E9]">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <div className="text-xs text-[#F1F4F9]/65">{ch.label}</div>
+                    <div className="text-sm font-semibold text-white">{ch.value}</div>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
         </div>
-      </section>
 
-      <section className="py-16 px-4 bg-[#151B30]">
-        <div className="container mx-auto max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Contact info */}
-          <div className="space-y-4">
-            {[
-              { icon: "📧", label: "Direct Email", value: "hello@skillbridge.com", href: "mailto:hello@skillbridge.com" },
-              { icon: "🌍", label: "Headquarters", value: "Addis Ababa, Ethiopia", href: null },
-              { icon: "🐦", label: "Official X", value: "@SkillBridgeHQ", href: "https://x.com" },
-              { icon: "💼", label: "LinkedIn", value: "SkillBridge Platform", href: "https://linkedin.com" },
-            ].map((item) => (
-              <div key={item.label} className="luxury-box p-5 flex items-start gap-4">
-                <div className="w-11 h-11 rounded-xl bg-[#151B30] border border-[#3B4D7A] flex items-center justify-center text-xl shrink-0 shadow-inner">
-                  {item.icon}
-                </div>
-                <div>
-                  <p className="text-xs font-black text-[#0EA5E9] uppercase tracking-wider mb-0.5">{item.label}</p>
-                  {item.href ? (
-                    <a href={item.href} className="font-bold text-white hover:text-[#0EA5E9] transition-colors">
-                      {item.value}
-                    </a>
-                  ) : (
-                    <p className="font-bold text-white">{item.value}</p>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Interactive Contact form */}
+        <div className="lg:col-span-7">
           <ContactForm />
         </div>
-      </section>
+      </div>
     </div>
   );
 }

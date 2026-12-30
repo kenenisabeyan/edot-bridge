@@ -1,8 +1,15 @@
 "use client";
-import { useAuth } from "@/lib/use-auth";
+
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import {
+  IconArrowRight,
+  IconCheck,
+  IconCode,
+  IconFileText,
+  IconShieldCheck,
+} from "@/components/ui/Icons";
 
 interface PortfolioDraft {
   bio: string;
@@ -10,155 +17,158 @@ interface PortfolioDraft {
   projects: string;
 }
 
-const DEFAULT_BIO = "I'm a passionate learner building my career.";
-const DEFAULT_SKILLS = "React, Next.js, TypeScript";
-const DEFAULT_PROJECTS =
-  "E-commerce App — Full-stack React + Node.js project\nAI Chatbot — LLM-powered customer support tool";
+const DEFAULT_PORTFOLIO: PortfolioDraft = {
+  bio: "Full-stack TypeScript & React engineer building multilingual web tools across Addis Ababa and remote engineering teams.",
+  skills: "TypeScript, React 19, Next.js 16, Tailwind CSS, Node.js, PostgreSQL, Prisma",
+  projects:
+    "SkillBridge Multilingual Module Localization — Built interactive Amharic and Afaan Oromo glossary preservation pipeline.",
+};
 
 export default function MyPortfolioPage() {
-  const { user } = useAuth();
-  const [savedDraft, setSavedDraft] = useLocalStorage<PortfolioDraft>(
+  const [draft, setDraft] = useLocalStorage<PortfolioDraft>(
     "skillbridge_portfolio_draft",
-    {
-      bio: user?.bio || DEFAULT_BIO,
-      skills: user?.skills?.join(", ") || DEFAULT_SKILLS,
-      projects: DEFAULT_PROJECTS,
-    }
+    DEFAULT_PORTFOLIO
   );
-  const [bio, setBio] = useState(savedDraft.bio);
-  const [skills, setSkills] = useState(savedDraft.skills);
-  const [projects, setProjects] = useState(savedDraft.projects);
-  const [savedNotice, setSavedNotice] = useState(false);
+  const [savedToast, setSavedToast] = useState(false);
 
-  const portfolioUrl = `/portfolio/${user?.name?.toLowerCase().replace(/\s/g, "") || "kenenisabeyan"}`;
+  const skillChips = draft.skills
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
 
-  const handleSave = () => {
-    setSavedDraft({ bio, skills, projects });
-    setSavedNotice(true);
-    setTimeout(() => setSavedNotice(false), 3000);
-  };
+  function handleSave(e: React.FormEvent) {
+    e.preventDefault();
+    setDraft(draft);
+    setSavedToast(true);
+    setTimeout(() => setSavedToast(false), 2000);
+  }
 
   return (
-    <div className="max-w-6xl mx-auto">
-      <div className="mb-8">
-        <h1 className="text-3xl font-extrabold text-white mb-1">My Portfolio</h1>
-        <p className="text-[#F1F4F9]/70 font-medium">
-          Build and customize your shareable public profile for employers.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* Edit Form */}
-        <div className="luxury-box p-7">
-          <h2 className="text-xl font-black text-white mb-5">Edit Portfolio Details</h2>
-          <div className="space-y-5">
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#F1F4F9]/80 mb-2">
-                Bio & Professional Intro
-              </label>
-              <textarea
-                value={bio}
-                onChange={(e) => setBio(e.target.value)}
-                rows={3}
-                className="nested-box w-full px-4 py-3 text-[#F1F4F9] text-sm font-medium resize-none focus:outline-none focus:border-[#0EA5E9] transition-all"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#F1F4F9]/80 mb-2">
-                Skills (comma-separated)
-              </label>
-              <input
-                type="text"
-                value={skills}
-                onChange={(e) => setSkills(e.target.value)}
-                className="nested-box w-full px-4 py-3 text-[#F1F4F9] text-sm font-medium focus:outline-none focus:border-[#0EA5E9] transition-all"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#F1F4F9]/80 mb-2">
-                Key Projects & Repositories
-              </label>
-              <textarea
-                value={projects}
-                onChange={(e) => setProjects(e.target.value)}
-                rows={4}
-                className="nested-box w-full px-4 py-3 text-[#F1F4F9] text-sm font-medium resize-none focus:outline-none focus:border-[#0EA5E9] transition-all"
-              />
-            </div>
-            <Button
-              type="button"
-              onClick={handleSave}
-              className="btn-amber-cta rounded-xl font-black shadow-md w-full py-3.5 text-xs"
-            >
-              {savedNotice ? "✓ Changes Saved to Profile" : "Save Changes to Public Profile"}
-            </Button>
-            <p className="text-xs text-[#F1F4F9]/75 font-medium">
-              Your public portfolio URL:{" "}
-              <a
-                href={portfolioUrl}
-                target="_blank"
-                className="font-bold text-[#0EA5E9] hover:underline"
-                rel="noreferrer"
-              >
-                {portfolioUrl}
-              </a>
-            </p>
-          </div>
-        </div>
-
-        {/* Live Preview */}
+    <div className="space-y-6">
+      <header className="luxury-box flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div>
-          <h2 className="text-xl font-black text-white mb-5">Live Public Preview</h2>
-          <div className="luxury-box overflow-hidden shadow-2xl">
-            <div className="p-6 border-b border-[#3B4D7A]/40 bg-gradient-to-r from-[rgba(25,32,56,0.9)] to-[rgba(21,27,48,0.95)]">
-              <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-2xl bg-[#0EA5E9] flex items-center justify-center text-[#151B30] text-2xl font-black shadow-[0_0_16px_rgba(14,165,233,0.4)]">
-                  {user?.name?.charAt(0) || "U"}
-                </div>
-                <div>
-                  <h3 className="text-lg font-extrabold text-white">{user?.name || "Your Name"}</h3>
-                  <p className="text-xs text-[#0EA5E9] font-bold">{user?.email || "your@email.com"}</p>
-                </div>
-              </div>
-              <p className="mt-4 text-sm text-[#F1F4F9]/90 font-medium leading-relaxed">{bio}</p>
-            </div>
+          <div className="inline-flex items-center gap-2 rounded-md border border-[#3B4D7A] bg-[#151B30] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#0EA5E9]">
+            <IconCode className="h-3.5 w-3.5" />
+            Public Showcase Editor
+          </div>
+          <h1 className="mt-2.5 text-2xl font-bold text-white sm:text-3xl">My Developer Portfolio</h1>
+          <p className="mt-1 text-sm text-[#F1F4F9]/75">
+            Maintain your engineering bio, validated stack tags, and highlighted production work.
+          </p>
+        </div>
 
-            <div className="p-6 border-b border-[#3B4D7A]/40">
-              <p className="text-xs font-black text-[#0EA5E9] uppercase tracking-wider mb-3">
-                Verified Skills
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {skills
-                  .split(",")
-                  .map((s: string) => s.trim())
-                  .filter(Boolean)
-                  .map((skill: string) => (
-                    <span
-                      key={skill}
-                      className="nested-box px-3 py-1.5 rounded-full text-xs font-bold text-[#F1F4F9] border-[#3B4D7A]/60"
-                    >
-                      <span className="text-[#0EA5E9] mr-1">✓</span> {skill}
-                    </span>
-                  ))}
-              </div>
-            </div>
+        <div className="flex flex-wrap gap-2.5">
+          <Link
+            href="/resume-builder"
+            className="btn-cyan-outline inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold"
+          >
+            <IconFileText className="h-3.5 w-3.5" />
+            Open Resume Builder
+          </Link>
+          <Link
+            href="/portfolio/abebe-dev"
+            className="btn-amber-cta inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold"
+          >
+            Preview Public Profile
+            <IconArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+      </header>
 
-            <div className="p-6">
-              <p className="text-xs font-black text-[#F59E0B] uppercase tracking-wider mb-3">
-                Featured Projects
-              </p>
-              {projects
-                .split("\n")
-                .filter(Boolean)
-                .map((proj: string, i: number) => (
-                  <div key={i} className="nested-box p-3 rounded-xl flex items-start gap-2.5 mb-2.5">
-                    <span className="text-[#0EA5E9] font-black mt-0.5">▸</span>
-                    <span className="text-xs text-[#F1F4F9] font-medium leading-relaxed">{proj}</span>
-                  </div>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <form onSubmit={handleSave} className="luxury-box space-y-5 p-6 lg:col-span-7">
+          <div>
+            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#F1F4F9]/70">
+              Engineering Bio
+            </label>
+            <textarea
+              rows={3}
+              value={draft.bio}
+              onChange={(e) => setDraft({ ...draft, bio: e.target.value })}
+              className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] p-3.5 text-sm leading-relaxed text-white focus:border-[#0EA5E9] focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#F1F4F9]/70">
+              Core Technologies (Comma Separated)
+            </label>
+            <input
+              type="text"
+              value={draft.skills}
+              onChange={(e) => setDraft({ ...draft, skills: e.target.value })}
+              className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] px-4 py-3 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#F1F4F9]/70">
+              Featured Production Projects
+            </label>
+            <textarea
+              rows={4}
+              value={draft.projects}
+              onChange={(e) => setDraft({ ...draft, projects: e.target.value })}
+              className="w-full rounded-xl border border-[#3B4D7A] bg-[#151B30] p-3.5 text-sm leading-relaxed text-white focus:border-[#0EA5E9] focus:outline-none"
+            />
+          </div>
+
+          <div className="flex items-center justify-between pt-2">
+            {savedToast ? (
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0EA5E9]">
+                <IconCheck className="h-4 w-4" />
+                Saved to workspace storage
+              </span>
+            ) : (
+              <span className="text-xs text-[#F1F4F9]/55">Changes sync automatically</span>
+            )}
+
+            <button
+              type="submit"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#0EA5E9] px-5 py-2.5 text-xs font-semibold text-[#151B30] hover:bg-[#38BDF8]"
+            >
+              <IconCheck className="h-4 w-4" />
+              Save Snapshot
+            </button>
+          </div>
+        </form>
+
+        {/* Live Candidate Dossier Preview */}
+        <aside className="luxury-box p-6 lg:col-span-5">
+          <div className="flex items-center justify-between border-b border-[#3B4D7A]/60 pb-3.5">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#0EA5E9]">
+              Recruiter Preview Card
+            </span>
+            <IconShieldCheck className="h-4 w-4 text-[#0EA5E9]" />
+          </div>
+
+          <div className="mt-5 space-y-5">
+            <p className="text-sm leading-relaxed text-[#F1F4F9]/85">{draft.bio}</p>
+
+            <div>
+              <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#F1F4F9]/60">
+                Stack Matrix
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {skillChips.map((chip) => (
+                  <span
+                    key={chip}
+                    className="rounded-md border border-[#3B4D7A] bg-[#151B30] px-2.5 py-1 text-xs font-medium text-white"
+                  >
+                    {chip}
+                  </span>
                 ))}
+              </div>
+            </div>
+
+            <div className="nested-box p-4">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#F59E0B]">
+                Highlighted Work
+              </div>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#F1F4F9]/85">{draft.projects}</p>
             </div>
           </div>
-        </div>
+        </aside>
       </div>
     </div>
   );

@@ -1,266 +1,218 @@
 "use client";
-import { useAuth } from "@/lib/use-auth";
+
+import Link from "next/link";
 import { mockCourses } from "@/lib/mock-data/courses";
+import { mockJobs } from "@/lib/mock-data/jobs";
 import { mockCertificates, type Certificate } from "@/lib/mock-data/certificates";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
-import Link from "next/link";
+import {
+  IconArrowRight,
+  IconAward,
+  IconBookOpen,
+  IconBriefcase,
+  IconCheck,
+  IconShieldCheck,
+  IconTrendingUp,
+} from "@/components/ui/Icons";
 
-const statCards = [
-  {
-    icon: "📚",
-    label: "Enrolled Courses",
-    getValue: (courses: typeof mockCourses) => courses.length,
-    sub: "In active progress",
-    href: "/my-courses",
-    cta: "Continue Learning →",
-    color: "#0EA5E9",
-  },
-  {
-    icon: "🏆",
-    label: "Certificates Earned",
-    value: 1,
-    sub: "React Specialist Pro",
-    href: "/my-certificates",
-    cta: "View Credentials →",
-    color: "#F59E0B",
-  },
-  {
-    icon: "💼",
-    label: "Job Matches",
-    value: 3,
-    sub: "Direct recruiter pipeline",
-    href: "/jobs",
-    cta: "Explore Jobs →",
-    color: "#0EA5E9",
-  },
-  {
-    icon: "🎯",
-    label: "Assessments Passed",
-    value: 2,
-    sub: "Skill verified on profile",
-    href: "/assessments",
-    cta: "Take More Tests →",
-    color: "#F59E0B",
-  },
-];
-
-const activity = [
-  { text: 'Completed lesson "Introduction to React"', time: "2 days ago", icon: "✅" },
-  { text: "Passed React Fundamentals assessment (85%)", time: "5 days ago", icon: "🏆" },
-  { text: "Applied to Frontend Engineer at TechCorp Ethiopia", time: "1 week ago", icon: "📨" },
-  { text: 'Started course "Python for Data Science"', time: "2 weeks ago", icon: "📚" },
-];
-
-const recommended = [
-  { title: "Advanced React Patterns & Performance", level: "Intermediate", href: "/courses" },
-  { title: "Next.js 16 Fullstack & Server Actions", level: "Advanced", href: "/courses" },
-  { title: "System Design for Modern Web Apps", level: "Intermediate", href: "/courses" },
-];
-
-export default function DashboardPage() {
-  const { user } = useAuth();
+export default function DashboardOverviewPage() {
+  const [completedLessons] = useLocalStorage<string[]>("skillbridge_completed_lessons", []);
   const [earnedCerts] = useLocalStorage<Certificate[]>("skillbridge_earned_certificates", []);
   const [appliedJobs] = useLocalStorage<string[]>("skillbridge_applied_jobs", []);
-  const [completedLessons] = useLocalStorage<string[]>("skillbridge_completed_lessons", []);
-  const firstName = user?.name?.split(" ")[0] ?? "there";
 
-  const totalCerts = new Set([
-    ...mockCertificates.map((c) => c.verificationId),
-    ...earnedCerts.map((c) => c.verificationId),
-  ]).size;
+  const totalLessons = mockCourses.reduce((sum, c) => sum + c.lessons.length, 0);
+  const completedCount = completedLessons.length;
+  const overallProgress =
+    totalLessons > 0 ? Math.min(100, Math.round((completedCount / totalLessons) * 100)) : 0;
 
-  const liveStatCards = statCards.map((s) => {
-    if (s.label === "Certificates Earned") return { ...s, value: totalCerts };
-    if (s.label === "Job Matches") return { ...s, value: Math.max(3, 2 + appliedJobs.length) };
-    if (s.label === "Assessments Passed") return { ...s, value: 2 + earnedCerts.length };
-    return s;
-  });
+  const totalCerts = earnedCerts.length > 0 ? earnedCerts.length : mockCertificates.length;
+  const activeCertList = earnedCerts.length > 0 ? earnedCerts : mockCertificates;
 
   return (
-    <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", flexDirection: "column", gap: 32 }}>
-      {/* Header */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 16 }}>
-        <div>
-          <h1 style={{ color: "#FFFFFF", fontSize: 32, fontWeight: 900, margin: "0 0 6px" }}>
-            Welcome back, <span style={{ color: "#0EA5E9" }}>{firstName}</span> 👋
-          </h1>
-          <p style={{ color: "#F1F4F9", fontSize: 15, margin: 0, opacity: 0.8 }}>
-            Track your verified learning progress, weekly streaks, and career milestones.
-          </p>
-        </div>
-        <Link
-          href="/career-coach"
-          style={{
-            backgroundColor: "#F59E0B",
-            color: "#151B30",
-            borderRadius: 12,
-            padding: "10px 20px",
-            fontSize: 13,
-            fontWeight: 800,
-            textDecoration: "none",
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 8,
-            boxShadow: "0 2px 10px rgba(245,158,11,0.3)"
-          }}
-        >
-          🤖 Open AI Career Coach
-        </Link>
-      </div>
+    <div className="space-y-6">
+      {/* Executive Workspace Header */}
+      <section className="luxury-box p-6 sm:p-8">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-md border border-[#3B4D7A] bg-[#151B30] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#0EA5E9]">
+              <IconTrendingUp className="h-3.5 w-3.5" />
+              Workspace Telemetry
+            </div>
+            <h1 className="mt-2.5 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Candidate Command Center
+            </h1>
+            <p className="mt-1.5 text-sm text-[#F1F4F9]/75">
+              Monitor lesson progress, public skill verification hashes, and submitted hiring roles.
+            </p>
+          </div>
 
-      {/* Stat Cards */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
-        {liveStatCards.map((s) => (
-          <div
-            key={s.label}
-            className="luxury-box"
-            style={{
-              padding: 22,
-            }}
+          <Link
+            href="/courses/1/learn/l1"
+            className="btn-amber-cta inline-flex shrink-0 items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
           >
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-              <span style={{ fontSize: 24 }}>{s.icon}</span>
-              <span
-                className="nested-box"
-                style={{
-                  fontSize: 10,
-                  fontWeight: 800,
-                  padding: "3px 8px",
-                  color: s.color,
-                  border: `1px solid ${s.color}`,
-                  textTransform: "uppercase"
-                }}
-              >
-                {s.label}
-              </span>
+            Resume Learning
+            <IconArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        {/* 4-Metric Hairline Strip */}
+        <div className="mt-6 grid grid-cols-2 divide-y divide-[#3B4D7A]/60 rounded-xl border border-[#3B4D7A]/70 bg-[#151B30] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+          <div className="p-4">
+            <div className="text-xs text-[#F1F4F9]/65">Curriculum Completion</div>
+            <div className="mt-1 text-2xl font-bold tabular-nums text-white">
+              {overallProgress}%
             </div>
-            <div style={{ fontSize: 32, fontWeight: 900, color: "#FFFFFF", marginBottom: 2 }}>
-              {"getValue" in s && s.getValue ? s.getValue(mockCourses) : s.value}
+          </div>
+          <div className="p-4">
+            <div className="text-xs text-[#F1F4F9]/65">Modules Finished</div>
+            <div className="mt-1 text-2xl font-bold tabular-nums text-[#0EA5E9]">
+              {completedCount}/{totalLessons}
             </div>
-            <div style={{ fontSize: 12, color: "#F1F4F9", opacity: 0.75, marginBottom: 14 }}>{s.sub}</div>
-            <Link href={s.href} style={{ fontSize: 12, fontWeight: 800, color: s.color, textDecoration: "none" }}>
-              {s.cta}
+          </div>
+          <div className="p-4">
+            <div className="text-xs text-[#F1F4F9]/65">Verified Credentials</div>
+            <div className="mt-1 text-2xl font-bold tabular-nums text-[#F59E0B]">
+              {totalCerts}
+            </div>
+          </div>
+          <div className="p-4">
+            <div className="text-xs text-[#F1F4F9]/65">Submitted Roles</div>
+            <div className="mt-1 text-2xl font-bold tabular-nums text-white">
+              {appliedJobs.length}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Dual Operational Panels */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        {/* Track Progress List */}
+        <section className="luxury-box p-6 lg:col-span-7">
+          <div className="flex items-center justify-between border-b border-[#3B4D7A]/60 pb-3.5">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-white">
+              <IconBookOpen className="h-4 w-4 text-[#0EA5E9]" />
+              Active Curriculum Tracks
+            </h2>
+            <Link href="/my-courses" className="text-xs font-semibold text-[#0EA5E9] hover:text-white">
+              View All
             </Link>
           </div>
-        ))}
-      </div>
 
-      {/* Learning Progress */}
-      <div
-        className="luxury-box"
-        style={{
-          padding: "30px 28px",
-        }}
-      >
-        <h2 style={{ color: "#FFFFFF", fontSize: 20, fontWeight: 900, margin: "0 0 20px" }}>
-          Active Course Progress
-        </h2>
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          {mockCourses.slice(0, 3).map((c, i) => {
-            const total = c.lessons?.length || 1;
-            const completedCount = (c.lessons || []).filter((l) =>
-              completedLessons.includes(`${c.id}:${l.id}`)
-            ).length;
-            const pct = completedCount > 0 ? Math.round((completedCount / total) * 100) : (i + 1) * 33;
-            return (
-              <div key={c.id}>
-                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14, marginBottom: 8 }}>
-                  <span style={{ color: "#FFFFFF", fontWeight: 700 }}>{c.title}</span>
-                  <span style={{ color: pct > 60 ? "#0EA5E9" : "#F59E0B", fontWeight: 800 }}>{pct}%</span>
-                </div>
-                <div style={{ height: 8, borderRadius: 999, backgroundColor: "rgba(0,0,0,0.5)", overflow: "hidden", border: "1px solid rgba(59,77,122,0.4)" }}>
-                  <div
-                    style={{
-                      height: "100%",
-                      width: `${pct}%`,
-                      backgroundColor: pct > 60 ? "#0EA5E9" : "#F59E0B",
-                      borderRadius: 999,
-                      boxShadow: pct > 60 ? "0 0 10px rgba(14,165,233,0.7)" : "0 0 10px rgba(245,158,11,0.7)"
-                    }}
-                  />
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
+          <div className="mt-4 space-y-3">
+            {mockCourses.map((course) => {
+              const doneCount = course.lessons.filter((l) =>
+                completedLessons.includes(`${course.id}:${l.id}`)
+              ).length;
+              const pct = Math.round((doneCount / course.lessons.length) * 100);
+              const nextLesson =
+                course.lessons.find(
+                  (l) => !completedLessons.includes(`${course.id}:${l.id}`)
+                ) || course.lessons[0];
 
-      {/* Split: Recent Activity & Recommended */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 24 }}>
-        {/* Recent Activity */}
-        <div
-          className="luxury-box"
-          style={{
-            padding: "28px 26px",
-          }}
-        >
-          <h2 style={{ color: "#FFFFFF", fontSize: 18, fontWeight: 800, margin: "0 0 20px" }}>
-            Recent Activity
-          </h2>
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            {activity.map((a, i) => (
-              <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
-                <span style={{ fontSize: 18 }}>{a.icon}</span>
-                <div>
-                  <p style={{ color: "#FFFFFF", fontSize: 14, fontWeight: 700, margin: "0 0 2px" }}>{a.text}</p>
-                  <p style={{ color: "#F1F4F9", fontSize: 12, margin: 0, opacity: 0.6 }}>{a.time}</p>
+              return (
+                <div key={course.id} className="nested-box p-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <div className="text-sm font-semibold text-white">{course.title}</div>
+                      <div className="mt-0.5 text-xs tabular-nums text-[#F1F4F9]/65">
+                        {doneCount} of {course.lessons.length} modules complete
+                      </div>
+                    </div>
+                    <Link
+                      href={`/courses/${course.id}/learn/${nextLesson.id}`}
+                      className="btn-cyan-outline shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold"
+                    >
+                      {pct === 100 ? "Review" : "Open"}
+                    </Link>
+                  </div>
+                  <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#192038]">
+                    <div
+                      className="h-full rounded-full bg-[#0EA5E9]"
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
-        </div>
+        </section>
 
-        {/* Recommended Courses */}
-        <div
-          className="luxury-box"
-          style={{
-            padding: "28px 26px",
-          }}
-        >
-          <h2 style={{ color: "#FFFFFF", fontSize: 18, fontWeight: 800, margin: "0 0 20px" }}>
-            Recommended Next Steps
-          </h2>
-          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            {recommended.map((r, i) => (
+        {/* Verified Ledger & Priority Jobs */}
+        <div className="space-y-6 lg:col-span-5">
+          <section className="luxury-box p-6">
+            <div className="flex items-center justify-between border-b border-[#3B4D7A]/60 pb-3.5">
+              <h2 className="flex items-center gap-2 text-base font-semibold text-white">
+                <IconAward className="h-4 w-4 text-[#F59E0B]" />
+                Latest Verification IDs
+              </h2>
               <Link
-                key={i}
-                href={r.href}
-                className="nested-box"
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 14,
-                  padding: "12px 16px",
-                  borderRadius: 14,
-                  textDecoration: "none",
-                  border: "1px solid rgba(59,77,122,0.4)"
-                }}
+                href="/my-certificates"
+                className="text-xs font-semibold text-[#0EA5E9] hover:text-white"
               >
-                <div
-                  style={{
-                    width: 32,
-                    height: 32,
-                    borderRadius: 8,
-                    backgroundColor: "#0EA5E9",
-                    color: "#151B30",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontWeight: 900,
-                    fontSize: 13,
-                    flexShrink: 0
-                  }}
-                >
-                  {i + 1}
-                </div>
-                <div style={{ flex: 1 }}>
-                  <div style={{ color: "#FFFFFF", fontWeight: 700, fontSize: 13 }}>{r.title}</div>
-                  <span style={{ color: "#0EA5E9", fontSize: 11, fontWeight: 700 }}>{r.level}</span>
-                </div>
-                <span style={{ color: "#F59E0B", fontWeight: 800 }}>→</span>
+                All Badges
               </Link>
-            ))}
-          </div>
+            </div>
+
+            <div className="mt-4 space-y-3">
+              {activeCertList.slice(0, 2).map((cert) => (
+                <div key={cert.verificationId} className="nested-box flex items-center justify-between p-3.5">
+                  <div>
+                    <div className="text-sm font-semibold text-white">{cert.skillName}</div>
+                    <div className="mt-0.5 font-mono text-xs text-[#0EA5E9]">
+                      {cert.verificationId}
+                    </div>
+                  </div>
+                  <Link
+                    href={`/verify/${cert.verificationId}`}
+                    className="inline-flex items-center gap-1 rounded-md border border-[#3B4D7A] bg-[#151B30] px-2.5 py-1 text-xs font-semibold text-white hover:border-[#0EA5E9]"
+                  >
+                    <IconShieldCheck className="h-3.5 w-3.5 text-[#0EA5E9]" />
+                    Verify
+                  </Link>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="luxury-box p-6">
+            <div className="flex items-center justify-between border-b border-[#3B4D7A]/60 pb-3.5">
+              <h2 className="flex items-center gap-2 text-base font-semibold text-white">
+                <IconBriefcase className="h-4 w-4 text-[#0EA5E9]" />
+                Recommended Openings
+              </h2>
+              <Link href="/jobs" className="text-xs font-semibold text-[#0EA5E9] hover:text-white">
+                Browse All
+              </Link>
+            </div>
+
+            <div className="mt-4 space-y-3">
+              {mockJobs.slice(0, 2).map((job) => {
+                const applied = appliedJobs.includes(job.id);
+                return (
+                  <Link
+                    key={job.id}
+                    href={`/jobs/${job.id}`}
+                    className="nested-box flex items-center justify-between p-3.5 transition-colors hover:border-[#0EA5E9]"
+                  >
+                    <div>
+                      <div className="text-sm font-semibold text-white">{job.title}</div>
+                      <div className="text-xs text-[#F1F4F9]/65">
+                        {job.company} · {job.location}
+                      </div>
+                    </div>
+                    {applied ? (
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0EA5E9]">
+                        <IconCheck className="h-3.5 w-3.5" />
+                        Applied
+                      </span>
+                    ) : (
+                      <IconArrowRight className="h-4 w-4 text-[#F1F4F9]/60" />
+                    )}
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
         </div>
       </div>
     </div>

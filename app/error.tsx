@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
+import { IconArrowRight } from "@/components/ui/Icons";
 
 export default function GlobalError({
   error,
@@ -15,30 +16,32 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <div className="min-h-[80vh] bg-[#151B30] text-[#F1F4F9] flex items-center justify-center px-4 py-20 relative overflow-hidden">
-      <div className="luxury-box-amber max-w-lg w-full p-10 text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#151B30] border border-[#F59E0B]/40 text-[#F59E0B] text-xs font-black uppercase tracking-wider mb-5">
-          <span>Runtime Recovery Active</span>
-        </div>
+    <div className="mx-auto flex min-h-[75vh] max-w-xl items-center justify-center px-4 py-16">
+      <div className="luxury-box w-full border-[#F59E0B]/50 p-8 text-center sm:p-10">
+        <span className="inline-flex items-center rounded-md border border-[#F59E0B]/40 bg-[#151B30] px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[#F59E0B]">
+          Runtime Recovery Boundary
+        </span>
 
-        <h1 className="text-3xl font-black text-white tracking-tight mb-3">
-          Something Hit a Snag
+        <h1 className="mt-4 text-3xl font-bold tracking-tight text-white">
+          View Exception Isolated
         </h1>
-        <p className="text-sm text-[#F1F4F9]/80 leading-relaxed mb-8">
-          An unexpected view exception occurred, and our boundary isolated it safely. Try reloading this module or return to the homepage.
+        <p className="mt-3 text-sm leading-relaxed text-[#F1F4F9]/75">
+          An unexpected module exception was caught safely. Retry rendering this view or return to
+          the main workspace.
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <button
             type="button"
             onClick={() => reset()}
-            className="btn-amber-cta px-6 py-3 rounded-xl text-xs font-black cursor-pointer"
+            className="btn-amber-cta inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-xs font-semibold"
           >
-            Retry View ↻
+            Retry Module
+            <IconArrowRight className="h-4 w-4" />
           </button>
           <Link
             href="/"
-            className="btn-cyan-outline px-6 py-3 rounded-xl text-xs font-bold inline-flex items-center justify-center"
+            className="btn-cyan-outline inline-flex items-center justify-center rounded-xl px-5 py-3 text-xs font-semibold"
           >
             Back to Home
           </Link>

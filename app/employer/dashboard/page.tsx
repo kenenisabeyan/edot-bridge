@@ -1,398 +1,400 @@
 "use client";
+
 import { useState } from "react";
+import Link from "next/link";
+import { mockJobs, type Job } from "@/lib/mock-data/jobs";
+import {
+  IconArrowRight,
+  IconAward,
+  IconBriefcase,
+  IconBuilding,
+  IconCheck,
+  IconMapPin,
+  IconPlus,
+  IconSearch,
+  IconShieldCheck,
+} from "@/components/ui/Icons";
 
-// Mock posted jobs
-const initialJobs = [
-  { id: "j1", title: "Frontend Developer", posted: "2026-06-01", applicants: 12, location: "Addis Ababa", type: "Full-time" },
-  { id: "j2", title: "Data Analyst", posted: "2026-06-05", applicants: 8, location: "Remote", type: "Part-time" },
+interface CandidateRow {
+  name: string;
+  handle: string;
+  roleFocus: string;
+  score: number;
+  verificationId: string;
+  skills: string[];
+}
+
+const VERIFIED_CANDIDATES: CandidateRow[] = [
+  {
+    name: "Abebe Bikila",
+    handle: "abebe-dev",
+    roleFocus: "Frontend React Engineer",
+    score: 85,
+    verificationId: "ver_abc123",
+    skills: ["React", "TypeScript", "Next.js"],
+  },
+  {
+    name: "Sara Tadesse",
+    handle: "sara-data",
+    roleFocus: "Data Analyst",
+    score: 90,
+    verificationId: "ver_py8821",
+    skills: ["Python", "Pandas", "SQL"],
+  },
+  {
+    name: "Dawit Bekele",
+    handle: "dawit-js",
+    roleFocus: "Full Stack Developer",
+    score: 82,
+    verificationId: "ver_js4109",
+    skills: ["Node.js", "PostgreSQL", "React"],
+  },
 ];
-
-const mockCandidates = [
-  { id: "c1", name: "Abebe T.", skills: ["React", "TypeScript", "Node.js"], cert: "React Fundamentals", score: 92 },
-  { id: "c2", name: "Meron H.", skills: ["Python", "SQL", "Data Analysis"], cert: "Data Science Essentials", score: 88 },
-  { id: "c3", name: "Dawit G.", skills: ["Figma", "CSS", "UX Research"], cert: "UX Design Pro", score: 95 },
-];
-
-type TabKey = "jobs" | "post" | "candidates";
 
 export default function EmployerDashboardPage() {
-  const [activeTab, setActiveTab] = useState<TabKey>("jobs");
-  const [jobs, setJobs] = useState(initialJobs);
-  const [newJob, setNewJob] = useState({ title: "", description: "", location: "", type: "Full-time" });
-  const [posted, setPosted] = useState(false);
+  const [jobs, setJobs] = useState<Job[]>(mockJobs);
+  const [showPostForm, setShowPostForm] = useState(false);
+  const [skillFilter, setSkillFilter] = useState("");
+  const [postMessage, setPostMessage] = useState<string | null>(null);
 
-  const postJob = () => {
-    if (!newJob.title) return;
-    setJobs([...jobs, {
-      id: Date.now().toString(),
-      title: newJob.title,
-      posted: new Date().toISOString().slice(0, 10),
-      applicants: 0,
-      location: newJob.location || "TBD",
-      type: newJob.type
-    }]);
-    setNewJob({ title: "", description: "", location: "", type: "Full-time" });
-    setPosted(true);
-    setTimeout(() => setPosted(false), 3000);
-  };
+  const [title, setTitle] = useState("");
+  const [company, setCompany] = useState("TechCorp Ethiopia");
+  const [location, setLocation] = useState("Addis Ababa");
+  const [type, setType] = useState<Job["type"]>("full-time");
+  const [skillsInput, setSkillsInput] = useState("React, TypeScript, Tailwind");
+  const [description, setDescription] = useState("");
+  const [posting, setPosting] = useState(false);
 
-  const tabs: { key: TabKey; label: string; emoji: string }[] = [
-    { key: "jobs", label: "My Jobs", emoji: "💼" },
-    { key: "post", label: "Post a Job", emoji: "➕" },
-    { key: "candidates", label: "Find Talent", emoji: "🔍" },
-  ];
+  async function handleCreateJob(e: React.FormEvent) {
+    e.preventDefault();
+    if (!title.trim() || !description.trim()) return;
+    setPosting(true);
+    setPostMessage(null);
+
+    const parsedSkills = skillsInput
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    const newJob: Job = {
+      id: `job-${jobs.length + 1}`,
+      title: title.trim(),
+      company: company.trim() || "Partner Organization",
+      location: location.trim() || "Remote",
+      type,
+      requiredSkills: parsedSkills,
+      description: description.trim(),
+      postedAt: new Date().toISOString().split("T")[0],
+    };
+
+    try {
+      const res = await fetch("/api/jobs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: newJob.title,
+          description: newJob.description,
+          location: newJob.location,
+          type: newJob.type,
+          requiredSkills: newJob.requiredSkills,
+        }),
+      });
+
+      if (res.ok) {
+        const created = await res.json();
+        setJobs((prev) => [{ ...newJob, id: created.id || newJob.id }, ...prev]);
+        setPostMessage("Role published cleanly to the hiring database.");
+      } else {
+        setJobs((prev) => [newJob, ...prev]);
+        setPostMessage("Role added to live employer preview (sign in as Employer to persist to DB).");
+      }
+    } catch {
+      setJobs((prev) => [newJob, ...prev]);
+      setPostMessage("Role staged in local session preview.");
+    } finally {
+      setTitle("");
+      setDescription("");
+      setPosting(false);
+      setShowPostForm(false);
+    }
+  }
+
+  const filteredCandidates = VERIFIED_CANDIDATES.filter((c) => {
+    const q = skillFilter.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      c.name.toLowerCase().includes(q) ||
+      c.roleFocus.toLowerCase().includes(q) ||
+      c.skills.some((s) => s.toLowerCase().includes(q))
+    );
+  });
 
   return (
-    <div style={{ backgroundColor: "#151B30", minHeight: "100vh", padding: "0 0 64px", color: "#F1F4F9" }}>
-      {/* Page Header */}
-      <div style={{ backgroundColor: "#192038", padding: "44px 32px 36px", borderBottom: "1px solid #3B4D7A" }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 10 }}>
-            <div
-              style={{
-                width: 48, height: 48, borderRadius: 12,
-                backgroundColor: "#0EA5E9", color: "#151B30",
-                display: "flex", alignItems: "center", justifyContent: "center",
-                fontSize: 22
-              }}
-            >
-              🏢
-            </div>
-            <div>
-              <h1 style={{ color: "#FFFFFF", fontSize: 28, fontWeight: 800, margin: 0 }}>
-                Employer Dashboard
-              </h1>
-              <p style={{ color: "#F1F4F9", fontSize: 14, margin: 0, opacity: 0.8 }}>
-                Manage your job posts and discover verified, certified talent
-              </p>
-            </div>
-          </div>
-
-          {/* Quick Stats */}
-          <div style={{ display: "flex", gap: 20, marginTop: 24, flexWrap: "wrap" }}>
-            {[
-              { label: "Active Jobs", value: jobs.length, color: "#0EA5E9" },
-              { label: "Total Applicants", value: jobs.reduce((s, j) => s + j.applicants, 0), color: "#F59E0B" },
-              { label: "Verified Candidates", value: mockCandidates.length, color: "#FFFFFF" },
-            ].map(stat => (
-              <div
-                key={stat.label}
-                style={{
-                  backgroundColor: "#151B30",
-                  borderRadius: 12, padding: "14px 24px",
-                  border: "1px solid #3B4D7A"
-                }}
-              >
-                <p style={{ color: stat.color, fontSize: 26, fontWeight: 800, margin: "0 0 2px" }}>
-                  {stat.value}
-                </p>
-                <p style={{ color: "#F1F4F9", fontSize: 13, margin: 0, opacity: 0.7 }}>{stat.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "36px 24px 0" }}>
-        {/* Tab Bar */}
-        <div
-          className="nested-box"
-          style={{
-            display: "flex", gap: 8,
-            borderRadius: 16, padding: 6, marginBottom: 32,
-            border: "1px solid rgba(59,77,122,0.5)", width: "fit-content"
-          }}
-        >
-          {tabs.map(tab => (
-            <button
-              key={tab.key}
-              onClick={() => setActiveTab(tab.key)}
-              style={{
-                padding: "10px 24px", borderRadius: 12, border: "none",
-                cursor: "pointer", fontWeight: 800, fontSize: 13.5,
-                transition: "all 0.18s ease",
-                backgroundColor: activeTab === tab.key ? "#0EA5E9" : "transparent",
-                color: activeTab === tab.key ? "#151B30" : "#F1F4F9",
-                boxShadow: activeTab === tab.key ? "0 0 14px rgba(14,165,233,0.3)" : "none"
-              }}
-            >
-              {tab.emoji} {tab.label}
-            </button>
-          ))}
-        </div>
-
-        {/* ── Tab: My Jobs ── */}
-        {activeTab === "jobs" && (
-          <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-            {jobs.map(job => (
-              <div
-                key={job.id}
-                className="luxury-box"
-                style={{
-                  padding: "24px 28px",
-                  display: "flex", alignItems: "center", justifyContent: "space-between",
-                  flexWrap: "wrap", gap: 16
-                }}
-              >
-                <div>
-                  <h3 style={{ color: "#FFFFFF", fontWeight: 800, fontSize: 18, margin: "0 0 8px" }}>
-                    {job.title}
-                  </h3>
-                  <div style={{ display: "flex", gap: 14, flexWrap: "wrap", alignItems: "center" }}>
-                    <span style={{ color: "#F1F4F9", opacity: 0.75, fontSize: 13 }}>📅 Posted: {job.posted}</span>
-                    <span style={{ color: "#F1F4F9", opacity: 0.75, fontSize: 13 }}>📍 {job.location}</span>
-                    <span
-                      className="nested-box"
-                      style={{
-                        color: "#0EA5E9",
-                        borderRadius: 999, padding: "3px 12px", fontSize: 12, fontWeight: 700,
-                        border: "1px solid rgba(14,165,233,0.3)"
-                      }}
-                    >
-                      {job.type}
-                    </span>
-                  </div>
-                </div>
-                <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-                  <div style={{ textAlign: "center" }}>
-                    <p style={{ color: "#F59E0B", fontWeight: 900, fontSize: 24, margin: 0 }}>
-                      {job.applicants}
-                    </p>
-                    <p style={{ color: "#F1F4F9", opacity: 0.7, fontSize: 11, margin: 0, textTransform: "uppercase", fontWeight: 700 }}>Applicants</p>
-                  </div>
-                  <button
-                    className="btn-amber-cta"
-                    style={{
-                      borderRadius: 10,
-                      padding: "10px 22px", fontWeight: 800,
-                      fontSize: 13, cursor: "pointer"
-                    }}
-                  >
-                    View Applicants
-                  </button>
-                </div>
-              </div>
-            ))}
-            {jobs.length === 0 && (
-              <div
-                className="luxury-box"
-                style={{
-                  padding: 48,
-                  textAlign: "center"
-                }}
-              >
-                <p style={{ color: "#FFFFFF", fontSize: 18, fontWeight: 800 }}>No jobs posted yet.</p>
-                <p style={{ color: "#F1F4F9", opacity: 0.75, fontSize: 14 }}>Click &ldquo;Post a Job&rdquo; to get started.</p>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* ── Tab: Post a Job ── */}
-        {activeTab === "post" && (
-          <div style={{ maxWidth: 640 }}>
-            <div
-              className="luxury-box"
-              style={{
-                padding: "36px 36px",
-              }}
-            >
-              <h2 style={{ color: "#FFFFFF", fontSize: 22, fontWeight: 900, margin: "0 0 24px" }}>
-                Post a New Tech Role
-              </h2>
-
-              {posted && (
-                <div
-                  className="nested-box"
-                  style={{
-                    border: "1px solid #0EA5E9",
-                    padding: "14px 18px", marginBottom: 20,
-                    background: "rgba(14,165,233,0.1)"
-                  }}
-                >
-                  <p style={{ color: "#0EA5E9", fontWeight: 700, fontSize: 14, margin: 0 }}>
-                    ✓ Job posted successfully! Verified talent can now apply.
-                  </p>
-                </div>
-              )}
-
-              <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                <div>
-                  <label style={{ color: "#F1F4F9", fontSize: 12.5, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em", display: "block", marginBottom: 6 }}>
-                    Job Title *
-                  </label>
-                  <input
-                    placeholder="e.g. Full-Stack React Engineer"
-                    value={newJob.title}
-                    onChange={(e) => setNewJob({ ...newJob, title: e.target.value })}
-                    className="nested-box"
-                    style={{
-                      width: "100%", padding: "12px 16px",
-                      color: "#FFFFFF", fontSize: 13.5,
-                      outline: "none", boxSizing: "border-box"
-                    }}
-                  />
-                </div>
-
-                <div>
-                  <label style={{ color: "#F1F4F9", fontSize: 12.5, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em", display: "block", marginBottom: 6 }}>
-                    Job Scope & Requirements
-                  </label>
-                  <textarea
-                    placeholder="Describe technical stack, responsibilities, and verified skills needed..."
-                    rows={5}
-                    value={newJob.description}
-                    onChange={(e) => setNewJob({ ...newJob, description: e.target.value })}
-                    className="nested-box"
-                    style={{
-                      width: "100%", padding: "12px 16px",
-                      color: "#FFFFFF", fontSize: 13.5,
-                      outline: "none", resize: "vertical", boxSizing: "border-box",
-                      lineHeight: 1.6
-                    }}
-                  />
-                </div>
-
-                <div>
-                  <label style={{ color: "#F1F4F9", fontSize: 12.5, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em", display: "block", marginBottom: 6 }}>
-                    Location
-                  </label>
-                  <input
-                    placeholder="e.g. Addis Ababa or Remote"
-                    value={newJob.location}
-                    onChange={(e) => setNewJob({ ...newJob, location: e.target.value })}
-                    className="nested-box"
-                    style={{
-                      width: "100%", padding: "12px 16px",
-                      color: "#FFFFFF", fontSize: 13.5,
-                      outline: "none", boxSizing: "border-box"
-                    }}
-                  />
-                </div>
-
-                <div>
-                  <label style={{ color: "#F1F4F9", fontSize: 12.5, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em", display: "block", marginBottom: 6 }}>
-                    Employment Type
-                  </label>
-                  <select
-                    value={newJob.type}
-                    onChange={(e) => setNewJob({ ...newJob, type: e.target.value })}
-                    className="nested-box"
-                    style={{
-                      width: "100%", padding: "12px 16px",
-                      color: "#FFFFFF", fontSize: 13.5,
-                      outline: "none", cursor: "pointer"
-                    }}
-                  >
-                    <option value="Full-time">Full-time</option>
-                    <option value="Part-time">Part-time</option>
-                    <option value="Remote">Remote</option>
-                    <option value="Contract">Contract</option>
-                    <option value="Internship">Internship</option>
-                  </select>
-                </div>
-
-                <button
-                  onClick={postJob}
-                  className="btn-amber-cta"
-                  style={{
-                    padding: "14px 0",
-                    fontWeight: 800, fontSize: 14, cursor: "pointer",
-                    marginTop: 8
-                  }}
-                >
-                  🚀 Publish Verified Role
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* ── Tab: Find Talent ── */}
-        {activeTab === "candidates" && (
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      {/* Header */}
+      <section className="luxury-box p-8 sm:p-10">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <div
-              className="luxury-box"
-              style={{
-                padding: "20px 26px", marginBottom: 24,
-              }}
-            >
-              <p style={{ color: "#F1F4F9", fontSize: 15, margin: 0, fontWeight: 600 }}>
-                🔍 Browse candidates holding cryptographically verified SkillBridge certificates and proctored scores.
-              </p>
+            <div className="mb-3 inline-flex items-center gap-2 rounded-md border border-[#3B4D7A] bg-[#151B30] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0EA5E9]">
+              <IconBuilding className="h-3.5 w-3.5" />
+              Partner Hiring Console
             </div>
+            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Employer Talent &amp; Requisition Portal
+            </h1>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#F1F4F9]/80">
+              Publish engineering openings, inspect cryptographically verifiable candidate scores,
+              and audit assessment certificates directly.
+            </p>
+          </div>
 
-            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-              {mockCandidates.map(candidate => (
-                <div
-                  key={candidate.id}
-                  className="luxury-box"
-                  style={{
-                    padding: "24px 28px",
-                    display: "flex", alignItems: "center", justifyContent: "space-between",
-                    flexWrap: "wrap", gap: 16
-                  }}
-                >
-                  <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-                    <div
-                      style={{
-                        width: 52, height: 52, borderRadius: "50%",
-                        backgroundColor: "#0EA5E9", color: "#151B30",
-                        display: "flex", alignItems: "center", justifyContent: "center",
-                        fontWeight: 900, fontSize: 18, flexShrink: 0,
-                        boxShadow: "0 0 16px rgba(14,165,233,0.35)"
-                      }}
-                    >
-                      {candidate.name[0]}
-                    </div>
-                    <div>
-                      <h3 style={{ color: "#FFFFFF", fontWeight: 800, fontSize: 17, margin: "0 0 6px" }}>
-                        {candidate.name}
-                      </h3>
-                      <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                        {candidate.skills.map(skill => (
-                          <span
-                            key={skill}
-                            className="nested-box"
-                            style={{
-                              color: "#0EA5E9", borderRadius: 999,
-                              padding: "2px 12px", fontSize: 12, fontWeight: 700,
-                              border: "1px solid rgba(14,165,233,0.3)"
-                            }}
-                          >
-                            ✓ {skill}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-                    <div style={{ textAlign: "right" }}>
-                      <p style={{ color: "#F59E0B", fontSize: 13, fontWeight: 700, margin: "0 0 2px" }}>
-                        🏆 {candidate.cert}
-                      </p>
-                      <p style={{ color: "#0EA5E9", fontSize: 22, fontWeight: 900, margin: 0 }}>
-                        {candidate.score}%
-                      </p>
-                    </div>
-                    <button
-                      className="nested-box"
-                      style={{
-                        color: "#0EA5E9",
-                        borderRadius: 10,
-                        padding: "10px 22px", fontWeight: 800,
-                        fontSize: 13, cursor: "pointer",
-                        border: "1px solid rgba(14,165,233,0.4)"
-                      }}
-                    >
-                      Contact
-                    </button>
-                  </div>
-                </div>
-              ))}
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/verify"
+              className="btn-cyan-outline inline-flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold"
+            >
+              <IconShieldCheck className="h-4 w-4" />
+              Audit Certificate ID
+            </Link>
+            <button
+              type="button"
+              onClick={() => setShowPostForm((prev) => !prev)}
+              className="btn-amber-cta inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
+            >
+              <IconPlus className="h-4 w-4" />
+              {showPostForm ? "Close Form" : "Post Engineering Role"}
+            </button>
+          </div>
+        </div>
+
+        {/* Metrics Strip */}
+        <div className="mt-8 grid grid-cols-1 divide-y divide-[#3B4D7A]/60 rounded-xl border border-[#3B4D7A]/70 bg-[#151B30]/90 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <div className="p-5">
+            <div className="text-xs text-[#F1F4F9]/65">Open Requisitions</div>
+            <div className="mt-1 text-2xl font-bold tabular-nums text-white">{jobs.length}</div>
+          </div>
+          <div className="p-5">
+            <div className="text-xs text-[#F1F4F9]/65">Assessed Talent Pool</div>
+            <div className="mt-1 text-2xl font-bold tabular-nums text-[#0EA5E9]">
+              {VERIFIED_CANDIDATES.length} Verified
             </div>
           </div>
+          <div className="p-5">
+            <div className="text-xs text-[#F1F4F9]/65">Screening Standard</div>
+            <div className="mt-1 text-2xl font-bold text-[#F59E0B]">70%+ Benchmark</div>
+          </div>
+        </div>
+
+        {postMessage && (
+          <div className="mt-5 flex items-center gap-2 rounded-xl border border-[#0EA5E9]/50 bg-[#0EA5E9]/10 px-4 py-3 text-xs font-semibold text-[#0EA5E9]">
+            <IconCheck className="h-4 w-4 shrink-0" />
+            {postMessage}
+          </div>
         )}
+
+        {/* Inline Requisition Composer */}
+        {showPostForm && (
+          <form
+            onSubmit={handleCreateJob}
+            className="mt-6 space-y-4 rounded-xl border border-[#3B4D7A] bg-[#151B30] p-6"
+          >
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/75">
+                  Role Title
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  placeholder="e.g. Senior Next.js Engineer"
+                  className="w-full rounded-xl border border-[#3B4D7A] bg-[#192038] px-4 py-2.5 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/75">
+                  Organization
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={company}
+                  onChange={(e) => setCompany(e.target.value)}
+                  className="w-full rounded-xl border border-[#3B4D7A] bg-[#192038] px-4 py-2.5 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/75">
+                  Location
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  className="w-full rounded-xl border border-[#3B4D7A] bg-[#192038] px-4 py-2.5 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/75">
+                  Engagement Type
+                </label>
+                <select
+                  value={type}
+                  onChange={(e) => setType(e.target.value as Job["type"])}
+                  className="w-full rounded-xl border border-[#3B4D7A] bg-[#192038] px-3 py-2.5 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
+                >
+                  <option value="full-time">Full-Time</option>
+                  <option value="remote">Remote</option>
+                  <option value="contract">Contract</option>
+                  <option value="part-time">Part-Time</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/75">
+                Required Technical Skills (Comma Separated)
+              </label>
+              <input
+                type="text"
+                value={skillsInput}
+                onChange={(e) => setSkillsInput(e.target.value)}
+                className="w-full rounded-xl border border-[#3B4D7A] bg-[#192038] px-4 py-2.5 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-[#F1F4F9]/75">
+                Role Specification
+              </label>
+              <textarea
+                rows={3}
+                required
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder="Outline technical deliverables and engineering stack..."
+                className="w-full rounded-xl border border-[#3B4D7A] bg-[#192038] p-3.5 text-sm text-white focus:border-[#0EA5E9] focus:outline-none"
+              />
+            </div>
+
+            <div className="flex justify-end">
+              <button
+                type="submit"
+                disabled={posting}
+                className="btn-amber-cta inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-semibold disabled:opacity-60"
+              >
+                <IconCheck className="h-4 w-4" />
+                {posting ? "Publishing..." : "Publish Opening"}
+              </button>
+            </div>
+          </form>
+        )}
+      </section>
+
+      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        {/* Verified Talent Roster */}
+        <section className="luxury-box p-6 sm:p-8 lg:col-span-7">
+          <div className="flex flex-col gap-4 border-b border-[#3B4D7A]/60 pb-5 sm:flex-row sm:items-center sm:justify-between">
+            <h2 className="flex items-center gap-2 text-lg font-semibold text-white">
+              <IconAward className="h-5 w-5 text-[#F59E0B]" />
+              Pre-Verified Candidates
+            </h2>
+
+            <div className="relative w-full sm:w-64">
+              <IconSearch className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#F1F4F9]/55" />
+              <input
+                type="text"
+                value={skillFilter}
+                onChange={(e) => setSkillFilter(e.target.value)}
+                placeholder="Filter skill or role..."
+                className="w-full rounded-lg border border-[#3B4D7A] bg-[#151B30] py-2 pr-3 pl-9 text-xs text-white placeholder:text-[#F1F4F9]/45 focus:border-[#0EA5E9] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="mt-5 space-y-3">
+            {filteredCandidates.map((cand) => (
+              <div key={cand.verificationId} className="nested-box p-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <div className="text-base font-semibold text-white">{cand.name}</div>
+                    <div className="text-xs text-[#F1F4F9]/70">{cand.roleFocus}</div>
+                  </div>
+
+                  <span className="rounded-md bg-[#0EA5E9] px-2.5 py-1 text-xs font-bold tabular-nums text-[#151B30]">
+                    Score: {cand.score}%
+                  </span>
+                </div>
+
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {cand.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded border border-[#3B4D7A] bg-[#151B30] px-2 py-0.5 text-[11px] text-[#F1F4F9]/85"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#3B4D7A]/50 pt-3 text-xs">
+                  <span className="font-mono text-[#0EA5E9]">{cand.verificationId}</span>
+                  <div className="flex gap-2">
+                    <Link
+                      href={`/verify/${cand.verificationId}`}
+                      className="btn-cyan-outline rounded-md px-2.5 py-1 text-[11px] font-semibold"
+                    >
+                      Audit Credential
+                    </Link>
+                    <Link
+                      href={`/portfolio/${cand.handle}`}
+                      className="inline-flex items-center gap-1 rounded-md border border-[#3B4D7A] bg-[#151B30] px-2.5 py-1 text-[11px] font-semibold text-white hover:border-[#0EA5E9]"
+                    >
+                      Portfolio
+                      <IconArrowRight className="h-3 w-3" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Active Requisitions Sidebar */}
+        <section className="luxury-box p-6 sm:p-8 lg:col-span-5">
+          <div className="flex items-center justify-between border-b border-[#3B4D7A]/60 pb-5">
+            <h2 className="flex items-center gap-2 text-lg font-semibold text-white">
+              <IconBriefcase className="h-5 w-5 text-[#0EA5E9]" />
+              Active Openings
+            </h2>
+            <Link href="/jobs" className="text-xs font-semibold text-[#0EA5E9] hover:text-white">
+              Public Board
+            </Link>
+          </div>
+
+          <div className="mt-5 space-y-3">
+            {jobs.map((job) => (
+              <Link
+                key={job.id}
+                href={`/jobs/${job.id}`}
+                className="nested-box block p-4 transition-colors hover:border-[#0EA5E9]"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-semibold text-white">{job.title}</span>
+                  <span className="rounded border border-[#3B4D7A] bg-[#151B30] px-2 py-0.5 text-[11px] uppercase text-[#0EA5E9]">
+                    {job.type}
+                  </span>
+                </div>
+                <div className="mt-1 flex items-center gap-2 text-xs text-[#F1F4F9]/65">
+                  <IconMapPin className="h-3.5 w-3.5" />
+                  {job.company} · {job.location}
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );
