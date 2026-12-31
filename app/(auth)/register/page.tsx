@@ -47,10 +47,13 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-md flex-col justify-center px-4 py-12">
-      <div className="sb-panel p-7 sm:p-8">
-        <div className="mb-6 flex items-center gap-3">
-          <IconBrandMark size={36} />
+    <div className="sb-page-glow relative flex min-h-[calc(100vh-5rem)] items-center justify-center px-4 py-12">
+      <div className="bg-tech-grid pointer-events-none absolute inset-0 opacity-30 [mask-image:radial-gradient(ellipse_65%_55%_at_50%_40%,#000_20%,transparent_100%)]" />
+      <div className="sb-workbench relative z-10 w-full max-w-md p-7 sm:p-8">
+        <div className="mb-6 flex items-center gap-3.5">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#38BDF8] to-[#0EA5E9] text-[#151B30] shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]">
+            <IconBrandMark size={22} />
+          </div>
           <div>
             <h1 className="text-xl font-bold tracking-tight text-white">Create Your Account</h1>
             <p className="text-xs text-[#F1F4F9]/65">

@@ -18,8 +18,8 @@ export default async function VerifyDetailPage({
         ]}
       />
 
-      <header className="mt-5 mb-8 border-b border-[#3B4D7A]/24 pb-6">
-        <div className="sb-kicker mb-2">
+      <header className="sb-page-glow relative mt-5 mb-8 rounded-2xl border border-[#3B4D7A]/34 bg-[#141A30]/80 p-6 shadow-[inset_0_1px_0_rgba(241,244,249,0.08)] sm:p-7">
+        <div className="sb-kicker mb-2.5">
           <IconShieldCheck className="h-3.5 w-3.5" />
           <span>Registry Inspection</span>
         </div>

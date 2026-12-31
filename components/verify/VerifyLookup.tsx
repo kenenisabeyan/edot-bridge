@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import type { Certificate } from "@/lib/mock-data/certificates";
+import { mockCertificates, type Certificate } from "@/lib/mock-data/certificates";
 import {
   CertificateSeal,
   IconArrowRight,
@@ -26,10 +26,31 @@ interface VerifiedRecord {
   source: string;
 }
 
+function resolveInitialMockRecord(verificationId?: string): VerifiedRecord | null {
+  if (!verificationId) return null;
+  const cleanId = verificationId.trim().toLowerCase();
+  const seeded = mockCertificates.find(
+    (c) => c.verificationId.toLowerCase() === cleanId
+  );
+  if (!seeded) return null;
+  return {
+    valid: true,
+    verificationId: seeded.verificationId,
+    name: "Kenenisa Beyan",
+    skill: `${seeded.skillName} Fundamentals Assessment`,
+    score: seeded.score,
+    issuedAt: seeded.issuedAt,
+    source: "registry",
+  };
+}
+
 export function VerifyLookup({ initialVerificationId }: { initialVerificationId?: string }) {
+  const initialSeeded = resolveInitialMockRecord(initialVerificationId);
   const [queryId, setQueryId] = useState(initialVerificationId || "");
-  const [loading, setLoading] = useState(Boolean(initialVerificationId));
-  const [record, setRecord] = useState<VerifiedRecord | null>(null);
+  const [loading, setLoading] = useState(
+    Boolean(initialVerificationId && !initialSeeded)
+  );
+  const [record, setRecord] = useState<VerifiedRecord | null>(initialSeeded);
   const [notFoundError, setNotFoundError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
