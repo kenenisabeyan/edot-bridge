@@ -57,19 +57,28 @@ export default function AboutPage() {
         }
       />
 
-      <section className="grid grid-cols-1 divide-y divide-[#3B4D7A]/24 overflow-hidden rounded-2xl border border-[#3B4D7A]/28 bg-[#12182B] md:grid-cols-2 md:divide-x md:divide-y-0">
+      <section className="sb-workbench grid grid-cols-1 divide-y divide-[#3B4D7A]/28 md:grid-cols-2 md:divide-x md:divide-y-0">
         {PILLARS.map((item, idx) => {
           const Icon = item.icon;
           return (
             <article
               key={item.title}
-              className={`p-7 sm:p-8 ${idx >= 2 ? "md:border-t md:border-[#3B4D7A]/24" : ""}`}
+              className={`group p-7 transition-colors hover:bg-[#1E2747]/35 sm:p-8 ${
+                idx >= 2 ? "md:border-t md:border-[#3B4D7A]/28" : ""
+              }`}
             >
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#3B4D7A]/32 bg-[#161D33] text-[#0EA5E9]">
-                <Icon className="h-4 w-4" />
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#3B4D7A]/45 bg-[#0E1325] text-[#0EA5E9] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                  <Icon className="h-4 w-4" />
+                </div>
+                <span className="rounded border border-[#3B4D7A]/34 bg-[#0E1325] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#0EA5E9]">
+                  Pillar {String(idx + 1).padStart(2, "0")}
+                </span>
               </div>
-              <h2 className="sb-card-title mt-4 text-lg">{item.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#F1F4F9]/75">{item.description}</p>
+              <h2 className="sb-card-title mt-5 text-lg transition-colors group-hover:text-[#0EA5E9]">
+                {item.title}
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#F1F4F9]/78">{item.description}</p>
             </article>
           );
         })}

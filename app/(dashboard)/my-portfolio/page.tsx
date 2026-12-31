@@ -45,14 +45,14 @@ export default function MyPortfolioPage() {
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-col gap-4 border-b border-[#3B4D7A]/24 pb-6 sm:flex-row sm:items-center sm:justify-between">
+      <header className="sb-page-glow flex flex-col gap-4 rounded-2xl border border-[#3B4D7A]/34 bg-[#141A30]/80 p-6 shadow-[inset_0_1px_0_rgba(241,244,249,0.08)] sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="sb-kicker">
             <IconCode className="h-3.5 w-3.5" />
             <span>Public Showcase Editor</span>
           </div>
-          <h1 className="sb-page-title mt-2 text-2xl sm:text-3xl">My Developer Portfolio</h1>
-          <p className="mt-1 text-sm text-[#F1F4F9]/70">
+          <h1 className="sb-page-title mt-2.5 text-2xl sm:text-3xl">My Developer Portfolio</h1>
+          <p className="mt-1 text-sm text-[#F1F4F9]/75">
             Maintain your engineering bio, validated stack tags, and highlighted production work.
           </p>
         </div>
@@ -69,7 +69,7 @@ export default function MyPortfolioPage() {
         </div>
       </header>
 
-      <div className="sb-workbench grid grid-cols-1 divide-y divide-[#3B4D7A]/24 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+      <div className="sb-workbench grid grid-cols-1 divide-y divide-[#3B4D7A]/28 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
         <form onSubmit={handleSave} className="space-y-5 p-6 lg:col-span-7">
           <div>
             <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#F1F4F9]/65">
@@ -107,7 +107,7 @@ export default function MyPortfolioPage() {
             />
           </div>
 
-          <div className="flex items-center justify-between border-t border-[#3B4D7A]/22 pt-4">
+          <div className="flex items-center justify-between border-t border-[#3B4D7A]/26 pt-4">
             {savedToast ? (
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0EA5E9]">
                 <IconCheck className="h-4 w-4" />
@@ -125,16 +125,16 @@ export default function MyPortfolioPage() {
         </form>
 
         {/* Live Candidate Dossier Preview Seam */}
-        <aside className="bg-[#12182B] p-6 lg:col-span-5">
-          <div className="flex items-center justify-between border-b border-[#3B4D7A]/22 pb-3.5">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#0EA5E9]">
+        <aside className="bg-[#0E1325] p-6 lg:col-span-5">
+          <div className="flex items-center justify-between border-b border-[#3B4D7A]/26 pb-3.5">
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#0EA5E9]">
               Recruiter Preview Card
             </span>
             <IconShieldCheck className="h-4 w-4 text-[#0EA5E9]" />
           </div>
 
           <div className="mt-5 space-y-5">
-            <p className="text-sm leading-relaxed text-[#F1F4F9]/85">{draft.bio}</p>
+            <p className="text-sm leading-relaxed text-[#F1F4F9]/88">{draft.bio}</p>
 
             <div>
               <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
@@ -144,7 +144,7 @@ export default function MyPortfolioPage() {
                 {skillChips.map((chip) => (
                   <span
                     key={chip}
-                    className="rounded border border-[#3B4D7A]/32 bg-[#161D33] px-2.5 py-1 text-xs font-medium text-white"
+                    className="rounded-md border border-[#3B4D7A]/40 bg-[#141A31] px-2.5 py-1 font-mono text-[11px] font-medium text-white"
                   >
                     {chip}
                   </span>

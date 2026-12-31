@@ -38,14 +38,14 @@ export default function JobApplicationsPage() {
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-col gap-4 border-b border-[#3B4D7A]/24 pb-6 sm:flex-row sm:items-center sm:justify-between">
+      <header className="sb-page-glow flex flex-col gap-4 rounded-2xl border border-[#3B4D7A]/34 bg-[#141A30]/80 p-6 shadow-[inset_0_1px_0_rgba(241,244,249,0.08)] sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="sb-kicker">
             <IconBriefcase className="h-3.5 w-3.5" />
             <span>Hiring Pipeline</span>
           </div>
-          <h1 className="sb-page-title mt-2 text-2xl sm:text-3xl">Job Applications</h1>
-          <p className="mt-1 text-sm text-[#F1F4F9]/70">
+          <h1 className="sb-page-title mt-2.5 text-2xl sm:text-3xl">Job Applications</h1>
+          <p className="mt-1 text-sm text-[#F1F4F9]/75">
             Track submitted engineering roles along with live skill match verification status.
           </p>
         </div>
@@ -57,12 +57,12 @@ export default function JobApplicationsPage() {
       </header>
 
       {appliedRoleDetails.length === 0 ? (
-        <section className="sb-panel p-12 text-center">
-          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-[#3B4D7A]/32 bg-[#12182B] text-[#0EA5E9]">
+        <section className="sb-workbench p-12 text-center">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-[#3B4D7A]/42 bg-[#0E1325] text-[#0EA5E9] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
             <IconBriefcase className="h-5 w-5" />
           </div>
           <h2 className="sb-card-title mt-4 text-lg">No submitted applications yet</h2>
-          <p className="mx-auto mt-2 max-w-md text-sm text-[#F1F4F9]/70">
+          <p className="mx-auto mt-2 max-w-md text-sm text-[#F1F4F9]/72">
             Inspect active positions on the Job Marketplace and apply with one click to attach
             your SkillBridge verification ID.
           </p>
@@ -72,7 +72,7 @@ export default function JobApplicationsPage() {
           </Link>
         </section>
       ) : (
-        <div className="divide-y divide-[#3B4D7A]/24 overflow-hidden rounded-2xl border border-[#3B4D7A]/28 bg-[#12182B]">
+        <div className="sb-workbench divide-y divide-[#3B4D7A]/26">
           {appliedRoleDetails.map((job) => {
             const match = computeJobSkillMatch(
               job,

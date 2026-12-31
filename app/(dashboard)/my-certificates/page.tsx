@@ -35,16 +35,16 @@ export default function MyCertificatesPage() {
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-col gap-4 border-b border-[#3B4D7A]/24 pb-6 sm:flex-row sm:items-center sm:justify-between">
+      <header className="sb-page-glow flex flex-col gap-4 rounded-2xl border border-[#3B4D7A]/34 bg-[#141A30]/80 p-6 shadow-[inset_0_1px_0_rgba(241,244,249,0.08)] sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="sb-kicker">
             <IconAward className="h-3.5 w-3.5 text-[#F59E0B]" />
             <span>Credential Ledger</span>
           </div>
-          <h1 className="sb-page-title mt-2 text-2xl sm:text-3xl">
+          <h1 className="sb-page-title mt-2.5 text-2xl sm:text-3xl">
             Verified Skill Certificates
           </h1>
-          <p className="mt-1 text-sm text-[#F1F4F9]/70">
+          <p className="mt-1 text-sm text-[#F1F4F9]/75">
             Share direct verification URLs with recruiters or print clean credential records.
           </p>
         </div>
@@ -60,14 +60,14 @@ export default function MyCertificatesPage() {
           const isDemoSeed = cert.id === "cert1";
           return (
             <article key={cert.verificationId} className="sb-workbench">
-              <div className="flex items-center justify-between border-b border-[#3B4D7A]/24 bg-[#12182B] px-6 py-3.5">
+              <div className="flex items-center justify-between border-b border-[#3B4D7A]/28 bg-[#0E1325] px-6 py-3.5">
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#0EA5E9]">
                   <IconShieldCheck className="h-4 w-4" />
                   <span>
                     {isDemoSeed ? "Sample Verified Record" : "Earned Assessment Credential"}
                   </span>
                 </div>
-                <span className="font-mono text-xs font-semibold text-[#F1F4F9]/80">
+                <span className="rounded-md border border-[#0EA5E9]/38 bg-[#0EA5E9]/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-[#0EA5E9]">
                   {cert.verificationId}
                 </span>
               </div>
@@ -81,24 +81,24 @@ export default function MyCertificatesPage() {
                         Certified Domain
                       </div>
                       <h2 className="mt-1 text-xl font-bold text-white">{cert.skillName}</h2>
-                      <div className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#F1F4F9]/65">
+                      <div className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#F1F4F9]/68">
                         <IconClock className="h-3.5 w-3.5 text-[#0EA5E9]" />
                         Issued {cert.issuedAt}
                       </div>
                     </div>
                   </div>
 
-                  <div className="border-l border-[#3B4D7A]/24 pl-5 text-right">
+                  <div className="border-l border-[#3B4D7A]/28 pl-5 text-right">
                     <div className="text-[10px] font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
                       Score
                     </div>
-                    <div className="text-2xl font-bold tabular-nums text-[#F59E0B]">
+                    <div className="font-mono text-2xl font-bold tabular-nums text-[#F59E0B]">
                       {cert.score}%
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-6 flex flex-wrap gap-2 border-t border-[#3B4D7A]/22 pt-4">
+                <div className="mt-6 flex flex-wrap gap-2 border-t border-[#3B4D7A]/26 pt-4">
                   <Link
                     href={`/verify/${cert.verificationId}`}
                     className="btn-cyan-outline h-8 px-3 text-xs"

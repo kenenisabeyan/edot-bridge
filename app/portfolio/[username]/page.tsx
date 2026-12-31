@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import {
   IconArrowRight,
   IconAward,
@@ -88,29 +89,53 @@ export default async function PublicPortfolioPage({
     ],
   };
 
+  const initials = profile.name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() || "")
+    .join("");
+
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
-      <section className="flex flex-col gap-6 border-b border-[#3B4D7A]/24 pb-8 md:flex-row md:items-start md:justify-between">
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+      <Breadcrumbs
+        items={[
+          { label: "Leaderboard", href: "/leaderboard" },
+          { label: `@${profile.handle}` },
+        ]}
+      />
+
+      <section className="sb-page-glow mt-5 flex flex-col gap-6 rounded-2xl border border-[#3B4D7A]/34 bg-[#141A30]/80 p-6 shadow-[inset_0_1px_0_rgba(241,244,249,0.08)] sm:p-8 md:flex-row md:items-start md:justify-between">
         <div>
-          <div className="sb-kicker">
-            <IconShieldCheck className="h-3.5 w-3.5" />
-            <span>@{profile.handle}</span>
+          <div className="flex items-center gap-3.5">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#3B4D7A]/48 bg-gradient-to-br from-[#212B4F] to-[#11172B] font-mono text-sm font-bold text-[#0EA5E9] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+              {initials}
+            </span>
+            <div>
+              <div className="sb-kicker">
+                <IconShieldCheck className="h-3.5 w-3.5" />
+                <span>@{profile.handle}</span>
+              </div>
+              <h1 className="sb-page-title mt-1.5 text-2xl sm:text-3xl">{profile.name}</h1>
+            </div>
           </div>
-          <h1 className="sb-page-title mt-3">{profile.name}</h1>
-          <p className="mt-1 text-base font-medium text-[#0EA5E9]">{profile.headline}</p>
-          <div className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#F1F4F9]/65">
-            <IconMapPin className="h-3.5 w-3.5" />
+
+          <p className="mt-3 text-base font-medium text-[#0EA5E9]">{profile.headline}</p>
+          <div className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#F1F4F9]/68">
+            <IconMapPin className="h-3.5 w-3.5 text-[#0EA5E9]" />
             {profile.location}
           </div>
           <p className="sb-lead mt-4 text-sm">{profile.bio}</p>
         </div>
 
-        <div className="sb-panel shrink-0 p-5 text-center">
+        <div className="sb-well shrink-0 p-5 text-center">
           <div className="flex items-center justify-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#F59E0B]">
             <IconAward className="h-4 w-4" />
             Top Verified Score
           </div>
-          <div className="mt-1 text-3xl font-bold tabular-nums text-white">{profile.score}%</div>
+          <div className="mt-1 font-mono text-3xl font-bold tabular-nums text-white">
+            {profile.score}%
+          </div>
           <div className="mt-1 text-xs text-[#F1F4F9]/65">{profile.verifiedSkill}</div>
           <Link
             href={`/verify/${profile.verificationId}`}
@@ -122,9 +147,9 @@ export default async function PublicPortfolioPage({
         </div>
       </section>
 
-      <div className="sb-workbench mt-8 grid grid-cols-1 divide-y divide-[#3B4D7A]/24 md:grid-cols-12 md:divide-x md:divide-y-0">
+      <div className="sb-workbench mt-8 grid grid-cols-1 divide-y divide-[#3B4D7A]/28 md:grid-cols-12 md:divide-x md:divide-y-0">
         <section className="p-6 md:col-span-5">
-          <h2 className="flex items-center gap-2 border-b border-[#3B4D7A]/22 pb-3.5 text-sm font-semibold uppercase tracking-wider text-white">
+          <h2 className="flex items-center gap-2 border-b border-[#3B4D7A]/26 pb-3.5 text-sm font-semibold uppercase tracking-wider text-white">
             <IconCode className="h-4 w-4 text-[#0EA5E9]" />
             Verified Stack
           </h2>
@@ -132,7 +157,7 @@ export default async function PublicPortfolioPage({
             {profile.skills.map((skill) => (
               <span
                 key={skill}
-                className="rounded-md border border-[#3B4D7A]/32 bg-[#12182B] px-3 py-1.5 text-xs font-semibold text-white"
+                className="rounded-md border border-[#3B4D7A]/40 bg-[#0E1325] px-3 py-1.5 font-mono text-xs font-semibold text-white"
               >
                 {skill}
               </span>
@@ -141,10 +166,10 @@ export default async function PublicPortfolioPage({
         </section>
 
         <section className="p-6 md:col-span-7">
-          <h2 className="border-b border-[#3B4D7A]/22 pb-3.5 text-sm font-semibold uppercase tracking-wider text-white">
+          <h2 className="border-b border-[#3B4D7A]/26 pb-3.5 text-sm font-semibold uppercase tracking-wider text-white">
             Featured Engineering Deliverables
           </h2>
-          <div className="mt-4 divide-y divide-[#3B4D7A]/20">
+          <div className="mt-4 divide-y divide-[#3B4D7A]/24">
             {profile.projects.map((proj) => (
               <div key={proj.title} className="py-3.5 first:pt-0 last:pb-0">
                 <h3 className="text-sm font-semibold text-white">{proj.title}</h3>
