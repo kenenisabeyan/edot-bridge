@@ -53,36 +53,40 @@ export default function DashboardOverviewPage() {
         </div>
 
         {/* 4-Metric Hairline Strip */}
-        <div className="mt-6 grid grid-cols-2 divide-y divide-[#3B4D7A]/24 rounded-xl border border-[#3B4D7A]/28 bg-[#12182B] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-          <div className="p-4">
-            <div className="text-[11px] font-medium uppercase tracking-wider text-[#F1F4F9]/55">
+        <div className="mt-6 grid grid-cols-2 divide-y divide-[#3B4D7A]/28 overflow-hidden rounded-xl border border-[#3B4D7A]/36 bg-[#0E1325]/92 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+          <div className="relative p-4 pl-5">
+            <span className="absolute top-4 bottom-4 left-0 w-0.5 bg-[#3B4D7A]" />
+            <div className="text-[11px] font-semibold uppercase tracking-[0.11em] text-[#F1F4F9]/55">
               Curriculum
             </div>
-            <div className="mt-1 text-2xl font-bold tabular-nums text-white">
+            <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-white">
               {overallProgress}%
             </div>
           </div>
-          <div className="p-4">
-            <div className="text-[11px] font-medium uppercase tracking-wider text-[#F1F4F9]/55">
+          <div className="relative p-4 pl-5">
+            <span className="absolute top-4 bottom-4 left-0 w-0.5 bg-[#0EA5E9]" />
+            <div className="text-[11px] font-semibold uppercase tracking-[0.11em] text-[#F1F4F9]/55">
               Labs Passed
             </div>
-            <div className="mt-1 text-2xl font-bold tabular-nums text-[#0EA5E9]">
+            <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#0EA5E9]">
               {completedCount}/{totalLessons}
             </div>
           </div>
-          <div className="p-4">
-            <div className="text-[11px] font-medium uppercase tracking-wider text-[#F1F4F9]/55">
+          <div className="relative p-4 pl-5">
+            <span className="absolute top-4 bottom-4 left-0 w-0.5 bg-[#F59E0B]" />
+            <div className="text-[11px] font-semibold uppercase tracking-[0.11em] text-[#F1F4F9]/55">
               Credentials
             </div>
-            <div className="mt-1 text-2xl font-bold tabular-nums text-[#F59E0B]">
+            <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#F59E0B]">
               {totalCerts}
             </div>
           </div>
-          <div className="p-4">
-            <div className="text-[11px] font-medium uppercase tracking-wider text-[#F1F4F9]/55">
+          <div className="relative p-4 pl-5">
+            <span className="absolute top-4 bottom-4 left-0 w-0.5 bg-[#3B4D7A]" />
+            <div className="text-[11px] font-semibold uppercase tracking-[0.11em] text-[#F1F4F9]/55">
               Applications
             </div>
-            <div className="mt-1 text-2xl font-bold tabular-nums text-white">
+            <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-white">
               {appliedJobs.length}
             </div>
           </div>
@@ -130,11 +134,16 @@ export default function DashboardOverviewPage() {
                       {pct === 100 ? "Review" : "Open"}
                     </Link>
                   </div>
-                  <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#12182B]">
-                    <div
-                      className="h-full rounded-full bg-[#0EA5E9]"
-                      style={{ width: `${pct}%` }}
-                    />
+                  <div className="mt-3 flex items-center gap-3">
+                    <div className="h-2 flex-1 overflow-hidden rounded-full border border-[#3B4D7A]/32 bg-[#0E1325]">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-[#0EA5E9] to-[#38BDF8] transition-all"
+                        style={{ width: `${Math.max(pct, doneCount > 0 ? 6 : 0)}%` }}
+                      />
+                    </div>
+                    <span className="font-mono text-[11px] font-semibold tabular-nums text-[#F1F4F9]/65">
+                      {pct}%
+                    </span>
                   </div>
                 </div>
               );

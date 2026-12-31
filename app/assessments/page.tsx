@@ -78,63 +78,74 @@ export default function AssessmentsPage() {
           const earned = earnedCerts.find((c) => c.assessmentId === assess.id);
 
           return (
-            <article key={assess.id} className="sb-card flex h-full flex-col p-6 sm:p-7">
-              <div className="flex items-center justify-between gap-2 border-b border-[#3B4D7A]/22 pb-4">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0EA5E9]">
-                  <IconTerminal className="h-3.5 w-3.5" />
-                  {assess.track} · {assess.skillTag}
-                </span>
-
-                {earned ? (
-                  <span className="inline-flex items-center gap-1 rounded-md bg-[#0EA5E9] px-2.5 py-0.5 text-xs font-bold tabular-nums text-[#151B30]">
-                    <IconCheck className="h-3.5 w-3.5" />
-                    Passed {earned.score}%
+            <article key={assess.id} className="sb-card group flex h-full flex-col overflow-hidden p-0">
+              <div
+                className={`h-1 w-full ${
+                  earned
+                    ? "bg-gradient-to-r from-[#0EA5E9] to-[#38BDF8]"
+                    : "bg-gradient-to-r from-[#3B4D7A]/60 via-[#0EA5E9]/40 to-transparent transition-all group-hover:from-[#0EA5E9]"
+                }`}
+              />
+              <div className="flex flex-1 flex-col p-6 sm:p-7">
+                <div className="flex items-center justify-between gap-2 border-b border-[#3B4D7A]/26 pb-4">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#0EA5E9]">
+                    <IconTerminal className="h-3.5 w-3.5" />
+                    {assess.track} · {assess.skillTag}
                   </span>
-                ) : (
-                  <span className="font-mono text-xs font-semibold tabular-nums text-[#F59E0B]">
-                    Pass ≥ {assess.passingScore}%
-                  </span>
-                )}
-              </div>
 
-              <h2 className="sb-card-title mt-5 text-xl">{assess.title}</h2>
-              <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#F1F4F9]/75">
-                {assess.description}
-              </p>
+                  {earned ? (
+                    <span className="inline-flex items-center gap-1 rounded-md bg-[#0EA5E9] px-2.5 py-0.5 text-xs font-bold tabular-nums text-[#151B30]">
+                      <IconCheck className="h-3.5 w-3.5" />
+                      Passed {earned.score}%
+                    </span>
+                  ) : (
+                    <span className="rounded-md border border-[#F59E0B]/35 bg-[#F59E0B]/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-[#F59E0B]">
+                      Pass ≥ {assess.passingScore}%
+                    </span>
+                  )}
+                </div>
 
-              {/* Hairline 3-Column Spec Strip */}
-              <div className="mt-5 grid grid-cols-3 divide-x divide-[#3B4D7A]/22 border-y border-[#3B4D7A]/22 py-3 text-xs">
-                <div className="pr-3">
-                  <div className="text-[#F1F4F9]/55">Questions</div>
-                  <div className="mt-0.5 font-semibold tabular-nums text-white">
-                    {assess.questions.length} Items
+                <h2 className="sb-card-title mt-5 text-xl transition-colors group-hover:text-[#0EA5E9]">
+                  {assess.title}
+                </h2>
+                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#F1F4F9]/78">
+                  {assess.description}
+                </p>
+
+                {/* Recessed 3-Column Spec Well */}
+                <div className="mt-5 grid grid-cols-3 divide-x divide-[#3B4D7A]/28 rounded-lg border border-[#3B4D7A]/32 bg-[#0E1325]/90 px-4 py-3 text-xs">
+                  <div className="pr-3">
+                    <div className="text-[11px] text-[#F1F4F9]/55">Questions</div>
+                    <div className="mt-0.5 font-mono font-semibold tabular-nums text-white">
+                      {assess.questions.length} Items
+                    </div>
+                  </div>
+                  <div className="px-3">
+                    <div className="text-[11px] text-[#F1F4F9]/55">Weight</div>
+                    <div className="mt-0.5 font-mono font-semibold tabular-nums text-white">
+                      {totalPoints} pts
+                    </div>
+                  </div>
+                  <div className="pl-3">
+                    <div className="text-[11px] text-[#F1F4F9]/55">Window</div>
+                    <div className="mt-0.5 font-mono font-semibold tabular-nums text-white">
+                      {assess.durationMinutes} min
+                    </div>
                   </div>
                 </div>
-                <div className="px-3">
-                  <div className="text-[#F1F4F9]/55">Weight</div>
-                  <div className="mt-0.5 font-semibold tabular-nums text-white">
-                    {totalPoints} pts
-                  </div>
-                </div>
-                <div className="pl-3">
-                  <div className="text-[#F1F4F9]/55">Target Window</div>
-                  <div className="mt-0.5 font-semibold tabular-nums text-white">
-                    {assess.durationMinutes} min
-                  </div>
-                </div>
-              </div>
 
-              <div className="mt-5 flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-xs text-[#F1F4F9]/65">
-                  <IconCheck className="h-3.5 w-3.5 text-[#0EA5E9]" />
-                  <span className="font-mono">
-                    {earned ? earned.verificationId : "Instant Registry ID"}
+                <div className="mt-5 flex items-center justify-between border-t border-[#3B4D7A]/22 pt-4">
+                  <span className="inline-flex items-center gap-1.5 text-xs text-[#F1F4F9]/68">
+                    <IconCheck className="h-3.5 w-3.5 text-[#0EA5E9]" />
+                    <span className="font-mono">
+                      {earned ? earned.verificationId : "Instant Registry ID"}
+                    </span>
                   </span>
-                </span>
-                <Link href={`/assessments/${assess.id}`} className="btn-amber-cta h-9 px-4 text-xs">
-                  {earned ? "Retake Evaluation" : "Begin Evaluation"}
-                  <IconArrowRight className="h-3.5 w-3.5" />
-                </Link>
+                  <Link href={`/assessments/${assess.id}`} className="btn-amber-cta h-9 px-4 text-xs">
+                    {earned ? "Retake Evaluation" : "Begin Evaluation"}
+                    <IconArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
               </div>
             </article>
           );

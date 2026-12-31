@@ -27,19 +27,19 @@ function CourseTrackArtwork({ course }: { course: Course }) {
       : "FRONTEND ARCHITECTURE";
 
   return (
-    <div className="relative h-36 w-full overflow-hidden rounded-t-2xl border-b border-[#3B4D7A]/70 bg-[#151B30] p-5">
+    <div className="relative h-28 w-full overflow-hidden border-b border-[#3B4D7A]/35 bg-gradient-to-br from-[#10162B] via-[#151D37] to-[#1A2444] px-5 pt-4 pb-3">
       <div
-        className="pointer-events-none absolute inset-0 opacity-25"
+        className="pointer-events-none absolute inset-0 opacity-30"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 1px 1px, rgba(148,163,184,0.35) 1px, transparent 0)",
-          backgroundSize: "18px 18px",
+            "radial-gradient(circle at 1px 1px, rgba(59, 77, 122, 0.55) 1px, transparent 0)",
+          backgroundSize: "16px 16px",
         }}
       />
 
       {isPython ? (
         <svg
-          className="pointer-events-none absolute right-4 bottom-3 h-24 w-44 opacity-85"
+          className="pointer-events-none absolute right-3 bottom-2 h-20 w-36 opacity-90"
           viewBox="0 0 180 96"
           fill="none"
           aria-hidden="true"
@@ -78,7 +78,7 @@ function CourseTrackArtwork({ course }: { course: Course }) {
         </svg>
       ) : isJs ? (
         <svg
-          className="pointer-events-none absolute right-4 bottom-3 h-24 w-44 opacity-85"
+          className="pointer-events-none absolute right-3 bottom-2 h-20 w-36 opacity-90"
           viewBox="0 0 180 96"
           fill="none"
           aria-hidden="true"
@@ -103,7 +103,7 @@ function CourseTrackArtwork({ course }: { course: Course }) {
         </svg>
       ) : (
         <svg
-          className="pointer-events-none absolute right-4 bottom-3 h-24 w-44 opacity-85"
+          className="pointer-events-none absolute right-3 bottom-2 h-20 w-36 opacity-90"
           viewBox="0 0 180 96"
           fill="none"
           aria-hidden="true"
@@ -203,7 +203,7 @@ export function CourseCard({ course }: { course: Course }) {
             {course.skillsUnlocked.map((skill) => (
               <span
                 key={skill}
-                className="rounded-md border border-[#3B4D7A]/32 bg-[#12182B] px-2.5 py-0.5 text-[11px] font-medium text-[#F1F4F9]/85"
+                className="rounded-md border border-[#3B4D7A]/42 bg-[#0E1325] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#F1F4F9]/90"
               >
                 {skill}
               </span>
@@ -211,23 +211,25 @@ export function CourseCard({ course }: { course: Course }) {
           </div>
         )}
 
-        {completedCount > 0 && (
-          <div className="mt-4 space-y-1.5">
-            <div className="flex justify-between text-[11px] font-semibold">
-              <span className="inline-flex items-center gap-1 text-[#0EA5E9]">
-                <IconCheck className="h-3 w-3" />
-                {completedCount}/{lessonCount} completed
-              </span>
-              <span className="tabular-nums text-white">{progressPct}%</span>
-            </div>
-            <div className="h-1.5 overflow-hidden rounded-full bg-[#12182B]">
-              <div
-                className="h-full rounded-full bg-[#0EA5E9]"
-                style={{ width: `${progressPct}%` }}
-              />
-            </div>
+        <div className="mt-4 space-y-1.5">
+          <div className="flex justify-between text-[11px] font-semibold">
+            <span
+              className={`inline-flex items-center gap-1 ${
+                completedCount > 0 ? "text-[#0EA5E9]" : "text-[#F1F4F9]/55"
+              }`}
+            >
+              <IconCheck className="h-3 w-3" />
+              {completedCount}/{lessonCount} labs completed
+            </span>
+            <span className="font-mono tabular-nums text-white">{progressPct}%</span>
           </div>
-        )}
+          <div className="h-1.5 overflow-hidden rounded-full border border-[#3B4D7A]/28 bg-[#0E1325]">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-[#0EA5E9] to-[#38BDF8] transition-all"
+              style={{ width: `${Math.max(progressPct, completedCount > 0 ? 8 : 0)}%` }}
+            />
+          </div>
+        </div>
 
         <div className="mt-5 flex items-center justify-between border-t border-[#3B4D7A]/22 pt-4">
           <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#F1F4F9]/70">

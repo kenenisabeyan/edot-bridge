@@ -14,27 +14,34 @@ export default function BlogPage() {
       />
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-        {blogPosts.map((post) => (
-          <article key={post.slug} className="sb-card flex h-full flex-col p-6 sm:p-7">
-            <div className="flex items-center justify-between gap-2 border-b border-[#3B4D7A]/22 pb-3.5 text-xs">
-              <span className="font-semibold text-[#0EA5E9]">{post.category}</span>
-              <span className="inline-flex items-center gap-1 text-[#F1F4F9]/60">
-                <IconClock className="h-3.5 w-3.5" />
-                {post.readTime}
-              </span>
-            </div>
+        {blogPosts.map((post, idx) => (
+          <article key={post.slug} className="sb-card group flex h-full flex-col overflow-hidden p-0">
+            <div className="h-1 w-full bg-gradient-to-r from-[#0EA5E9]/70 via-[#0EA5E9]/25 to-transparent transition-opacity group-hover:from-[#F59E0B]" />
+            <div className="flex flex-1 flex-col p-6 sm:p-7">
+              <div className="flex items-center justify-between gap-2 border-b border-[#3B4D7A]/26 pb-3.5 text-xs">
+                <span className="font-mono font-semibold text-[#0EA5E9]">
+                  {String(idx + 1).padStart(2, "0")} · {post.category}
+                </span>
+                <span className="inline-flex items-center gap-1 text-[#F1F4F9]/60">
+                  <IconClock className="h-3.5 w-3.5" />
+                  {post.readTime}
+                </span>
+              </div>
 
-            <h2 className="sb-card-title mt-4 text-lg leading-snug">{post.title}</h2>
-            <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#F1F4F9]/75">
-              {post.excerpt}
-            </p>
+              <h2 className="sb-card-title mt-4 text-lg leading-snug transition-colors group-hover:text-[#0EA5E9]">
+                {post.title}
+              </h2>
+              <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#F1F4F9]/78">
+                {post.excerpt}
+              </p>
 
-            <div className="mt-6 flex items-center justify-between border-t border-[#3B4D7A]/22 pt-4">
-              <span className="font-mono text-xs text-[#F1F4F9]/55">{post.publishedAt}</span>
-              <Link href={`/blog/${post.slug}`} className="btn-cyan-outline h-8 px-3.5 text-xs">
-                Read Article
-                <IconArrowRight className="h-3.5 w-3.5" />
-              </Link>
+              <div className="mt-6 flex items-center justify-between border-t border-[#3B4D7A]/26 pt-4">
+                <span className="font-mono text-xs text-[#F1F4F9]/55">{post.publishedAt}</span>
+                <Link href={`/blog/${post.slug}`} className="btn-cyan-outline h-8 px-3.5 text-xs">
+                  Read Article
+                  <IconArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </div>
             </div>
           </article>
         ))}

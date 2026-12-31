@@ -61,11 +61,11 @@ export function JobCard({ job }: { job: Job }) {
     <article className="sb-card group flex h-full flex-col p-6">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3.5">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-[#3B4D7A]/35 bg-[#12182B] font-mono text-xs font-bold tracking-wider text-[#0EA5E9]">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-[#3B4D7A]/48 bg-gradient-to-br from-[#212B4F] to-[#11172B] font-mono text-xs font-bold tracking-wider text-[#0EA5E9] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
             {getMonogram(job.company)}
           </div>
           <div>
-            <div className="flex items-center gap-1.5 text-xs font-medium text-[#F1F4F9]/65">
+            <div className="flex items-center gap-1.5 text-xs font-medium text-[#F1F4F9]/68">
               <IconBuilding className="h-3.5 w-3.5 text-[#0EA5E9]" />
               <span>{job.company}</span>
             </div>
@@ -79,18 +79,18 @@ export function JobCard({ job }: { job: Job }) {
           className={`shrink-0 rounded-md px-2.5 py-1 text-[11px] font-semibold ${
             job.type === "remote"
               ? "bg-[#0EA5E9] text-[#151B30]"
-              : "border border-[#3B4D7A]/35 bg-[#12182B] text-[#F1F4F9]/85"
+              : "border border-[#3B4D7A]/42 bg-[#0E1325] text-[#F1F4F9]/90"
           }`}
         >
           {formatType(job.type)}
         </span>
       </div>
 
-      {/* Inline Skill Match Meter (Flush Bar, Clean Cold-Start State) */}
-      <div className="mt-4 border-y border-[#3B4D7A]/22 py-3">
-        <div className="mb-1.5 flex items-center justify-between text-xs">
-          <span className="font-medium text-[#F1F4F9]/70">
-            {match.hasCandidateData ? "Live Skill Match" : "Required Track Scope"}
+      {/* Inline Skill Match Meter (Crisp Slot Bars When Cold-Start) */}
+      <div className="mt-4 rounded-lg border border-[#3B4D7A]/28 bg-[#0E1325]/80 px-3.5 py-2.5">
+        <div className="mb-2 flex items-center justify-between text-xs">
+          <span className="font-medium text-[#F1F4F9]/72">
+            {match.hasCandidateData ? "Live Skill Match" : "Verified Stack Gate"}
           </span>
           {match.hasCandidateData ? (
             <span
@@ -102,12 +102,12 @@ export function JobCard({ job }: { job: Job }) {
             </span>
           ) : (
             <span className="font-mono text-[11px] font-semibold text-[#0EA5E9]">
-              {job.requiredSkills.length} Core Skills
+              {job.requiredSkills.length} Core · ≥70% Pass
             </span>
           )}
         </div>
         {match.hasCandidateData ? (
-          <div className="h-1.5 overflow-hidden rounded-full bg-[#12182B]">
+          <div className="h-1.5 overflow-hidden rounded-full bg-[#192038]">
             <div
               className="h-full rounded-full transition-all"
               style={{
@@ -117,9 +117,14 @@ export function JobCard({ job }: { job: Job }) {
             />
           </div>
         ) : (
-          <p className="text-[11px] text-[#F1F4F9]/50">
-            Complete a course lab or exam to score live skill fit
-          </p>
+          <div className="grid grid-cols-3 gap-1.5" aria-hidden="true">
+            {job.requiredSkills.slice(0, 3).map((s) => (
+              <div
+                key={s}
+                className="h-1 rounded-full bg-[#3B4D7A]/38 transition-colors group-hover:bg-[#0EA5E9]/45"
+              />
+            ))}
+          </div>
         )}
       </div>
 
