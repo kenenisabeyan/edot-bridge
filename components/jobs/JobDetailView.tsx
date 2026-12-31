@@ -16,7 +16,6 @@ import {
   IconClock,
   IconMapPin,
   IconShieldCheck,
-  IconX,
 } from "@/components/ui/Icons";
 
 export function JobDetailView({
@@ -86,10 +85,10 @@ export function JobDetailView({
       <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Main Role Specification */}
         <div className="space-y-6 lg:col-span-8">
-          <section className="border-b border-[#3B4D7A]/24 pb-7">
+          <section className="sb-page-glow rounded-2xl border border-[#3B4D7A]/34 bg-[#141A30]/80 p-6 shadow-[inset_0_1px_0_rgba(241,244,249,0.08)] sm:p-7">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="flex items-center gap-4">
-                <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-xl border border-[#3B4D7A]/32 bg-[#12182B] font-mono text-base font-bold tracking-wider text-[#0EA5E9]">
+                <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-xl border border-[#3B4D7A]/48 bg-gradient-to-br from-[#212B4F] to-[#11172B] font-mono text-base font-bold tracking-wider text-[#0EA5E9] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
                   {monogram}
                 </div>
                 <div>
@@ -101,14 +100,14 @@ export function JobDetailView({
                 </div>
               </div>
 
-              <span className="rounded-md border border-[#3B4D7A]/32 bg-[#12182B] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#F1F4F9]/85">
+              <span className="rounded-md border border-[#3B4D7A]/42 bg-[#0E1325] px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[#F1F4F9]/90">
                 {job.type}
               </span>
             </div>
 
-            <div className="mt-6 grid grid-cols-2 divide-y divide-[#3B4D7A]/22 rounded-xl border border-[#3B4D7A]/28 bg-[#12182B] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <div className="mt-6 grid grid-cols-2 divide-y divide-[#3B4D7A]/28 overflow-hidden rounded-xl border border-[#3B4D7A]/36 bg-[#0E1325]/92 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
               <div className="px-4 py-3.5">
-                <div className="text-[11px] uppercase tracking-wider text-[#F1F4F9]/55">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
                   Location
                 </div>
                 <div className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-white">
@@ -117,21 +116,21 @@ export function JobDetailView({
                 </div>
               </div>
               <div className="px-4 py-3.5">
-                <div className="text-[11px] uppercase tracking-wider text-[#F1F4F9]/55">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
                   Compensation Band
                 </div>
-                <div className="mt-1 text-sm font-semibold tabular-nums text-white">
+                <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-[#F59E0B]">
                   {hasSalary
                     ? `${job.salaryMin?.toLocaleString()} - ${job.salaryMax?.toLocaleString()} ETB`
                     : "Competitive Package"}
                 </div>
               </div>
               <div className="px-4 py-3.5">
-                <div className="text-[11px] uppercase tracking-wider text-[#F1F4F9]/55">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
                   Posted Date
                 </div>
-                <div className="mt-1 flex items-center gap-1.5 text-sm font-semibold tabular-nums text-white">
-                  <IconClock className="h-3.5 w-3.5 text-[#F59E0B]" />
+                <div className="mt-1 flex items-center gap-1.5 font-mono text-sm font-semibold tabular-nums text-white">
+                  <IconClock className="h-3.5 w-3.5 text-[#0EA5E9]" />
                   {job.postedAt}
                 </div>
               </div>
@@ -140,7 +139,7 @@ export function JobDetailView({
 
           {/* Live Personalized Skill Match Diagnostics */}
           <section className="sb-workbench">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#3B4D7A]/24 bg-[#12182B] px-6 py-4">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#3B4D7A]/28 bg-[#0E1325] px-6 py-4">
               <div>
                 <h2 className="text-base font-semibold text-white">
                   Personal Skill Readiness Analysis
@@ -151,7 +150,7 @@ export function JobDetailView({
               </div>
 
               <span
-                className={`rounded px-2.5 py-1 font-mono text-xs font-bold tabular-nums ${
+                className={`rounded-md px-2.5 py-1 font-mono text-xs font-bold tabular-nums ${
                   match.score >= 67
                     ? "bg-[#0EA5E9] text-[#151B30]"
                     : "bg-[#F59E0B] text-[#151B30]"
@@ -162,24 +161,24 @@ export function JobDetailView({
             </div>
 
             <div className="p-6">
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="flex flex-wrap gap-2.5">
                 {job.requiredSkills.map((skill) => {
                   const matched = match.matchedSkills.includes(skill);
                   return (
                     <div
                       key={skill}
-                      className={`flex items-center justify-between gap-2 rounded-lg border px-3.5 py-2.5 text-sm font-medium ${
+                      className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold ${
                         matched
-                          ? "border-[#0EA5E9]/45 bg-[#0EA5E9]/10 text-white"
-                          : "border-[#3B4D7A]/28 bg-[#12182B] text-[#F1F4F9]/75"
+                          ? "border-[#0EA5E9]/55 bg-[#0EA5E9]/12 text-white"
+                          : "border-[#3B4D7A]/38 bg-[#0E1325] text-[#F1F4F9]/85"
                       }`}
                     >
-                      <span>{skill}</span>
                       {matched ? (
-                        <IconCheck className="h-4 w-4 shrink-0 text-[#0EA5E9]" />
+                        <IconCheck className="h-3.5 w-3.5 shrink-0 text-[#0EA5E9]" />
                       ) : (
-                        <IconX className="h-4 w-4 shrink-0 text-[#F59E0B]" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" />
                       )}
+                      <span className="font-mono">{skill}</span>
                     </div>
                   );
                 })}

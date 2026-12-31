@@ -39,13 +39,13 @@ export default async function CourseDetailPage({
       <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Main Syllabus Dossier */}
         <div className="space-y-6 lg:col-span-8">
-          <section className="border-b border-[#3B4D7A]/24 pb-7">
+          <section className="sb-page-glow rounded-2xl border border-[#3B4D7A]/34 bg-[#141A30]/80 p-6 shadow-[inset_0_1px_0_rgba(241,244,249,0.08)] sm:p-7">
             <div className="mb-3 flex flex-wrap items-center gap-2.5">
               <span className="sb-kicker">
                 <IconBookOpen className="h-3.5 w-3.5" />
                 {course.category} · {course.level}
               </span>
-              <span className="rounded-md border border-[#3B4D7A]/32 bg-[#12182B] px-2.5 py-0.5 text-[11px] font-medium text-[#F1F4F9]/75">
+              <span className="rounded-md border border-[#3B4D7A]/38 bg-[#0E1325] px-2.5 py-1 font-mono text-[11px] font-medium text-[#F1F4F9]/80">
                 EN · OM · AM · SW
               </span>
             </div>
@@ -57,41 +57,44 @@ export default async function CourseDetailPage({
               {course.skillsUnlocked.map((skill) => (
                 <span
                   key={skill}
-                  className="rounded-md border border-[#3B4D7A]/32 bg-[#12182B] px-2.5 py-1 text-xs font-semibold text-[#0EA5E9]"
+                  className="rounded-md border border-[#3B4D7A]/40 bg-[#0E1325] px-2.5 py-1 font-mono text-xs font-semibold text-[#0EA5E9]"
                 >
-                  Unlocks Job Skill: {skill}
+                  + Skill: {skill}
                 </span>
               ))}
             </div>
 
-            <div className="mt-6 grid grid-cols-2 divide-y divide-[#3B4D7A]/22 rounded-xl border border-[#3B4D7A]/28 bg-[#12182B] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-              <div className="px-4 py-3.5">
-                <div className="text-[11px] uppercase tracking-wider text-[#F1F4F9]/55">
+            <div className="mt-6 grid grid-cols-2 divide-y divide-[#3B4D7A]/28 overflow-hidden rounded-xl border border-[#3B4D7A]/36 bg-[#0E1325]/92 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              <div className="relative px-4 py-3.5 pl-5">
+                <span className="absolute top-3.5 bottom-3.5 left-0 w-0.5 bg-[#0EA5E9]" />
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
                   Interactive Modules
                 </div>
-                <div className="mt-1 text-sm font-bold tabular-nums text-white">
+                <div className="mt-1 font-mono text-sm font-bold tabular-nums text-white">
                   {course.lessons.length} Coding Labs
                 </div>
               </div>
-              <div className="px-4 py-3.5">
-                <div className="text-[11px] uppercase tracking-wider text-[#F1F4F9]/55">
+              <div className="relative px-4 py-3.5 pl-5">
+                <span className="absolute top-3.5 bottom-3.5 left-0 w-0.5 bg-[#3B4D7A]" />
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
                   Guided Effort
                 </div>
-                <div className="mt-1 text-sm font-bold tabular-nums text-white">
+                <div className="mt-1 font-mono text-sm font-bold tabular-nums text-white">
                   {totalMinutes} Minutes Active
                 </div>
               </div>
-              <div className="px-4 py-3.5">
-                <div className="text-[11px] uppercase tracking-wider text-[#F1F4F9]/55">
+              <div className="relative px-4 py-3.5 pl-5">
+                <span className="absolute top-3.5 bottom-3.5 left-0 w-0.5 bg-[#F59E0B]" />
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
                   Verification Link
                 </div>
-                <div className="mt-1 text-sm font-bold text-[#0EA5E9]">Direct Exam Synced</div>
+                <div className="mt-1 text-sm font-bold text-[#F59E0B]">Direct Exam Synced</div>
               </div>
             </div>
           </section>
 
           <section className="sb-workbench">
-            <div className="flex items-center justify-between border-b border-[#3B4D7A]/24 bg-[#12182B] px-6 py-4">
+            <div className="flex items-center justify-between border-b border-[#3B4D7A]/28 bg-[#0E1325] px-6 py-4">
               <h2 className="text-base font-semibold text-white">
                 Curriculum Modules &amp; Labs
               </h2>
@@ -100,15 +103,15 @@ export default async function CourseDetailPage({
               </span>
             </div>
 
-            <div className="divide-y divide-[#3B4D7A]/22">
+            <div className="divide-y divide-[#3B4D7A]/26">
               {course.lessons.map((lesson, idx) => (
                 <Link
                   key={lesson.id}
                   href={`/courses/${course.id}/learn/${lesson.id}`}
-                  className="group flex items-center justify-between gap-4 px-6 py-4 transition-colors hover:bg-[#192038]/60"
+                  className="group flex items-center justify-between gap-4 px-6 py-4 transition-colors hover:bg-[#1E2747]/45"
                 >
                   <div className="flex items-start gap-4">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#3B4D7A]/32 bg-[#12182B] font-mono text-xs font-bold tabular-nums text-[#0EA5E9]">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#3B4D7A]/42 bg-[#0E1325] font-mono text-xs font-bold tabular-nums text-[#0EA5E9] transition-colors group-hover:border-[#0EA5E9]/70">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                     <div>

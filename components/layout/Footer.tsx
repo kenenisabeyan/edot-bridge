@@ -30,7 +30,7 @@ const footerLinks = {
 
 export default function Footer() {
   return (
-    <footer className="w-full border-t border-[#3B4D7A]/25 bg-[#12182B] text-[#F1F4F9]">
+    <footer className="w-full border-t border-[#3B4D7A]/34 bg-[#0E1325] text-[#F1F4F9]">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         {/* Flush Dispatch Band Separated by Clean Seam */}
         <div className="mb-12 flex flex-col justify-between gap-6 border-b border-[#3B4D7A]/25 pb-10 lg:flex-row lg:items-center">

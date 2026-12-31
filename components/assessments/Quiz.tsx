@@ -127,10 +127,10 @@ export function Quiz({ assessment, onComplete }: QuizProps) {
               key={opt.text}
               type="button"
               onClick={() => selectOption(opt.text)}
-              className={`flex w-full cursor-pointer items-center justify-between gap-4 rounded-[10px] border p-4 text-left transition-colors ${
+              className={`group flex w-full cursor-pointer items-center justify-between gap-4 rounded-xl border p-4 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-all ${
                 isSelected
-                  ? "border-[#0EA5E9]/80 bg-[#0EA5E9]/12 text-white"
-                  : "border-[#3B4D7A]/30 bg-[#12182B] text-[#F1F4F9]/85 hover:border-[#0EA5E9]/60 hover:text-white"
+                  ? "border-[#0EA5E9]/85 bg-[#0EA5E9]/14 text-white shadow-[0_0_0_1px_rgba(14,165,233,0.22)]"
+                  : "border-[#3B4D7A]/36 bg-[#0E1325]/90 text-[#F1F4F9]/88 hover:border-[#0EA5E9]/65 hover:bg-[#161E37] hover:text-white"
               }`}
             >
               <div className="flex items-center gap-3.5">
@@ -138,7 +138,7 @@ export function Quiz({ assessment, onComplete }: QuizProps) {
                   className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md font-mono text-xs font-bold ${
                     isSelected
                       ? "bg-[#0EA5E9] text-[#151B30]"
-                      : "border border-[#3B4D7A]/35 bg-[#161D33] text-[#F1F4F9]/75"
+                      : "border border-[#3B4D7A]/42 bg-[#161D33] text-[#F1F4F9]/80 group-hover:border-[#0EA5E9]/60"
                   }`}
                 >
                   {OPTION_KEYS[idx] || idx + 1}

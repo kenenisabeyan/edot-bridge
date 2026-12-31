@@ -246,7 +246,7 @@ export default function CareerCoachPage() {
                   {
                     tag: "03 · BENCHMARK",
                     title: "ETB & Remote Salaries",
-                    prompt: "What are current junior-to-mid developer salaries in Ethiopia & remote?",
+                    prompt: "Ethiopia & remote junior-to-mid developer salary benchmarks",
                   },
                 ].map((starter) => (
                   <button

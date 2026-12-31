@@ -136,8 +136,6 @@ export default function LoginPage() {
         </form>
 
         <div className="mt-6 border-t border-[#3B4D7A]/22 pt-4 text-center text-xs text-[#F1F4F9]/70">
-          Already?{" "}
-          <span className="hidden" />
           New to SkillBridge?{" "}
           <Link href="/register" className="font-semibold text-[#0EA5E9] hover:underline">
             Create an account

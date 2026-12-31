@@ -110,13 +110,13 @@ export default function LearningPathsPage() {
       <div className="space-y-6">
         {ROADMAPS.map((track) => (
           <article key={track.id} className="sb-workbench">
-            <div className="flex flex-col justify-between gap-4 border-b border-[#3B4D7A]/24 bg-[#12182B] px-6 py-5 sm:px-8 md:flex-row md:items-center">
+            <div className="flex flex-col justify-between gap-4 border-b border-[#3B4D7A]/28 bg-[#0E1325] px-6 py-5 sm:px-8 md:flex-row md:items-center">
               <div>
                 <div className="flex flex-wrap items-center gap-2.5">
                   <span className="rounded bg-[#0EA5E9] px-2 py-0.5 font-mono text-[11px] font-bold text-[#151B30]">
                     {track.badge}
                   </span>
-                  <span className="text-xs font-medium text-[#F1F4F9]/60">{track.duration}</span>
+                  <span className="font-mono text-xs font-medium text-[#F1F4F9]/65">{track.duration}</span>
                 </div>
                 <h2 className="mt-2 text-xl font-bold tracking-tight text-white sm:text-2xl">
                   {track.title}
@@ -140,11 +140,11 @@ export default function LearningPathsPage() {
             </div>
 
             {/* Flush Seam-Divided Phase Columns */}
-            <div className="grid grid-cols-1 divide-y divide-[#3B4D7A]/24 md:grid-cols-3 md:divide-x md:divide-y-0">
+            <div className="grid grid-cols-1 divide-y divide-[#3B4D7A]/28 md:grid-cols-3 md:divide-x md:divide-y-0">
               {track.milestones.map((m) => (
-                <div key={m.step} className="p-6 sm:p-7">
+                <div key={m.step} className="group p-6 transition-colors hover:bg-[#1E2747]/35 sm:p-7">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-bold text-[#F59E0B]">
+                    <span className="rounded border border-[#F59E0B]/35 bg-[#F59E0B]/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#F59E0B]">
                       PHASE {m.step}
                     </span>
                     {track.id === "data" ? (
@@ -153,8 +153,10 @@ export default function LearningPathsPage() {
                       <IconCode className="h-4 w-4 text-[#0EA5E9]" />
                     )}
                   </div>
-                  <h3 className="sb-card-title mt-3">{m.title}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#F1F4F9]/75">{m.detail}</p>
+                  <h3 className="sb-card-title mt-3 transition-colors group-hover:text-[#0EA5E9]">
+                    {m.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#F1F4F9]/78">{m.detail}</p>
                 </div>
               ))}
             </div>

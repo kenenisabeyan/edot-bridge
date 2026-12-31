@@ -300,7 +300,7 @@ export default function EmployerDashboardPage() {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Verified Talent Roster */}
         <section className="sb-workbench lg:col-span-7">
-          <div className="flex flex-col gap-4 border-b border-[#3B4D7A]/24 bg-[#12182B] px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-4 border-b border-[#3B4D7A]/28 bg-[#0E1325] px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
             <h2 className="flex items-center gap-2 text-base font-semibold text-white">
               <IconAward className="h-4 w-4 text-[#F59E0B]" />
               Pre-Verified Candidates
@@ -318,57 +318,71 @@ export default function EmployerDashboardPage() {
             </div>
           </div>
 
-          <div className="divide-y divide-[#3B4D7A]/22">
-            {filteredCandidates.map((cand) => (
-              <div key={cand.verificationId} className="p-5 sm:px-6">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <div className="text-base font-semibold text-white">{cand.name}</div>
-                    <div className="text-xs text-[#F1F4F9]/65">{cand.roleFocus}</div>
-                  </div>
+          <div className="divide-y divide-[#3B4D7A]/24">
+            {filteredCandidates.map((cand) => {
+              const initials = cand.name
+                .split(" ")
+                .map((w) => w[0])
+                .join("");
+              return (
+                <div
+                  key={cand.verificationId}
+                  className="p-5 transition-colors hover:bg-[#1E2747]/35 sm:px-6"
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#3B4D7A]/45 bg-[#0E1325] font-mono text-xs font-bold text-[#0EA5E9]">
+                        {initials}
+                      </span>
+                      <div>
+                        <div className="text-base font-semibold text-white">{cand.name}</div>
+                        <div className="text-xs text-[#F1F4F9]/65">{cand.roleFocus}</div>
+                      </div>
+                    </div>
 
-                  <span className="rounded bg-[#0EA5E9] px-2.5 py-1 font-mono text-xs font-bold tabular-nums text-[#151B30]">
-                    {cand.score}%
-                  </span>
-                </div>
-
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {cand.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded border border-[#3B4D7A]/32 bg-[#12182B] px-2 py-0.5 text-[11px] text-[#F1F4F9]/85"
-                    >
-                      {skill}
+                    <span className="rounded-md bg-[#0EA5E9] px-2.5 py-1 font-mono text-xs font-bold tabular-nums text-[#151B30]">
+                      {cand.score}% Verified
                     </span>
-                  ))}
-                </div>
+                  </div>
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="font-mono text-[#0EA5E9]">{cand.verificationId}</span>
-                  <div className="flex gap-2">
-                    <Link
-                      href={`/verify/${cand.verificationId}`}
-                      className="btn-cyan-outline h-8 px-3 text-[11px]"
-                    >
-                      Audit Credential
-                    </Link>
-                    <Link
-                      href={`/portfolio/${cand.handle}`}
-                      className="btn-cyan-outline h-8 px-3 text-[11px]"
-                    >
-                      Portfolio
-                      <IconArrowRight className="h-3 w-3" />
-                    </Link>
+                  <div className="mt-3.5 flex flex-wrap gap-1.5">
+                    {cand.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="rounded-md border border-[#3B4D7A]/38 bg-[#0E1325] px-2.5 py-0.5 font-mono text-[11px] text-[#F1F4F9]/88"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="font-mono text-[#0EA5E9]">{cand.verificationId}</span>
+                    <div className="flex gap-2">
+                      <Link
+                        href={`/verify/${cand.verificationId}`}
+                        className="btn-cyan-outline h-8 px-3 text-[11px]"
+                      >
+                        Audit Credential
+                      </Link>
+                      <Link
+                        href={`/portfolio/${cand.handle}`}
+                        className="btn-cyan-outline h-8 px-3 text-[11px]"
+                      >
+                        Portfolio
+                        <IconArrowRight className="h-3 w-3" />
+                      </Link>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 
         {/* Active Requisitions Sidebar */}
         <section className="sb-workbench lg:col-span-5">
-          <div className="flex items-center justify-between border-b border-[#3B4D7A]/24 bg-[#12182B] px-6 py-4">
+          <div className="flex items-center justify-between border-b border-[#3B4D7A]/28 bg-[#0E1325] px-6 py-4">
             <h2 className="flex items-center gap-2 text-base font-semibold text-white">
               <IconBriefcase className="h-4 w-4 text-[#0EA5E9]" />
               Active Openings
@@ -378,11 +392,14 @@ export default function EmployerDashboardPage() {
             </Link>
           </div>
 
-          <div className="divide-y divide-[#3B4D7A]/22">
+          <div className="divide-y divide-[#3B4D7A]/24">
             {allJobs.map((job) => {
               const isCustom = customJobs.some((c) => c.id === job.id);
               return (
-                <div key={job.id} className="flex items-center justify-between gap-3 px-6 py-4">
+                <div
+                  key={job.id}
+                  className="flex items-center justify-between gap-3 px-6 py-4 transition-colors hover:bg-[#1E2747]/35"
+                >
                   <Link href={`/jobs/${job.id}`} className="min-w-0 flex-1 hover:text-[#0EA5E9]">
                     <div className="flex items-center gap-2">
                       <span className="truncate text-sm font-semibold text-white">{job.title}</span>
