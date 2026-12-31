@@ -88,6 +88,23 @@ const CATEGORIES = [
   "Localization",
 ] as const;
 
+function renderFormattedCopy(text: string) {
+  const parts = text.split(/(`[^`]+`)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
+      return (
+        <code
+          key={idx}
+          className="mx-0.5 rounded border border-[#3B4D7A]/45 bg-[#0E1325] px-1.5 py-0.5 font-mono text-[12px] font-medium text-[#0EA5E9]"
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return <span key={idx}>{part}</span>;
+  });
+}
+
 export default function ForumPage() {
   const [topics, setTopics] = useState<ForumTopic[]>(INITIAL_TOPICS);
   const [upvotedIds, setUpvotedIds] = useState<string[]>([]);
@@ -314,7 +331,9 @@ export default function ForumPage() {
                     {topic.title}
                   </button>
 
-                  <p className="mt-2 text-sm leading-relaxed text-[#F1F4F9]/78">{topic.summary}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#F1F4F9]/80">
+                    {renderFormattedCopy(topic.summary)}
+                  </p>
 
                   <div className="mt-4 flex items-center gap-4">
                     <button
@@ -329,7 +348,7 @@ export default function ForumPage() {
                   </div>
 
                   {isOpen && (
-                    <div className="mt-5 space-y-3 border-t border-[#3B4D7A]/22 pt-4">
+                    <div className="mt-5 space-y-3 border-t border-[#3B4D7A]/26 pt-4">
                       {topic.replies.length === 0 ? (
                         <div className="text-xs text-[#F1F4F9]/55">
                           No replies yet. Add the first architectural response below.
@@ -338,14 +357,16 @@ export default function ForumPage() {
                         topic.replies.map((reply) => (
                           <div
                             key={reply.id}
-                            className="border-l-2 border-[#0EA5E9]/50 pl-4 py-1"
+                            className="rounded-lg border border-[#3B4D7A]/26 bg-[#0E1325]/65 px-4 py-3"
                           >
                             <div className="flex items-center justify-between text-xs text-[#F1F4F9]/55">
-                              <span className="font-semibold text-[#0EA5E9]">@{reply.author}</span>
+                              <span className="font-mono font-semibold text-[#0EA5E9]">
+                                @{reply.author}
+                              </span>
                               <span>{reply.timestamp}</span>
                             </div>
-                            <p className="mt-1 text-sm leading-relaxed text-[#F1F4F9]/88">
-                              {reply.body}
+                            <p className="mt-1.5 text-sm leading-relaxed text-[#F1F4F9]/88">
+                              {renderFormattedCopy(reply.body)}
                             </p>
                           </div>
                         ))

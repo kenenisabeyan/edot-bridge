@@ -147,10 +147,10 @@ export default function LeaderboardPage() {
                     <span
                       className={`inline-flex h-8 w-8 items-center justify-center rounded-lg font-mono text-xs font-bold tabular-nums ${
                         row.rank === 1
-                          ? "bg-[#F59E0B] text-[#151B30]"
+                          ? "bg-gradient-to-br from-[#FBBF24] to-[#F59E0B] text-[#151B30] ring-2 ring-[#F59E0B]/35 shadow-[0_0_16px_-2px_rgba(245,158,11,0.45)]"
                           : row.rank === 2
-                            ? "bg-[#0EA5E9] text-[#151B30]"
-                            : "border border-[#3B4D7A]/35 bg-[#12182B] text-white"
+                            ? "bg-gradient-to-br from-[#38BDF8] to-[#0EA5E9] text-[#151B30] ring-2 ring-[#0EA5E9]/35"
+                            : "border border-[#3B4D7A]/45 bg-[#0E1325] text-white"
                       }`}
                     >
                       {String(row.rank).padStart(2, "0")}

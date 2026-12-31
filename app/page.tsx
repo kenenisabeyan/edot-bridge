@@ -271,9 +271,9 @@ export default function Home() {
             </div>
 
             {workbenchTab === "code" && (
-              <div className="grid grid-cols-1 divide-y divide-[#3B4D7A]/26 md:grid-cols-12 md:divide-x md:divide-y-0">
+              <div className="grid grid-cols-1 divide-y divide-[#3B4D7A]/32 md:grid-cols-12 md:divide-x md:divide-y-0">
                 {/* Left IDE Code Pane */}
-                <div className="flex min-w-0 flex-col justify-between p-4 sm:p-5 md:col-span-7">
+                <div className="flex min-w-0 flex-col justify-between bg-[#0E1325] p-4 sm:p-5 md:col-span-7">
                   <div>
                     <div className="mb-3.5 flex items-center justify-between gap-2 border-b border-[#3B4D7A]/22 pb-2.5 text-xs">
                       <div className="flex min-w-0 items-center gap-2 font-mono">
@@ -460,36 +460,37 @@ export default function Home() {
       <LiveCommunityPulse />
 
       {/* ── 3. Architectural Metrics Strip (Flush Hairline Rules) ── */}
-      <section className="border-b border-[#3B4D7A]/25 bg-[#151B30]">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 divide-y divide-[#3B4D7A]/24 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+      <section className="border-b border-[#3B4D7A]/30 bg-[#13192D]">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 divide-y divide-[#3B4D7A]/28 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
           {[
-            { value: "10,000+", label: "Active Learners", sub: "30+ emerging tech hubs", accent: "text-white" },
-            { value: "4 Languages", label: "Synced Native UI", sub: "Oromoo, Amharic, Swahili & EN", accent: "text-[#0EA5E9]" },
-            { value: "7 Code Labs", label: "Browser Assertions", sub: "Live execution across 3 tracks", accent: "text-white" },
-            { value: "4 Exams", label: "Verified Benchmarks", sub: "Auto-syncs to Job Skill Match", accent: "text-[#F59E0B]" },
+            { value: "10,000+", label: "Active Learners", sub: "30+ emerging tech hubs", accent: "text-white", bar: "bg-[#3B4D7A]" },
+            { value: "4 Languages", label: "Synced Native UI", sub: "Oromoo, Amharic, Swahili & EN", accent: "text-[#0EA5E9]", bar: "bg-[#0EA5E9]" },
+            { value: "7 Code Labs", label: "Browser Assertions", sub: "Live execution across 3 tracks", accent: "text-white", bar: "bg-[#3B4D7A]" },
+            { value: "4 Exams", label: "Verified Benchmarks", sub: "Auto-syncs to Job Skill Match", accent: "text-[#F59E0B]", bar: "bg-[#F59E0B]" },
           ].map((stat) => (
-            <div key={stat.label} className="px-6 py-8 text-left sm:py-10">
+            <div key={stat.label} className="relative px-6 py-7 text-left sm:py-8">
+              <span className={`mb-3 block h-0.5 w-8 rounded-full ${stat.bar}`} />
               <p
-                className={`mb-1 text-2xl font-bold tracking-tight tabular-nums sm:text-3xl ${stat.accent}`}
+                className={`mb-1 font-mono text-2xl font-bold tracking-tight tabular-nums sm:text-3xl ${stat.accent}`}
               >
                 {stat.value}
               </p>
               <p className="text-sm font-semibold text-white">{stat.label}</p>
-              <p className="mt-0.5 text-xs text-[#F1F4F9]/60">{stat.sub}</p>
+              <p className="mt-0.5 text-xs text-[#F1F4F9]/62">{stat.sub}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* ── 4. Platform Capabilities Bento (Flush Hairline Grid) ── */}
-      <section className="bg-[#151B30] px-4 py-20 sm:px-6">
+      <section className="bg-[#151B30] px-4 py-14 sm:px-6 sm:py-16">
         <div className="mx-auto max-w-6xl">
-          <div className="mb-10 max-w-2xl">
-            <div className="sb-kicker mb-2">
+          <div className="mb-8 max-w-2xl">
+            <div className="sb-kicker mb-2.5">
               <span className="h-1.5 w-1.5 rounded-full bg-[#0EA5E9]" />
               <span>Integrated Platform Architecture</span>
             </div>
-            <h2 className="sb-section-title mb-3">
+            <h2 className="sb-section-title mb-2.5">
               Built to turn skill into verifiable proof of work.
             </h2>
             <p className="sb-lead">
@@ -497,11 +498,11 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-[#3B4D7A]/28 bg-[#12182B] lg:grid-cols-3">
+          <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-[#3B4D7A]/40 bg-gradient-to-b from-[#1A223E] to-[#13192F] shadow-[0_20px_50px_-20px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,255,255,0.09)] lg:grid-cols-3">
             {capabilities.map((cap, idx) => (
               <div
                 key={cap.title}
-                className={`${cap.span} flex flex-col justify-between gap-6 border-[#3B4D7A]/24 p-7 sm:p-8 ${
+                className={`${cap.span} group flex flex-col justify-between gap-6 border-[#3B4D7A]/30 p-6 transition-colors hover:bg-[#1E2747]/45 sm:p-7 ${
                   idx > 0 ? "border-t" : ""
                 } ${idx === 1 ? "lg:border-t-0 lg:border-l" : ""} ${
                   idx === 2 ? "lg:border-t" : ""
@@ -509,10 +510,10 @@ export default function Home() {
               >
                 <div>
                   <div className="mb-5 flex items-center justify-between gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#3B4D7A]/30 bg-[#161D33]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#3B4D7A]/45 bg-[#0E1325] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
                       {cap.icon}
                     </div>
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/60">
+                    <span className="rounded-md border border-[#3B4D7A]/32 bg-[#0E1325]/85 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#F1F4F9]/75">
                       {cap.metric}
                     </span>
                   </div>
@@ -521,7 +522,7 @@ export default function Home() {
                     {cap.kicker}
                   </p>
                   <h3 className="sb-card-title mb-2 text-lg">{cap.title}</h3>
-                  <p className="text-sm leading-relaxed text-[#F1F4F9]/75">{cap.desc}</p>
+                  <p className="text-sm leading-relaxed text-[#F1F4F9]/78">{cap.desc}</p>
                 </div>
 
                 {/* Clean Inline Micro-Visual Without Extra Nested Card Box */}
@@ -583,17 +584,17 @@ export default function Home() {
       </section>
 
       {/* ── 5. Unified Tabbed Interactive Studio ──────────────── */}
-      <section className="border-t border-[#3B4D7A]/24 bg-[#151B30] px-4 py-16 sm:px-6">
+      <section className="border-t border-[#3B4D7A]/28 bg-[#151B30] px-4 py-14 sm:px-6 sm:py-16">
         <div className="mx-auto max-w-6xl">
           <InteractiveStudioHub />
         </div>
       </section>
 
       {/* ── 6. 5-Step Verification Pipeline (Flush Divided Grid) ── */}
-      <section className="border-t border-[#3B4D7A]/24 bg-[#151B30] px-4 py-20 sm:px-6">
+      <section className="border-t border-[#3B4D7A]/28 bg-[#151B30] px-4 py-14 sm:px-6 sm:py-16">
         <div className="mx-auto max-w-6xl">
-          <div className="mb-10 max-w-2xl">
-            <div className="sb-kicker mb-2">
+          <div className="mb-8 max-w-2xl">
+            <div className="sb-kicker mb-2.5">
               <span className="h-1.5 w-1.5 rounded-full bg-[#0EA5E9]" />
               <span>Pipeline Workflow</span>
             </div>
@@ -602,14 +603,18 @@ export default function Home() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 divide-y divide-[#3B4D7A]/24 rounded-2xl border border-[#3B4D7A]/28 bg-[#12182B] sm:grid-cols-2 lg:grid-cols-5 lg:divide-x lg:divide-y-0">
+          <div className="grid grid-cols-1 divide-y divide-[#3B4D7A]/30 overflow-hidden rounded-2xl border border-[#3B4D7A]/40 bg-gradient-to-b from-[#19213C] to-[#13192F] shadow-[0_18px_46px_-20px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.08)] sm:grid-cols-2 lg:grid-cols-5 lg:divide-x lg:divide-y-0">
             {steps.map((s) => (
-              <div key={s.num} className="p-6">
-                <span className="mb-3 block font-mono text-xs font-bold text-[#0EA5E9]">
-                  STEP {s.num}
-                </span>
-                <h3 className="mb-1.5 text-base font-semibold text-white">{s.title}</h3>
-                <p className="text-xs leading-relaxed text-[#F1F4F9]/70">{s.desc}</p>
+              <div key={s.num} className="group p-6 transition-colors hover:bg-[#1E2747]/45">
+                <div className="mb-3 flex items-center gap-2">
+                  <span className="rounded border border-[#0EA5E9]/30 bg-[#0EA5E9]/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#0EA5E9]">
+                    STEP {s.num}
+                  </span>
+                </div>
+                <h3 className="mb-1.5 text-base font-semibold text-white transition-colors group-hover:text-[#0EA5E9]">
+                  {s.title}
+                </h3>
+                <p className="text-xs leading-relaxed text-[#F1F4F9]/75">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -617,19 +622,19 @@ export default function Home() {
       </section>
 
       {/* ── 7. Comparison Matrix & Concise FAQ ────────────────── */}
-      <section className="border-t border-[#3B4D7A]/24 bg-[#151B30] px-4 py-20 sm:px-6">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 lg:grid-cols-12">
+      <section className="border-t border-[#3B4D7A]/28 bg-[#151B30] px-4 py-14 sm:px-6 sm:py-16">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Comparison Table */}
           <div className="lg:col-span-7">
-            <h2 className="sb-section-title mb-6">SkillBridge vs. Traditional Bootcamps</h2>
+            <h2 className="sb-section-title mb-5">SkillBridge vs. Traditional Bootcamps</h2>
 
-            <div className="sb-panel overflow-hidden">
-              <div className="grid grid-cols-12 border-b border-[#3B4D7A]/28 bg-[#12182B] px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.12em]">
+            <div className="sb-workbench">
+              <div className="grid grid-cols-12 border-b border-[#3B4D7A]/34 bg-[#0E1325] px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.12em]">
                 <span className="col-span-4 text-[#F1F4F9]/55">Dimension</span>
                 <span className="col-span-4 text-[#0EA5E9]">SkillBridge</span>
                 <span className="col-span-4 text-[#F1F4F9]/50">Traditional</span>
               </div>
-              <div className="divide-y divide-[#3B4D7A]/22">
+              <div className="divide-y divide-[#3B4D7A]/26">
                 {comparisonData.map((row) => (
                   <div
                     key={row.feature}
@@ -639,7 +644,7 @@ export default function Home() {
                     <span className="col-span-4 font-semibold text-[#F59E0B]">
                       {row.skillbridge}
                     </span>
-                    <span className="col-span-4 text-[#F1F4F9]/60">{row.traditional}</span>
+                    <span className="col-span-4 text-[#F1F4F9]/62">{row.traditional}</span>
                   </div>
                 ))}
               </div>
@@ -648,15 +653,15 @@ export default function Home() {
 
           {/* Flush Seam FAQ Accordion */}
           <div className="lg:col-span-5">
-            <h2 className="sb-section-title mb-6">Common Questions</h2>
+            <h2 className="sb-section-title mb-5">Common Questions</h2>
 
-            <div className="divide-y divide-[#3B4D7A]/24 rounded-2xl border border-[#3B4D7A]/28 bg-[#12182B]">
+            <div className="divide-y divide-[#3B4D7A]/28 overflow-hidden rounded-2xl border border-[#3B4D7A]/40 bg-gradient-to-b from-[#19213C] to-[#13192F] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
               {faqs.map((faq, idx) => (
                 <div key={faq.q}>
                   <button
                     type="button"
                     onClick={() => setActiveFaq(activeFaq === idx ? null : idx)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-white transition-colors hover:text-[#0EA5E9]"
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-white transition-colors hover:bg-[#1E2747]/40 hover:text-[#0EA5E9]"
                   >
                     <span>{faq.q}</span>
                     <span className="shrink-0 font-mono text-base text-[#0EA5E9]">
@@ -664,7 +669,7 @@ export default function Home() {
                     </span>
                   </button>
                   {activeFaq === idx && (
-                    <div className="border-t border-[#3B4D7A]/18 px-5 pt-2 pb-4 text-xs leading-relaxed text-[#F1F4F9]/75 sm:text-sm">
+                    <div className="border-t border-[#3B4D7A]/22 bg-[#0E1325]/65 px-5 pt-3 pb-4 text-xs leading-relaxed text-[#F1F4F9]/78 sm:text-sm">
                       {faq.a}
                     </div>
                   )}
@@ -675,13 +680,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── 8. Focused Closing CTA ────────────────────────────── */}
-      <section className="border-t border-[#3B4D7A]/24 bg-[#12182B] px-4 py-20 sm:px-6">
-        <div className="mx-auto max-w-4xl text-center">
-          <h2 className="sb-section-title mb-4 text-3xl sm:text-4xl">
+      {/* ── 8. Focused Closing Architectural CTA ─────────────── */}
+      <section className="border-t border-[#3B4D7A]/28 bg-[#151B30] px-4 py-14 sm:px-6 sm:py-16">
+        <div className="sb-workbench sb-page-glow mx-auto max-w-6xl px-6 py-12 text-center sm:px-12 sm:py-14">
+          <div className="sb-kicker mb-3">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" />
+            <span>Open Developer Access</span>
+          </div>
+          <h2 className="sb-section-title mx-auto mb-3 max-w-2xl text-2xl sm:text-4xl">
             Start building verifiable engineering skills today.
           </h2>
-          <p className="mx-auto mb-8 max-w-xl text-sm text-[#F1F4F9]/75 sm:text-base">
+          <p className="mx-auto mb-8 max-w-xl text-sm text-[#F1F4F9]/78 sm:text-base">
             Access interactive browser coding labs, proctored skill assessments, and verified hiring pipelines free.
           </p>
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
