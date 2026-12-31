@@ -18,12 +18,12 @@ export default function BlogPage() {
           <article key={post.slug} className="sb-card group flex h-full flex-col overflow-hidden p-0">
             <div className="h-1 w-full bg-gradient-to-r from-[#0EA5E9]/70 via-[#0EA5E9]/25 to-transparent transition-opacity group-hover:from-[#F59E0B]" />
             <div className="flex flex-1 flex-col p-6 sm:p-7">
-              <div className="flex items-center justify-between gap-2 border-b border-[#3B4D7A]/26 pb-3.5 text-xs">
-                <span className="font-mono font-semibold text-[#0EA5E9]">
+              <div className="flex items-center justify-between gap-2 border-b border-[#3B4D7A]/26 pb-3.5 text-[11px]">
+                <span className="truncate font-mono font-semibold text-[#0EA5E9]">
                   {String(idx + 1).padStart(2, "0")} · {post.category}
                 </span>
-                <span className="inline-flex items-center gap-1 text-[#F1F4F9]/60">
-                  <IconClock className="h-3.5 w-3.5" />
+                <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[#F1F4F9]/60">
+                  <IconClock className="h-3.5 w-3.5 shrink-0" />
                   {post.readTime}
                 </span>
               </div>
