@@ -57,7 +57,7 @@ export default function Header() {
               href="/"
               className="group flex shrink-0 items-center gap-2.5 text-lg font-bold tracking-tight"
             >
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0EA5E9] text-[#151B30] transition-all group-hover:brightness-110">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#38BDF8] to-[#0EA5E9] text-[#151B30] shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] transition-all group-hover:brightness-110">
                 <IconBrandMark size={18} />
               </div>
               <span className="font-extrabold tracking-tight text-white">
@@ -94,11 +94,11 @@ export default function Header() {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Open quick search"
-              className="hidden h-9 cursor-pointer items-center gap-2 rounded-[10px] border border-[#3B4D7A]/35 bg-[#12182B] px-3 text-xs font-medium text-[#F1F4F9]/75 transition-colors hover:border-[#0EA5E9]/60 hover:text-white md:flex"
+              className="hidden h-9 cursor-pointer items-center gap-2 rounded-[10px] border border-[#3B4D7A]/44 bg-[#0E1325] px-3 text-xs font-medium text-[#F1F4F9]/78 shadow-[inset_0_1px_2px_rgba(0,0,0,0.3)] transition-colors hover:border-[#0EA5E9]/70 hover:text-white md:flex"
             >
               <IconSearch size={13} className="text-[#0EA5E9]" />
               <span className="hidden xl:inline">Search...</span>
-              <kbd className="rounded border border-[#3B4D7A]/40 bg-[#161D33] px-1.5 py-0.5 font-mono text-[10px] text-[#F1F4F9]/65">
+              <kbd className="rounded border border-[#3B4D7A]/45 bg-[#161D33] px-1.5 py-0.5 font-mono text-[10px] text-[#F1F4F9]/68">
                 ⌘K
               </kbd>
             </button>
@@ -107,7 +107,7 @@ export default function Header() {
               type="button"
               onClick={cycleLang}
               title="Switch UI & curriculum language (English / Afaan Oromoo / Amharic / Kiswahili)"
-              className="hidden h-9 cursor-pointer items-center gap-1.5 rounded-[10px] border border-[#3B4D7A]/35 bg-[#12182B] px-3 text-xs font-medium text-[#F1F4F9] transition-colors hover:border-[#0EA5E9]/60 sm:flex"
+              className="hidden h-9 cursor-pointer items-center gap-1.5 rounded-[10px] border border-[#3B4D7A]/44 bg-[#0E1325] px-3 text-xs font-medium text-[#F1F4F9] shadow-[inset_0_1px_2px_rgba(0,0,0,0.3)] transition-colors hover:border-[#0EA5E9]/70 sm:flex"
             >
               <IconGlobe size={13} className="text-[#0EA5E9]" />
               <span>{LANGUAGE_LABELS[lang]}</span>

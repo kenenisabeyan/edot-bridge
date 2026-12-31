@@ -112,7 +112,7 @@ export function LessonCodePlayground({
   return (
     <section className="sb-workbench">
       {/* Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#3B4D7A]/26 bg-[#12182B] px-5 py-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#3B4D7A]/28 bg-[#0E1325] px-5 py-3.5">
         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0EA5E9]">
           <IconTerminal className="h-4 w-4" />
           <span>{headingLabel}</span>
@@ -150,8 +150,8 @@ export function LessonCodePlayground({
       <div className="p-5 sm:p-6">
         <p className="mb-4 text-sm leading-relaxed text-[#F1F4F9]/88">{playground.prompt}</p>
 
-        <div className="overflow-hidden rounded-xl border border-[#3B4D7A]/32 bg-[#0F1426]">
-          <div className="flex items-center justify-between border-b border-[#3B4D7A]/24 bg-[#12182B] px-4 py-2 font-mono text-[11px] text-[#F1F4F9]/55">
+        <div className="overflow-hidden rounded-xl border border-[#3B4D7A]/36 bg-[#0E1325]">
+          <div className="flex items-center justify-between border-b border-[#3B4D7A]/28 bg-[#12182B] px-4 py-2 font-mono text-[11px] text-[#F1F4F9]/58">
             <span className="inline-flex items-center gap-1.5">
               <IconCode className="h-3.5 w-3.5 text-[#0EA5E9]" />
               challenge.js · ES Runtime
