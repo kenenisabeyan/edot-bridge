@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useLanguage, type AppLanguage } from "@/lib/language-context";
+import { mockJobs } from "@/lib/mock-data/jobs";
+import { computeJobSkillMatch } from "@/lib/skill-match";
 import { LiveCommunityPulse } from "@/components/home/LiveCommunityPulse";
 import { InteractiveStudioHub } from "@/components/home/InteractiveStudioHub";
 import {
@@ -152,17 +154,114 @@ const faqs = [
 
 type HeroWorkbenchTab = "code" | "match" | "audit";
 
+const STACK_TOGGLES = [
+  "React",
+  "TypeScript",
+  "Tailwind",
+  "Next.js",
+  "Python",
+  "Pandas",
+  "SQL",
+  "PostgreSQL",
+] as const;
+
 export default function Home() {
   const { lang: globalLang, setLang: setGlobalLang, ui } = useLanguage();
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
-  const [codeRan, setCodeRan] = useState(false);
   const [workbenchTab, setWorkbenchTab] = useState<HeroWorkbenchTab>("code");
+
+  // Interactive Tab 1: Real JS Assertion Runner
+  const [testOutcome, setTestOutcome] = useState<{
+    passed: boolean;
+    message: string;
+    durationMs: string;
+  } | null>(null);
+
+  // Interactive Tab 2: Live Dynamic Job Skill Matcher
+  const [selectedStack, setSelectedStack] = useState<string[]>([
+    "React",
+    "TypeScript",
+    "Tailwind",
+  ]);
+
+  // Interactive Tab 3: Live Credential Audit Probe
+  const [auditId, setAuditId] = useState("ver_abc123");
+  const [auditLoading, setAuditLoading] = useState(false);
+  const [auditResult, setAuditResult] = useState<{
+    status: number;
+    payload: Record<string, unknown>;
+  }>({
+    status: 200,
+    payload: {
+      valid: true,
+      verificationId: "ver_abc123",
+      name: "Kenenisa Beyan",
+      skill: "React Fundamentals Assessment",
+      score: 85,
+      issuedAt: "2026-05-15",
+      source: "registry",
+    },
+  });
 
   const activeLang: DemoLang =
     globalLang === "om" || globalLang === "am" || globalLang === "sw" || globalLang === "en"
       ? globalLang
       : "om";
   const currentDemo = heroDemos[activeLang];
+
+  function runHeroAssertion() {
+    const start = performance.now();
+    const expectedId = `SB-2026-${activeLang.toUpperCase()}`;
+    const fn = new Function(
+      `"use strict";
+       const score = 98;
+       const verified = true;
+       function verifyCredential(code) { return { valid: code.startsWith("SB-2026-"), code, score, verified }; }
+       return verifyCredential(${JSON.stringify(expectedId)});`
+    );
+    const output = fn() as { valid: boolean; code: string; score: number; verified: boolean };
+    const elapsed = Math.max(0.1, performance.now() - start).toFixed(1);
+    const passed = output.valid && output.score >= 70 && output.verified;
+    setTestOutcome({
+      passed,
+      message: `PASS  3/3 assertions verified (${output.code})`,
+      durationMs: `${elapsed}ms`,
+    });
+  }
+
+  function toggleHeroSkill(skill: string) {
+    setSelectedStack((prev) =>
+      prev.includes(skill) ? prev.filter((item) => item !== skill) : [...prev, skill]
+    );
+  }
+
+  const liveMatchedJobs = useMemo(() => {
+    const csv = selectedStack.join(", ");
+    return mockJobs
+      .map((job) => ({
+        job,
+        match: computeJobSkillMatch(job, [], [], csv),
+      }))
+      .sort((a, b) => b.match.score - a.match.score)
+      .slice(0, 3);
+  }, [selectedStack]);
+
+  async function probeCertificateApi(targetId: string) {
+    setAuditId(targetId);
+    setAuditLoading(true);
+    try {
+      const res = await fetch(`/api/certificates/${encodeURIComponent(targetId)}`);
+      const json = (await res.json()) as Record<string, unknown>;
+      setAuditResult({ status: res.status, payload: json });
+    } catch {
+      setAuditResult({
+        status: 503,
+        payload: { valid: false, error: "Verification probe unavailable offline" },
+      });
+    } finally {
+      setAuditLoading(false);
+    }
+  }
 
   return (
     <div className="min-h-screen bg-[#151B30] text-[#F1F4F9]">
@@ -275,7 +374,7 @@ export default function Home() {
                 {/* Left IDE Code Pane */}
                 <div className="flex min-w-0 flex-col justify-between bg-[#0E1325] p-4 sm:p-5 md:col-span-7">
                   <div>
-                    <div className="mb-3.5 flex items-center justify-between gap-2 border-b border-[#3B4D7A]/22 pb-2.5 text-xs">
+                    <div className="mb-3.5 flex items-center justify-between gap-2 border-b border-[#3B4D7A]/26 pb-2.5 text-xs">
                       <div className="flex min-w-0 items-center gap-2 font-mono">
                         <IconCode size={14} className="shrink-0 text-[#0EA5E9]" />
                         <span className="truncate font-semibold text-white">App.tsx</span>
@@ -283,10 +382,7 @@ export default function Home() {
                       </div>
                       <button
                         type="button"
-                        onClick={() => {
-                          setCodeRan(true);
-                          setTimeout(() => setCodeRan(false), 4000);
-                        }}
+                        onClick={runHeroAssertion}
                         className="btn-cyan-solid h-7 shrink-0 px-3 text-[11px]"
                       >
                         <IconPlay size={11} />
@@ -294,23 +390,37 @@ export default function Home() {
                       </button>
                     </div>
 
-                    <pre className="font-mono-code max-w-full overflow-x-auto py-1 text-xs leading-relaxed text-[#F1F4F9]">
-                      <span className="text-[#0EA5E9]">{currentDemo.codeComment}</span>
-                      {"\n"}
-                      <span className="text-[#F59E0B]">import</span> {"{ useState }"}{" "}
-                      <span className="text-[#F59E0B]">from</span>{" "}
-                      <span className="text-[#0EA5E9]">&quot;react&quot;</span>;{"\n\n"}
-                      {currentDemo.codeSnippet}
-                    </pre>
+                    <div className="flex gap-3 py-1">
+                      <div
+                        aria-hidden="true"
+                        className="select-none border-r border-[#3B4D7A]/24 pr-3 text-right font-mono text-[11px] leading-relaxed text-[#F1F4F9]/30"
+                      >
+                        {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+                          <div key={n}>{n}</div>
+                        ))}
+                      </div>
+                      <pre className="font-mono-code max-w-full flex-1 overflow-x-auto text-xs leading-relaxed text-[#F1F4F9]">
+                        <span className="text-[#0EA5E9]">{currentDemo.codeComment}</span>
+                        {"\n"}
+                        <span className="text-[#F59E0B]">import</span> {"{ useState }"}{" "}
+                        <span className="text-[#F59E0B]">from</span>{" "}
+                        <span className="text-[#0EA5E9]">&quot;react&quot;</span>;{"\n"}
+                        {currentDemo.codeSnippet}
+                      </pre>
+                    </div>
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#3B4D7A]/22 pt-3 font-mono text-[11px]">
-                    <span className={codeRan ? "text-[#0EA5E9]" : "text-[#F1F4F9]/55"}>
-                      {codeRan
-                        ? "PASS  4/4 assertions verified (12ms)"
+                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#3B4D7A]/24 pt-3 font-mono text-[11px]">
+                    <span className={testOutcome?.passed ? "text-[#0EA5E9]" : "text-[#F1F4F9]/55"}>
+                      {testOutcome
+                        ? testOutcome.message
                         : "$ Ready — click Run Test"}
                     </span>
-                    {codeRan && <span className="shrink-0 font-bold text-[#F59E0B]">98%</span>}
+                    {testOutcome && (
+                      <span className="shrink-0 font-bold text-[#F59E0B]">
+                        98% · {testOutcome.durationMs}
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -371,53 +481,67 @@ export default function Home() {
             )}
 
             {workbenchTab === "match" && (
-              <div className="space-y-4 p-5 sm:p-6">
-                <div className="flex items-center justify-between border-b border-[#3B4D7A]/22 pb-3 text-xs">
-                  <span className="font-mono text-[#0EA5E9]">
-                    GET /api/match-jobs?skills=React,TypeScript,Tailwind
+              <div className="space-y-4 bg-[#0E1325] p-5 sm:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#3B4D7A]/26 pb-3 text-xs">
+                  <span className="truncate font-mono text-[#0EA5E9]">
+                    GET /api/match-jobs?skills=
+                    {selectedStack.length > 0 ? selectedStack.join(",") : "none"}
                   </span>
-                  <Link href="/jobs" className="font-semibold text-[#F59E0B] hover:underline">
+                  <Link href="/jobs" className="shrink-0 font-semibold text-[#F59E0B] hover:underline">
                     Open Job Board →
                   </Link>
                 </div>
-                <div className="divide-y divide-[#3B4D7A]/22 rounded-xl border border-[#3B4D7A]/28 bg-[#12182B]">
-                  {[
-                    {
-                      title: "Frontend Developer — TechCorp Ethiopia",
-                      stack: "React · TypeScript · Tailwind",
-                      score: 100,
-                      href: "/jobs/job1",
-                    },
-                    {
-                      title: "Junior UI Engineer — Addis FinTech Labs",
-                      stack: "React · JavaScript · Tailwind",
-                      score: 67,
-                      href: "/jobs/job5",
-                    },
-                    {
-                      title: "Full Stack Developer — Innovate Hub",
-                      stack: "React · Next.js · PostgreSQL",
-                      score: 33,
-                      href: "/jobs/job3",
-                    },
-                  ].map((item) => (
+
+                {/* Toggleable Live Stack Filter Pills */}
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="mr-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#F1F4F9]/50">
+                    Simulate Stack:
+                  </span>
+                  {STACK_TOGGLES.map((skill) => {
+                    const active = selectedStack.includes(skill);
+                    return (
+                      <button
+                        key={skill}
+                        type="button"
+                        onClick={() => toggleHeroSkill(skill)}
+                        className={`cursor-pointer rounded-md border px-2 py-0.5 font-mono text-[11px] font-semibold transition-colors ${
+                          active
+                            ? "border-[#0EA5E9]/75 bg-[#0EA5E9]/16 text-[#0EA5E9]"
+                            : "border-[#3B4D7A]/38 bg-[#141A30] text-[#F1F4F9]/65 hover:border-[#0EA5E9]/50 hover:text-white"
+                        }`}
+                      >
+                        {active ? "✓ " : "+ "}
+                        {skill}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="divide-y divide-[#3B4D7A]/26 overflow-hidden rounded-xl border border-[#3B4D7A]/34 bg-[#141A31]">
+                  {liveMatchedJobs.map(({ job, match }) => (
                     <Link
-                      key={item.title}
-                      href={item.href}
-                      className="flex items-center justify-between gap-4 px-4 py-3 text-xs transition-colors hover:bg-[#192038]"
+                      key={job.id}
+                      href={`/jobs/${job.id}`}
+                      className="flex items-center justify-between gap-4 px-4 py-3 text-xs transition-colors hover:bg-[#1E2747]/45"
                     >
-                      <div>
-                        <div className="font-semibold text-white">{item.title}</div>
-                        <div className="font-mono text-[11px] text-[#F1F4F9]/60">{item.stack}</div>
+                      <div className="min-w-0">
+                        <div className="truncate font-semibold text-white">
+                          {job.title} — {job.company}
+                        </div>
+                        <div className="truncate font-mono text-[11px] text-[#F1F4F9]/60">
+                          {job.requiredSkills.join(" · ")}
+                        </div>
                       </div>
                       <span
                         className={`shrink-0 rounded px-2 py-0.5 font-mono text-xs font-bold tabular-nums ${
-                          item.score >= 67
+                          match.score >= 67
                             ? "bg-[#0EA5E9] text-[#151B30]"
-                            : "bg-[#F59E0B] text-[#151B30]"
+                            : match.score > 0
+                              ? "bg-[#F59E0B] text-[#151B30]"
+                              : "border border-[#3B4D7A]/40 bg-[#0E1325] text-[#F1F4F9]/65"
                         }`}
                       >
-                        {item.score}%
+                        {match.score}%
                       </span>
                     </Link>
                   ))}
@@ -426,29 +550,56 @@ export default function Home() {
             )}
 
             {workbenchTab === "audit" && (
-              <div className="space-y-4 p-5 sm:p-6">
-                <div className="flex items-center justify-between border-b border-[#3B4D7A]/22 pb-3 text-xs">
-                  <span className="font-mono text-[#0EA5E9]">
-                    GET /api/certificates/ver_abc123
-                  </span>
-                  <Link href="/verify/ver_abc123" className="font-semibold text-[#F59E0B] hover:underline">
+              <div className="space-y-4 bg-[#0E1325] p-5 sm:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#3B4D7A]/26 pb-3 text-xs">
+                  <div className="flex items-center gap-2 font-mono">
+                    <span
+                      className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
+                        auditResult.status === 200
+                          ? "bg-[#0EA5E9] text-[#151B30]"
+                          : "bg-[#F59E0B] text-[#151B30]"
+                      }`}
+                    >
+                      {auditResult.status}
+                    </span>
+                    <span className="text-[#0EA5E9]">
+                      GET /api/certificates/{auditId}
+                    </span>
+                  </div>
+                  <Link
+                    href={`/verify/${auditId === "ver_abc123" ? "ver_abc123" : ""}`}
+                    className="font-semibold text-[#F59E0B] hover:underline"
+                  >
                     Verify Public Record →
                   </Link>
                 </div>
-                <pre className="font-mono-code overflow-x-auto rounded-xl border border-[#3B4D7A]/28 bg-[#0F1426] p-4 text-xs leading-relaxed text-[#F1F4F9]">
-                  {JSON.stringify(
-                    {
-                      valid: true,
-                      verificationId: "ver_abc123",
-                      name: "Kenenisa Beyan",
-                      skill: "React Fundamentals Assessment",
-                      score: 85,
-                      issuedAt: "2026-05-15",
-                      source: "registry",
-                    },
-                    null,
-                    2
-                  )}
+
+                <div className="flex flex-wrap items-center gap-2">
+                  {[
+                    { id: "ver_abc123", label: "ver_abc123 (Valid)" },
+                    { id: "ver_invalid_demo", label: "ver_invalid_demo (404)" },
+                  ].map((probe) => {
+                    const active = auditId === probe.id;
+                    return (
+                      <button
+                        key={probe.id}
+                        type="button"
+                        disabled={auditLoading}
+                        onClick={() => probeCertificateApi(probe.id)}
+                        className={`cursor-pointer rounded-md border px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
+                          active
+                            ? "border-[#0EA5E9]/75 bg-[#0EA5E9]/16 text-[#0EA5E9]"
+                            : "border-[#3B4D7A]/38 bg-[#141A30] text-[#F1F4F9]/75 hover:border-[#0EA5E9]/55"
+                        }`}
+                      >
+                        {probe.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <pre className="font-mono-code overflow-x-auto rounded-xl border border-[#3B4D7A]/34 bg-[#141A31] p-4 text-xs leading-relaxed text-[#F1F4F9]">
+                  {JSON.stringify(auditResult.payload, null, 2)}
                 </pre>
               </div>
             )}

@@ -226,7 +226,7 @@ export default function LessonPlayerPage({
         {/* Sticky Module Outline Sidebar */}
         <aside className="lg:col-span-4">
           <div className="sb-workbench sticky top-24">
-            <div className="flex items-center justify-between border-b border-[#3B4D7A]/24 bg-[#12182B] px-5 py-4">
+            <div className="flex items-center justify-between border-b border-[#3B4D7A]/28 bg-[#0E1325] px-5 py-4">
               <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-white">
                 Module Outline
               </h2>
@@ -235,7 +235,7 @@ export default function LessonPlayerPage({
               </span>
             </div>
 
-            <nav className="divide-y divide-[#3B4D7A]/20">
+            <nav className="divide-y divide-[#3B4D7A]/24">
               {course.lessons.map((item, idx) => {
                 const active = item.id === lesson.id;
                 const done = completedLessons.includes(`${course.id}:${item.id}`);
@@ -245,8 +245,8 @@ export default function LessonPlayerPage({
                     href={`/courses/${course.id}/learn/${item.id}`}
                     className={`flex items-center justify-between gap-3 px-5 py-3.5 transition-colors ${
                       active
-                        ? "border-l-2 border-[#0EA5E9] bg-[#192038] text-white"
-                        : "text-[#F1F4F9]/75 hover:bg-[#161D33] hover:text-white"
+                        ? "border-l-2 border-[#0EA5E9] bg-[#0EA5E9]/10 text-white"
+                        : "text-[#F1F4F9]/75 hover:bg-[#1E2747]/45 hover:text-white"
                     }`}
                   >
                     <div className="flex min-w-0 items-center gap-3">
@@ -255,15 +255,15 @@ export default function LessonPlayerPage({
                           done
                             ? "bg-[#0EA5E9] text-[#151B30]"
                             : active
-                              ? "border border-[#0EA5E9]/70 text-[#0EA5E9]"
-                              : "border border-[#3B4D7A]/35 text-[#F1F4F9]/60"
+                              ? "border border-[#0EA5E9]/70 bg-[#0E1325] text-[#0EA5E9]"
+                              : "border border-[#3B4D7A]/40 bg-[#0E1325] text-[#F1F4F9]/65"
                         }`}
                       >
                         {done ? <IconCheck className="h-3.5 w-3.5" /> : idx + 1}
                       </span>
                       <div className="min-w-0">
                         <div className="truncate text-sm font-medium">{item.title}</div>
-                        <div className="text-[11px] text-[#F1F4F9]/50">
+                        <div className="text-[11px] text-[#F1F4F9]/52">
                           {item.durationMinutes} min · Browser Lab
                         </div>
                       </div>
@@ -277,7 +277,7 @@ export default function LessonPlayerPage({
               })}
             </nav>
 
-            <div className="border-t border-[#3B4D7A]/24 bg-[#12182B] p-5">
+            <div className="border-t border-[#3B4D7A]/28 bg-[#0E1325] p-5">
               <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#F1F4F9]/55">
                 Skills Verified by Track Exam
               </div>
@@ -285,7 +285,7 @@ export default function LessonPlayerPage({
                 {course.skillsUnlocked.map((s) => (
                   <span
                     key={s}
-                    className="rounded border border-[#3B4D7A]/32 bg-[#161D33] px-2 py-0.5 text-[11px] font-medium text-[#0EA5E9]"
+                    className="rounded-md border border-[#3B4D7A]/40 bg-[#141A30] px-2 py-0.5 font-mono text-[11px] font-medium text-[#0EA5E9]"
                   >
                     {s}
                   </span>

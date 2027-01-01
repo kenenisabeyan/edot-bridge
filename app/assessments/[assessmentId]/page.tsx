@@ -10,8 +10,8 @@ import { useLocalStorage } from "@/hooks/useLocalStorage";
 import type { QuizReviewItem } from "@/types";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import {
+  CertificateSeal,
   IconArrowRight,
-  IconAward,
   IconCheck,
   IconShieldCheck,
   IconX,
@@ -169,14 +169,14 @@ export default function AssessmentDetailPage({
             </div>
 
             {result.verificationId && (
-              <div className="mt-6 flex flex-col gap-4 border-t border-[#3B4D7A]/22 pt-5 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex items-center gap-3">
-                  <IconAward className="h-5 w-5 shrink-0 text-[#F59E0B]" />
+              <div className="sb-well mt-6 flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-3.5">
+                  <CertificateSeal className="hidden shrink-0 sm:block" size={40} />
                   <div>
-                    <div className="text-[11px] uppercase tracking-wider text-[#F1F4F9]/55">
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/55">
                       Public Verification ID
                     </div>
-                    <div className="font-mono text-sm font-bold text-white">
+                    <div className="font-mono text-sm font-bold text-[#0EA5E9]">
                       {result.verificationId}
                     </div>
                   </div>
@@ -197,7 +197,7 @@ export default function AssessmentDetailPage({
             )}
 
             {!result.passed && (
-              <div className="mt-6 flex flex-wrap gap-3 border-t border-[#3B4D7A]/22 pt-5">
+              <div className="mt-6 flex flex-wrap gap-3 border-t border-[#3B4D7A]/26 pt-5">
                 <button
                   type="button"
                   onClick={handleRetake}
@@ -215,7 +215,7 @@ export default function AssessmentDetailPage({
 
           {/* Diagnostic Question Review Seam List */}
           <section className="sb-workbench">
-            <h3 className="border-b border-[#3B4D7A]/24 bg-[#12182B] px-6 py-4 text-sm font-semibold uppercase tracking-wider text-white">
+            <h3 className="border-b border-[#3B4D7A]/28 bg-[#0E1325] px-6 py-4 text-sm font-semibold uppercase tracking-wider text-white">
               Question-by-Question Breakdown
             </h3>
             <div className="divide-y divide-[#3B4D7A]/22">

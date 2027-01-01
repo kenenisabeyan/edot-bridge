@@ -57,18 +57,18 @@ export function OneClickApplyButton({ jobId, jobTitle, company }: OneClickApplyB
 
   if (hasApplied) {
     return (
-      <div className="space-y-3 rounded-xl border border-[#0EA5E9]/70 bg-[#0EA5E9]/10 p-4">
+      <div className="space-y-3 rounded-xl border border-[#0EA5E9]/70 bg-[#0EA5E9]/12 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
         <div className="flex items-center gap-2 text-sm font-semibold text-[#0EA5E9]">
           <IconCheck className="h-4 w-4 shrink-0" />
           Application Submitted
         </div>
-        <p className="text-xs leading-relaxed text-[#F1F4F9]/80">
+        <p className="text-xs leading-relaxed text-[#F1F4F9]/82">
           {feedback ||
             `Your verified skill credentials have been attached for ${jobTitle} at ${company}.`}
         </p>
         <Link
           href="/job-applications"
-          className="btn-cyan-outline inline-flex w-full items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold"
+          className="btn-cyan-outline inline-flex h-9 w-full items-center justify-center gap-2 px-3.5 text-xs font-semibold"
         >
           Track Application Status
           <IconArrowRight className="h-3.5 w-3.5" />
