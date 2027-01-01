@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { IconCheck, IconGlobe, IconPlay, IconTerminal } from "@/components/ui/Icons";
 
 type LanguageKey = "en" | "om" | "am" | "sw";
@@ -8,6 +8,7 @@ type LanguageKey = "en" | "om" | "am" | "sw";
 interface TranslationSnippet {
   label: string;
   tag: string;
+  speechLocale: string;
   lessonTitle: string;
   audioDuration: string;
   codeComment: string;
@@ -19,6 +20,7 @@ const snippets: Record<LanguageKey, TranslationSnippet> = {
   en: {
     label: "English",
     tag: "EN",
+    speechLocale: "en-US",
     lessonTitle: "React State & Hooks Architecture",
     audioDuration: "0:42",
     codeComment: "// Store reactive state with predictable updates",
@@ -29,6 +31,7 @@ const snippets: Record<LanguageKey, TranslationSnippet> = {
   om: {
     label: "Afaan Oromoo",
     tag: "OM",
+    speechLocale: "en-US",
     lessonTitle: "Haala (State) fi Hooks React",
     audioDuration: "0:48",
     codeComment: "// Jijjiirama haalaa yeroodhaa gara yerootti galmeessi",
@@ -39,6 +42,7 @@ const snippets: Record<LanguageKey, TranslationSnippet> = {
   am: {
     label: "አማርኛ",
     tag: "AM",
+    speechLocale: "am-ET",
     lessonTitle: "የReact ስቴት (State) እና ሁክስ ግንዛቤ",
     audioDuration: "0:50",
     codeComment: "// ተለዋዋጭ ውሂብን በቅጽበት መከታተያ",
@@ -49,6 +53,7 @@ const snippets: Record<LanguageKey, TranslationSnippet> = {
   sw: {
     label: "Kiswahili",
     tag: "SW",
+    speechLocale: "sw-KE",
     lessonTitle: "Mfumo wa State na Hooks za React",
     audioDuration: "0:45",
     codeComment: "// Hifadhi hali inayobadilika mara moja",
@@ -64,11 +69,50 @@ export function InteractiveTranslationDemo() {
 
   const activeSnippet = snippets[selectedLang];
 
+  useEffect(() => {
+    return () => {
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, []);
+
+  function stopNarration() {
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    setIsPlaying(false);
+  }
+
+  function toggleNarration() {
+    if (isPlaying) {
+      stopNarration();
+      return;
+    }
+
+    setIsPlaying(true);
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(
+          `${activeSnippet.lessonTitle}. ${activeSnippet.explanation}`
+        );
+        utterance.lang = activeSnippet.speechLocale;
+        utterance.rate = 0.96;
+        utterance.onend = () => setIsPlaying(false);
+        utterance.onerror = () => setIsPlaying(false);
+        window.speechSynthesis.speak(utterance);
+      } catch {
+        // Fall back to equalizer simulation if browser speech blocks autoplay
+      }
+    }
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0EA5E9]">
+          <p className="mb-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0EA5E9]">
             Neural Curriculum Localization
           </p>
           <h3 className="text-lg font-bold tracking-tight text-white sm:text-xl">
@@ -86,7 +130,7 @@ export function InteractiveTranslationDemo() {
                 type="button"
                 onClick={() => {
                   setSelectedLang(key);
-                  setIsPlaying(false);
+                  stopNarration();
                 }}
                 className={`sb-segment-item ${
                   isActive ? "sb-segment-item-active" : "sb-segment-item-idle"
@@ -101,7 +145,7 @@ export function InteractiveTranslationDemo() {
       </div>
 
       {/* Single Framed Split Pane Connected by a Hairline Seam */}
-      <div className="grid grid-cols-1 divide-y divide-[#3B4D7A]/26 rounded-xl border border-[#3B4D7A]/28 bg-[#101629] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+      <div className="grid grid-cols-1 divide-y divide-[#3B4D7A]/32 overflow-hidden rounded-xl border border-[#3B4D7A]/38 bg-[#0E1325] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
         {/* Left Code Pane */}
         <div className="flex min-w-0 flex-col justify-between p-5 lg:col-span-6">
           <div>
@@ -173,14 +217,14 @@ export function InteractiveTranslationDemo() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-4 border-t border-[#3B4D7A]/22 pt-4">
+          <div className="flex items-center justify-between gap-4 border-t border-[#3B4D7A]/26 pt-4">
             <button
               type="button"
-              onClick={() => setIsPlaying(!isPlaying)}
+              onClick={toggleNarration}
               className="btn-cyan-solid h-9 shrink-0 px-3.5 text-xs"
             >
               <IconPlay size={12} />
-              <span>{isPlaying ? "Pause Narration" : "Listen Native Audio"}</span>
+              <span>{isPlaying ? "Stop Narration" : "Listen Native Audio"}</span>
             </button>
 
             <div className="flex h-6 flex-1 items-center justify-end gap-1" aria-hidden="true">

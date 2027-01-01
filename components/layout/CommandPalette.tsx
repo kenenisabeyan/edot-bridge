@@ -219,7 +219,7 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDown}
       >
-        <div className="flex items-center gap-3 border-b border-[#3B4D7A]/28 bg-[#12182B] px-5 py-3.5">
+        <div className="flex items-center gap-3 border-b border-[#3B4D7A]/32 bg-[#0E1325] px-5 py-3.5">
           <IconSearch size={17} className="shrink-0 text-[#0EA5E9]" />
           <input
             ref={inputRef}
@@ -230,7 +230,7 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
               setSelectedIndex(0);
             }}
             placeholder="Jump to coding labs, assessments, open jobs, or verification tools..."
-            className="flex-1 border-none bg-transparent text-sm font-medium text-white outline-none placeholder:text-[#F1F4F9]/40"
+            className="flex-1 border-none bg-transparent text-sm font-medium text-white outline-none placeholder:text-[#F1F4F9]/42"
           />
           {query && (
             <button
@@ -241,12 +241,12 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
               Clear
             </button>
           )}
-          <kbd className="rounded border border-[#3B4D7A]/40 bg-[#161D33] px-2 py-0.5 font-mono text-[10px] text-[#0EA5E9]">
+          <kbd className="rounded border border-[#3B4D7A]/45 bg-[#161D33] px-2 py-0.5 font-mono text-[10px] text-[#0EA5E9]">
             ESC
           </kbd>
         </div>
 
-        <div className="divide-y divide-[#3B4D7A]/16 overflow-y-auto">
+        <div className="divide-y divide-[#3B4D7A]/20 overflow-y-auto">
           {filteredItems.length === 0 ? (
             <div className="px-4 py-12 text-center">
               <p className="text-sm font-semibold text-white">No matching platform entries</p>
@@ -263,7 +263,7 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
               return (
                 <div key={item.id}>
                   {showGroupHeader && (
-                    <div className="bg-[#12182B]/85 px-5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0EA5E9]">
+                    <div className="bg-[#0E1325]/92 px-5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0EA5E9]">
                       {item.category}
                     </div>
                   )}
@@ -271,8 +271,10 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
                     type="button"
                     onClick={() => handleSelect(item)}
                     onMouseEnter={() => setSelectedIndex(idx)}
-                    className={`flex w-full cursor-pointer items-center justify-between px-5 py-3 text-left transition-colors ${
-                      isSelected ? "bg-[#0EA5E9]/12" : "hover:bg-[#192038]/55"
+                    className={`flex w-full cursor-pointer items-center justify-between border-l-2 px-5 py-3 text-left transition-colors ${
+                      isSelected
+                        ? "border-l-[#0EA5E9] bg-[#0EA5E9]/14"
+                        : "border-l-transparent hover:bg-[#1E2747]/45"
                     }`}
                   >
                     <div className="flex min-w-0 items-center gap-3.5">

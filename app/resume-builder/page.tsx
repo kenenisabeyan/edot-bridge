@@ -147,13 +147,13 @@ export default function ResumeBuilderPage() {
       `}</style>
 
       {/* Top Action Bar (Hidden in Print) */}
-      <header className="no-print mb-8 flex flex-col gap-4 border-b border-[#3B4D7A]/24 pb-6 sm:flex-row sm:items-center sm:justify-between">
+      <header className="no-print sb-page-glow mb-8 flex flex-col gap-4 rounded-2xl border border-[#3B4D7A]/34 bg-[#141A30]/80 p-6 shadow-[inset_0_1px_0_rgba(241,244,249,0.08)] sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="sb-kicker">
             <IconFileText className="h-3.5 w-3.5" />
             <span>ATS Export Studio</span>
           </div>
-          <h1 className="sb-page-title mt-2 text-2xl sm:text-3xl">
+          <h1 className="sb-page-title mt-2.5 text-2xl sm:text-3xl">
             Verified Engineering Resume Builder
           </h1>
         </div>

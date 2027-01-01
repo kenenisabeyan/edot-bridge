@@ -34,17 +34,17 @@ export function VideoLesson({ videoUrl, title }: { videoUrl?: string; title?: st
 
   return (
     <div className="sb-workbench">
-      <div className="flex items-center justify-between border-b border-[#3B4D7A]/26 bg-[#12182B] px-4 py-2.5">
-        <div className="flex items-center gap-2 text-xs font-medium text-[#F1F4F9]/80">
+      <div className="flex items-center justify-between border-b border-[#3B4D7A]/28 bg-[#0E1325] px-4 py-2.5">
+        <div className="flex items-center gap-2 text-xs font-medium text-[#F1F4F9]/82">
           <span className="h-2 w-2 rounded-full bg-[#0EA5E9]" />
           <span>{title || "Guided Engineering Walkthrough"}</span>
         </div>
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#F1F4F9]/60">
+        <span className="rounded border border-[#3B4D7A]/38 bg-[#141A30] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#0EA5E9]">
           HD Stream
         </span>
       </div>
 
-      <div className="relative aspect-video w-full bg-[#151B30]">
+      <div className="relative aspect-video w-full bg-[#0B1020]">
         {playing && videoId ? (
           <iframe
             className="h-full w-full border-0"
