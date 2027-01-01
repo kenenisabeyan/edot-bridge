@@ -106,7 +106,7 @@ Every platform module connects end-to-end across learning, verification, career 
 
 | ID | Domain | Verified Functional Capabilities | Primary Implementation |
 | :--- | :--- | :--- | :--- |
-| **FR-01** | **Auth & Instant Demo Workspaces** | Credentials login (`bcryptjs` 12 salt rounds), Google OAuth, `STUDENT`/`EMPLOYER` registration, JWT sessions (`id`, `role`), and 1-click **Candidate Demo** / **Employer Demo** sessions seeding starter skills. | [`app/(auth)/login`](app/(auth)/login/page.tsx), [`app/(auth)/register`](app/(auth)/register/page.tsx), [`lib/use-auth.tsx`](lib/use-auth.tsx), [`lib/auth.ts`](lib/auth.ts) |
+| **FR-01** | **Auth & Instant Demo Workspaces** | Credentials login (`bcryptjs` 12 salt rounds), Google OAuth, `STUDENT`/`EMPLOYER` registration, JWT sessions (`id`, `role`), and 1-click **Candidate Demo** / **Employer Demo** sessions seeding starter skills. | [`app/(auth)/login`](app/(auth)/login/page.tsx), [`app/(auth)/register`](app/(auth)/register/page.tsx), [`lib/use-auth.tsx`](lib/use-auth.tsx), [`lib/auth.tsx`](lib/auth.tsx) |
 | **FR-02** | **Interactive Tracks & Browser Labs** | 3 engineering tracks (`React`, `Python Data Science`, `Core JS`), **7 runnable JS browser labs**, synchronized `1..N` code gutter, `Tab` indentation, stdout capture, and persistent module tracking. | [`app/courses`](app/courses/page.tsx), [`LessonCodePlayground.tsx`](components/courses/LessonCodePlayground.tsx), [`lib/mock-data/courses.ts`](lib/mock-data/courses.ts) |
 | **FR-03** | **Native-Language Localization** | Instant UI & lesson localization across `en`, `om`, `am`, `sw`, and `so` via `LanguageProvider`, `TranslationButton`, Web Speech API narration (`SpeechSynthesisUtterance`), and `/api/translate`. | [`lib/language-context.tsx`](lib/language-context.tsx), [`TranslationButton.tsx`](components/courses/TranslationButton.tsx), [`app/api/translate`](app/api/translate/route.ts) |
 | **FR-04** | **Proctored Timed Evaluations** | 4 domain exams (`15 min` window, `70%` pass bar) with countdown timer, syntax snippets, itemized answer breakdown (`ScoreGaugeRing`), and automated certificate generation. | [`app/assessments`](app/assessments/page.tsx), [`Quiz.tsx`](components/assessments/Quiz.tsx), [`lib/mock-data/assessments.ts`](lib/mock-data/assessments.ts) |
@@ -168,7 +168,7 @@ curl http://localhost:3000/api/health
   "latencyMs": 1,
   "subsystems": {
     "database": "fallback-mock",
-    "aiEngine": "curated-fallback",
+    "aiEngine": "openai-live",
     "auth": "jwt-configured"
   }
 }
