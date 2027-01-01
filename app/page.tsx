@@ -482,8 +482,8 @@ export default function Home() {
 
             {workbenchTab === "match" && (
               <div className="space-y-4 bg-[#0E1325] p-5 sm:p-6">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#3B4D7A]/26 pb-3 text-xs">
-                  <span className="truncate font-mono text-[#0EA5E9]">
+                <div className="flex items-center justify-between gap-3 border-b border-[#3B4D7A]/26 pb-3 text-xs">
+                  <span className="min-w-0 flex-1 truncate font-mono text-[#0EA5E9]">
                     GET /api/match-jobs?skills=
                     {selectedStack.length > 0 ? selectedStack.join(",") : "none"}
                   </span>
@@ -552,23 +552,25 @@ export default function Home() {
             {workbenchTab === "audit" && (
               <div className="space-y-4 bg-[#0E1325] p-5 sm:p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#3B4D7A]/26 pb-3 text-xs">
-                  <div className="flex items-center gap-2 font-mono">
+                  <div className="flex min-w-0 items-center gap-2 font-mono">
                     <span
-                      className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
-                        auditResult.status === 200
-                          ? "bg-[#0EA5E9] text-[#151B30]"
-                          : "bg-[#F59E0B] text-[#151B30]"
+                      className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold ${
+                        auditLoading
+                          ? "border border-[#3B4D7A]/40 bg-[#141A30] text-[#F1F4F9]/75"
+                          : auditResult.status === 200
+                            ? "bg-[#0EA5E9] text-[#151B30]"
+                            : "bg-[#F59E0B] text-[#151B30]"
                       }`}
                     >
-                      {auditResult.status}
+                      {auditLoading ? "..." : auditResult.status}
                     </span>
-                    <span className="text-[#0EA5E9]">
+                    <span className="truncate text-[#0EA5E9]">
                       GET /api/certificates/{auditId}
                     </span>
                   </div>
                   <Link
-                    href={`/verify/${auditId === "ver_abc123" ? "ver_abc123" : ""}`}
-                    className="font-semibold text-[#F59E0B] hover:underline"
+                    href={auditId === "ver_abc123" ? "/verify/ver_abc123" : "/verify"}
+                    className="shrink-0 font-semibold text-[#F59E0B] hover:underline"
                   >
                     Verify Public Record →
                   </Link>
@@ -599,7 +601,9 @@ export default function Home() {
                 </div>
 
                 <pre className="font-mono-code overflow-x-auto rounded-xl border border-[#3B4D7A]/34 bg-[#141A31] p-4 text-xs leading-relaxed text-[#F1F4F9]">
-                  {JSON.stringify(auditResult.payload, null, 2)}
+                  {auditLoading
+                    ? `// Querying /api/certificates/${auditId} ...`
+                    : JSON.stringify(auditResult.payload, null, 2)}
                 </pre>
               </div>
             )}
