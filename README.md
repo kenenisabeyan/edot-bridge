@@ -1,22 +1,36 @@
 <div align="center">
 
-# ⚡ SkillBridge (`edot-bridge`)
-### Full-Stack Multilingual Learning, Credential Verification & Direct-to-Hire Infrastructure
+<br />
 
-[![Next.js](https://img.shields.io/badge/Next.js%2016-Turbopack-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React%2019-App%20Router-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript%205-Strict%20Mode-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS%20v4-Design%20Tokens-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Prisma](https://img.shields.io/badge/Prisma%207-PostgreSQL-2D3748?style=for-the-badge&logo=prisma&logoColor=white)](https://www.prisma.io/)
-[![NextAuth](https://img.shields.io/badge/NextAuth.js-JWT%20%2B%20RBAC-0EA5E9?style=for-the-badge)](https://next-auth.js.org/)
-[![OpenAI](https://img.shields.io/badge/OpenAI%20SDK-Neural%20Translation-412991?style=for-the-badge&logo=openai&logoColor=white)](https://openai.com/)
+[![SkillBridge](https://img.shields.io/badge/SKILLBRIDGE_2.0-MULTILINGUAL_LEARNING_%26_CREDENTIAL_INFRASTRUCTURE-151B30?style=for-the-badge&labelColor=0EA5E9&color=151B30)](http://localhost:3000)
+
+# ⚡ SkillBridge (`edot-bridge`)
+
+### Learn in your language. Certify real skill. Get hired directly.
 
 <p align="center">
-  <strong>Bridging the gap between localized technical mastery and global employment.</strong><br />
-  Multilingual AI translation (<em>Afaan Oromoo</em>, <em>አማርኛ</em>, <em>Kiswahili</em>, <em>Af-Soomaali</em>, <em>English</em>) • Interactive Sandbox • Proctored Assessments • Verifiable Certificates • Automated Job Matching
+  <strong>Full-stack multilingual software engineering platform, browser execution sandbox, timed proctored assessments, public credential verification ledger, and dynamic skill-matched hiring pipeline.</strong>
 </p>
 
-[Platform Home](http://localhost:3000) • [Functional Architecture](#%EF%B8%8F-functional-architecture--specifications) • [Non-Functional SLAs](#-non-functional-architecture--quality-attributes) • [REST API Reference](#-rest-api-endpoint-reference) • [Brand System](#-master-level-visual-brand-system) • [Quickstart](#-quickstart--development-guide)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16.2.7_Turbopack-0EA5E9?style=for-the-badge&labelColor=151B30&logo=next.js&logoColor=0EA5E9)](https://nextjs.org/)
+[![React 19](https://img.shields.io/badge/React-19.2.4_App_Router-0EA5E9?style=for-the-badge&labelColor=151B30&logo=react&logoColor=0EA5E9)](https://react.dev/)
+[![TypeScript 5](https://img.shields.io/badge/TypeScript-5_Strict-3B4D7A?style=for-the-badge&labelColor=151B30&logo=typescript&logoColor=F1F4F9)](https://www.typescriptlang.org/)
+[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4_Layered_Tokens-0EA5E9?style=for-the-badge&labelColor=151B30&logo=tailwind-css&logoColor=0EA5E9)](https://tailwindcss.com/)
+[![Prisma 7](https://img.shields.io/badge/Prisma_7-PostgreSQL-F59E0B?style=for-the-badge&labelColor=151B30&logo=prisma&logoColor=F59E0B)](https://www.prisma.io/)
+[![NextAuth](https://img.shields.io/badge/NextAuth-JWT_%2B_Demo_RBAC-F59E0B?style=for-the-badge&labelColor=151B30)](https://next-auth.js.org/)
+[![OpenAI](https://img.shields.io/badge/OpenAI-gpt--4o--mini_%2B_Fallback-3B4D7A?style=for-the-badge&labelColor=151B30&logo=openai&logoColor=F1F4F9)](https://openai.com/)
+
+<br />
+
+<p align="center">
+  <a href="#-executive-summary">Executive Summary</a> •
+  <a href="#-platform-architecture">Architecture</a> •
+  <a href="#-functional-matrix">Functional Specs</a> •
+  <a href="#-rest-api-endpoint-reference">REST APIs</a> •
+  <a href="#-non-functional-architecture">NFR & Security</a> •
+  <a href="#-visual-brand--surface-system">Brand System</a> •
+  <a href="#-quickstart--development-guide">Quickstart</a>
+</p>
 
 ---
 
@@ -24,289 +38,349 @@
 
 ## 🌐 Executive Summary
 
-**SkillBridge** (`edot-bridge`) is an end-to-end educational technology and workforce intelligence platform founded by **Kenenisa Beyan**. It closes two critical gaps in emerging tech ecosystems: access to modern software engineering instruction in native languages, and cryptographic proof of technical competence trusted directly by hiring managers.
+**SkillBridge** (`edot-bridge`) is an end-to-end educational technology and workforce verification platform architected by **Kenenisa Beyan**. It solves two bottlenecks in global developer ecosystems: high-cognitive-load English-only technical onboarding, and low-trust self-reported resumes.
 
-The platform combines **real-time multilingual translation**, **live browser-executed JavaScript sandboxes**, **15-minute code-aware assessments**, **verifiable digital credentials**, and **dynamic percentage skill matching** inside a cohesive Midnight Navy architectural interface.
+Learners study modern **React, Python/Pandas, and Core JavaScript** with synchronized explanations in **Afaan Oromoo, አማርኛ (Amharic), Kiswahili, Af-Soomaali, and English** while keeping code syntax verbatim, validate mastery inside runnable browser labs and timed assessments, and route directly to employers through shareable verification hashes and dynamic Skill Match scoring.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>01 · MULTILINGUAL AI CURRICULUM</strong><br />
+      Synchronized UI & lesson translation into <em>Afaan Oromoo</em>, <em>አማርኛ</em>, <em>Kiswahili</em>, and <em>English</em> backed by curated offline glossaries + browser speech synthesis while keeping keywords and hooks exact.
+    </td>
+    <td width="50%" valign="top">
+      <strong>02 · BROWSER EXECUTION SANDBOX</strong><br />
+      Zero-setup coding workbench across 3 tracks and 7 practical labs featuring synchronized line-number gutters, <code>console.log()</code> stdout capture, and live test assertions.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>03 · AUDITABLE CREDENTIAL REGISTRY</strong><br />
+      4 timed domain evaluations (15-min window, ≥70% pass gate) that mint public verification records (e.g., <code>ver_abc123</code>) auditable on <code>/verify</code> and via REST API.
+    </td>
+    <td width="50%" valign="top">
+      <strong>04 · DYNAMIC SKILL-MATCH HIRING</strong><br />
+      Real-time candidate-to-role overlap calculator (<code>computeJobSkillMatch</code>) pairing earned credentials and portfolio skills with one-click job applications and employer hiring portals.
+    </td>
+  </tr>
+</table>
 
 ---
 
-## ⚙️ Functional Architecture & Specifications
+## 🏗️ Platform Architecture
 
-Every core workflow maps cleanly from modular UI surfaces (`app/`, `components/`, `hooks/`) to stateless Next.js 16 Route Handlers (`app/api/`) and relational PostgreSQL models (`prisma/schema.prisma`), with curated local fallback continuity for zero-database evaluation.
+SkillBridge pairs modular Next.js 16 App Router workspaces with resilient API Route Handlers that transparently connect to PostgreSQL (via Prisma 7) and OpenAI — or operate seamlessly in deterministic fallback mode during zero-database local evaluation.
 
-### 1. Functional Requirements Matrix
+```mermaid
+flowchart LR
+    subgraph Client ["Client Workspaces (React 19 + Tailwind CSS v4)"]
+        H["Hero Workbench\n(App.tsx · SkillMatch.ts · Audit)"]
+        L["Multilingual Course IDE\n(Line Gutter + Unit Assertions)"]
+        E["Timed Quiz & Verify UI\n(15m Timer + CertificateSeal)"]
+        R["Resume & Career Studio\n(#F1F4F9 ATS + Coach Copilot)"]
+    end
 
-| ID | Domain | Functional Capability | Implementation Surface |
+    subgraph NextAPI ["Next.js 16 App Router & Proxy Layer"]
+        P["proxy.ts\n(X-SkillBridge-Request-Id)"]
+        API["app/api/* Route Handlers\n(Auth · Courses · Match · Verify · AI)"]
+    end
+
+    subgraph Persistence ["Primary Backends & Deterministic Fallbacks"]
+        PG[("PostgreSQL (Supabase)\n14 Prisma Models")]
+        OAI["OpenAI API\n(gpt-4o-mini)"]
+        FB["Curated Fallbacks & Local Storage\n(lib/mock-data/* · useLocalStorage)"]
+    end
+
+    Client --> P --> API
+    API -->|Live DB Configured| PG
+    API -->|OPENAI_API_KEY Set| OAI
+    API -.->|Zero-DB / Offline Resilience| FB
+    Client -.->|Hydration-Safe State| FB
+```
+
+---
+
+## ⚙️ Functional Matrix
+
+Every platform module connects end-to-end across learning, verification, career tooling, and employer screening:
+
+| ID | Domain | Verified Functional Capabilities | Primary Implementation |
 | :--- | :--- | :--- | :--- |
-| **FR-01** | **Identity & Demo RBAC** | User registration (`STUDENT` / `EMPLOYER`), email normalization, credential login (`bcryptjs`), Google OAuth SSO, JWT session enrichment (`id`, `role`), plus 1-click **Candidate Demo** and **Employer Demo** workspaces. | `app/(auth)/login`, `app/(auth)/register`, `lib/use-auth.tsx`, `lib/auth.ts`, `app/api/auth/*` |
-| **FR-02** | **Curriculum Tracks & Browser Labs** | 3 structured engineering tracks (`React`, `Python Data Science`, `Core JS`) and **7 runnable JS browser coding labs** featuring synchronized line-number gutters, `console.log()` stdout capture, and assertion verification. | `app/courses/*`, `components/courses/LessonCodePlayground.tsx`, `lib/mock-data/courses.ts`, `app/api/courses/*` |
-| **FR-03** | **Multilingual Localization** | Instant curriculum translation into Afaan Oromoo (`om`), Amharic (`am`), Kiswahili (`sw`), Somali (`so`), or English (`en`) via OpenAI `gpt-4o-mini` and curated technical dictionary fallback preserving exact syntax identifiers, plus Hero Web Speech API narration. | `lib/language-context.tsx`, `components/courses/TranslationButton.tsx`, `components/home/InteractiveTranslationDemo.tsx`, `app/api/translate/route.ts` |
-| **FR-04** | **Timed Code Assessments** | 4 domain exams (`15 min` window, `70%` pass threshold) covering React, Python/Pandas, JavaScript Async, and Full-Stack architecture with live countdown timer, code snippets, answer breakdown, and instant credential minting. | `app/assessments/*`, `components/assessments/Quiz.tsx`, `lib/mock-data/assessments.ts`, `app/api/assessments/*` |
-| **FR-05** | **Credential Registry & Public Audit** | Digital credential vault (`My Certificates`), custom SVG `CertificateSeal`, print/PDF layout, 1-click verification URL copy, instant verification record rendering (`/verify/[verificationId]`), and public lookup API. | `app/(dashboard)/my-certificates/page.tsx`, `app/verify/*`, `components/verify/VerifyLookup.tsx`, `app/api/certificates/[verificationId]/route.ts` |
-| **FR-06** | **Job Board & Dynamic Skill Match** | Filterable engineering jobs (`Full-time`, `Remote`, `Contract`, `Part-time`), real-time `computeJobSkillMatch` overlap scoring driven by completed labs + earned exams + portfolio skills, and 1-click apply with optional note. | `app/jobs/*`, `lib/skill-match.ts`, `components/jobs/*`, `app/api/jobs/*`, `app/api/match-jobs/route.ts` |
-| **FR-07** | **Employer Talent Portal** | Employer workspace to audit candidate verification IDs, inspect verified scores, browse candidate portfolios, and publish custom engineering requisitions directly to `/jobs`. | `app/employer/dashboard/page.tsx`, `app/api/jobs/route.ts` |
-| **FR-08** | **ATS Resume & Portfolio Studio** | Live ATS Resume Studio pairing dark controls with a `#F1F4F9` Soft Mist resume sheet (switching to pure `#FFFFFF` in `@media print`), persistent `My Portfolio`, and shareable `/portfolio/[username]` profiles. | `app/resume-builder/page.tsx`, `app/(dashboard)/my-portfolio/page.tsx`, `app/portfolio/[username]/page.tsx` |
-| **FR-09** | **Career Copilot, API Console & Search** | AI Career Coach (`/api/career-coach` in Roadmap, Interview, & Salary modes with 3 starter cards), XP Leaderboard, Forum with inline syntax pills, live `/api-docs` tester, and Spotlight Command Palette (`⌘K`, 25 indexed entries). | `app/career-coach/page.tsx`, `app/api/career-coach/route.ts`, `app/api-docs/page.tsx`, `app/leaderboard/page.tsx`, `app/forum/page.tsx`, `components/layout/CommandPalette.tsx` |
+| **FR-01** | **Auth & Instant Demo Workspaces** | Credentials login (`bcryptjs` 12 salt rounds), Google OAuth, `STUDENT`/`EMPLOYER` registration, JWT sessions (`id`, `role`), and 1-click **Candidate Demo** / **Employer Demo** sessions seeding starter skills. | [`app/(auth)/login`](app/(auth)/login/page.tsx), [`app/(auth)/register`](app/(auth)/register/page.tsx), [`lib/use-auth.tsx`](lib/use-auth.tsx), [`lib/auth.ts`](lib/auth.ts) |
+| **FR-02** | **Interactive Tracks & Browser Labs** | 3 engineering tracks (`React`, `Python Data Science`, `Core JS`), **7 runnable JS browser labs**, synchronized `1..N` code gutter, `Tab` indentation, stdout capture, and persistent module tracking. | [`app/courses`](app/courses/page.tsx), [`LessonCodePlayground.tsx`](components/courses/LessonCodePlayground.tsx), [`lib/mock-data/courses.ts`](lib/mock-data/courses.ts) |
+| **FR-03** | **Native-Language Localization** | Instant UI & lesson localization across `en`, `om`, `am`, `sw`, and `so` via `LanguageProvider`, `TranslationButton`, Web Speech API narration (`SpeechSynthesisUtterance`), and `/api/translate`. | [`lib/language-context.tsx`](lib/language-context.tsx), [`TranslationButton.tsx`](components/courses/TranslationButton.tsx), [`app/api/translate`](app/api/translate/route.ts) |
+| **FR-04** | **Proctored Timed Evaluations** | 4 domain exams (`15 min` window, `70%` pass bar) with countdown timer, syntax snippets, itemized answer breakdown (`ScoreGaugeRing`), and automated certificate generation. | [`app/assessments`](app/assessments/page.tsx), [`Quiz.tsx`](components/assessments/Quiz.tsx), [`lib/mock-data/assessments.ts`](lib/mock-data/assessments.ts) |
+| **FR-05** | **Credential Registry & Public Audit** | Digital badge locker (`My Certificates`), custom `CertificateSeal`, instant mock/DB lookup resolution on `/verify/[verificationId]`, printable record layout, and 1-click URL sharing. | [`my-certificates`](app/(dashboard)/my-certificates/page.tsx), [`VerifyLookup.tsx`](components/verify/VerifyLookup.tsx), [`app/api/certificates`](app/api/certificates/[verificationId]/route.ts) |
+| **FR-06** | **Job Board & Dynamic Match Engine** | Role filtering (`Full-Time`, `Remote`, `Contract`, `Part-Time`), search, real-time `computeJobSkillMatch` overlap scoring driven by completed labs + certificates + portfolio stack, and 1-click apply. | [`app/jobs`](app/jobs/page.tsx), [`lib/skill-match.ts`](lib/skill-match.ts), [`JobCard.tsx`](components/jobs/JobCard.tsx), [`OneClickApplyButton.tsx`](components/jobs/OneClickApplyButton.tsx) |
+| **FR-07** | **Employer Talent & Hiring Portal** | Publish engineering requisitions directly to the public job board, filter pre-verified candidates by skill/score, audit certificate hashes, and inspect candidate portfolios. | [`employer/dashboard`](app/employer/dashboard/page.tsx), [`app/api/jobs`](app/api/jobs/route.ts) |
+| **FR-08** | **ATS Resume & Portfolio Studio** | Interactive CV editor with `#F1F4F9` Soft Mist preview sheet (switching to crisp `#FFFFFF` in `@media print`), badge sync, persistent `My Portfolio`, and sharable `/portfolio/[username]` routes. | [`resume-builder`](app/resume-builder/page.tsx), [`my-portfolio`](app/(dashboard)/my-portfolio/page.tsx), [`portfolio/[username]`](app/portfolio/[username]/page.tsx) |
+| **FR-09** | **Career Copilot, Forum, Docs & `⌘K`** | Interactive Career Coach (Roadmap, Mock Interviewer, Salary modes), Community Leaderboard, Engineering Forum with syntax pills, live REST Explorer (`/api-docs`), and global `⌘K` Command Palette (`25` routes). | [`career-coach`](app/career-coach/page.tsx), [`forum`](app/forum/page.tsx), [`leaderboard`](app/leaderboard/page.tsx), [`api-docs`](app/api-docs/page.tsx), [`CommandPalette.tsx`](components/layout/CommandPalette.tsx) |
 
-### 2. User-to-Platform Execution Flow
+### Candidate-to-Hiring Verification Pipeline
 
 ```mermaid
 flowchart TD
-    A["👤 Learner Sign-Up / SSO\n(STUDENT or EMPLOYER Role)"] --> B["🔍 Spotlight Search (⌘K)\n& Course Discovery"]
-    B --> C["🌍 Localized Lesson Studio\n(Afaan Oromoo / አማርኛ / Swahili / English)"]
-    C --> D["💻 In-Browser Sandbox\n& Persistent Lesson Completion"]
-    D --> E["⏱️ Proctored Quiz Engine\n(Timer + Server Point Calculation)"]
-    E -->|Score >= Passing Threshold| F["🏆 Certificate Issued\n(Unique Verification ID)"]
-    E -->|Score < Passing Threshold| C
-    F --> G["📄 Resume Builder & Public Portfolio\n(/portfolio/[username] + Print PDF)"]
-    G --> H["🎯 Skill-Match Job Feed\n(matchScore = matchedSkills / requiredSkills)"]
-    H --> I["⚡ One-Click Apply Pipeline\n(/api/jobs/[jobId]/apply)"]
+    A["1. Sign In or Launch Demo\n(STUDENT / EMPLOYER Workspace)"] --> B["2. Global Search (Cmd/Ctrl+K)\n& Track Selection"]
+    B --> C["3. Study in Native Language\n(EN · OM · AM · SW Preserving Syntax)"]
+    C --> D["4. Pass Browser Unit Assertions\n(Live JS Sandbox + Stdout)"]
+    D --> E["5. Complete 15m Assessment\n(Weighted Score Check >= 70%)"]
+    E -->|Passed| F["6. Mint Verification Hash\n(Public /verify/[id] + Seal)"]
+    E -->|Below 70%| C
+    F --> G["7. Auto-Boost Job Skill Match %\n(& Attach to One-Click Apply)"]
 ```
 
 ---
 
 ## 🔌 REST API Endpoint Reference
 
-All API handlers live under `app/api/` and follow Next.js 16 async `params` conventions with explicit HTTP status codes:
+All server handlers reside under `app/api/` using Next.js 16 async `params` contracts and deterministic HTTP status codes:
 
-| Endpoint | Method | Auth Guard | Request / Query | Response & Resilience Behavior |
+| Endpoint | Methods | Access Guard | Request / Query Contract | Response & Fallback Behavior |
 | :--- | :--- | :--- | :--- | :--- |
-| `/api/auth/[...nextauth]` | `GET`, `POST` | Public | Credentials or Google OAuth | Issues JWT session containing `user.id` and `user.role`. |
-| `/api/auth/register` | `POST` | Public | `{ name?, email, password, role? }` | Normalizes email, enforces valid format & min 8-char password, hashes via `bcryptjs` (12 rounds). Returns `201`, `400`, `409`, or `503`. |
-| `/api/courses` | `GET`, `POST` | Public `GET` | `{ title, description?, thumbnail?, language? }` | Returns Prisma courses with ordered lessons; falls back to `mockCourses` when DB is offline. |
-| `/api/courses/[courseId]` | `GET` | Public | Route param `courseId` | Returns single course + lessons from DB, falling back to `mockCourses` (`404` if missing). |
-| `/api/courses/[courseId]/lessons/[lessonId]` | `GET` | Public | Route params `courseId`, `lessonId` | Returns lesson + parent course from DB, falling back to `mockCourses` (`404` if missing). |
-| `/api/assessments` | `GET` | Public | — | Returns assessments + ordered questions from DB, falling back to `mockAssessments`. |
-| `/api/assessments/[assessmentId]/submit` | `POST` | `Session` (`401`) | `{ answers: Record<string, string> }` | Validates JSON payload, computes `score` server-side, stores `AssessmentResult`, and creates `Certificate` on pass. |
-| `/api/certificates/[verificationId]` | `GET` | Public | Route param `verificationId` | Looks up certificate + latest score in DB, falling back to `mockCertificates` (`404` if invalid). |
-| `/api/jobs` | `GET`, `POST` | `POST`: `EMPLOYER` (`401`) | Job specification payload | `GET` returns active DB jobs or `mockJobs`; `POST` creates job linked to authenticated `EmployerProfile`. |
-| `/api/jobs/[jobId]/apply` | `POST` | `Session` (`401`) | `{ coverLetter? }` | Prevents duplicate applications (`400 Already applied`), creates `JobApplication` (`201`). |
-| `/api/match-jobs` | `GET` | `Session` (`401`) | — | Computes percentage overlap between `studentProfile.skills` and active `Job.requiredSkills`, sorted descending. |
-| `/api/translate` | `POST` | Public | `{ text, targetLang }` | Enforces non-empty text (`<= 4000` chars). Translates via OpenAI `gpt-4o-mini`, returning curated fallback if API key is unset/unreachable. |
-| `/api/career-coach` | `POST` | Public | `{ message, mode? }` | Mode-aware AI Career Copilot (`general`, `interview`, `roadmap`, max 2000 chars) via OpenAI `gpt-4o-mini` with curated fallback. |
-| `/api/health` | `GET` | Public | — | Reports live subsystem diagnostics (`database`, `aiEngine`, `auth`), latency metrics, and platform version. |
-| `/api/user/profile` | `GET`, `PUT` | `Session` (`401`) | Profile update payload | Fetches or updates authenticated user + nested `studentProfile`. |
+| `/api/health` | `GET` | Public | — | Reports `"operational"` status, latency (`latencyMs`), database status, AI mode, and auth config. |
+| `/api/auth/[...nextauth]` | `GET`, `POST` | Public | Credentials or Google OAuth | Issues JWT session populated with `user.id` and `user.role`. |
+| `/api/auth/register` | `POST` | Public | `{ name?, email, password, role? }` | Normalizes email, checks regex + min 8-char password, hashes (`bcryptjs` 12 rounds); returns `201`/`400`/`409`/`503`. |
+| `/api/courses` | `GET`, `POST` | Public `GET` | `{ title, description?, language? }` | Returns Prisma courses + ordered lessons; gracefully falls back to `mockCourses` if DB offline. |
+| `/api/courses/[courseId]` | `GET` | Public | Path param `courseId` | Returns course track & lessons from DB or `mockCourses` (`404` when absent). |
+| `/api/courses/[courseId]/lessons/[lessonId]` | `GET` | Public | Path params `courseId`, `lessonId` | Returns lesson syllabus & translations from DB or `mockCourses`. |
+| `/api/assessments` | `GET` | Public | — | Lists domain assessments & ordered questions with mock fallback. |
+| `/api/assessments/[assessmentId]/submit` | `POST` | `Session` (`401`) | `{ answers: Record<string, string> }` | Recomputes score strictly server-side, writes `AssessmentResult`, and issues `Certificate` on pass. |
+| `/api/certificates/[verificationId]` | `GET` | Public | Path param `verificationId` | Validates credential against Prisma & `mockCertificates` (`200` `{ valid: true, ... }` or `404`). |
+| `/api/jobs` | `GET`, `POST` | `POST`: `EMPLOYER` (`401`) | Job payload (`title`, `location`, `type`, `requiredSkills[]`) | Returns active DB or `mockJobs` list (`GET`); creates persistent requisition (`POST`). |
+| `/api/jobs/[jobId]/apply` | `POST` | `Session` (`401`) | `{ coverLetter? }` | Guards duplicate applications (`400 Already applied`) and stores `JobApplication` (`201`). |
+| `/api/match-jobs` | `GET` | Public (`?skills=`) / `Session` (`401`) | Query `?skills=React,TypeScript` | Computes percentage overlap across `mockJobs` (with `?skills=`) or authenticated Prisma profile, sorted descending. |
+| `/api/translate` | `POST` | Public | `{ text, targetLang }` | Rejects empty / `> 4000` char text; translates via OpenAI `gpt-4o-mini` or curated technical glossary fallback. |
+| `/api/career-coach` | `POST` | Public | `{ message, mode? }` | Advises across `roadmap`, `interview`, and `general` salary benchmarks (`<= 2000` chars). |
+| `/api/user/profile` | `GET`, `PUT` | `Session` (`401`) | Student profile payload | Reads or updates authenticated `User` and `StudentProfile`. |
+
+<details>
+<summary><strong>Inspect Verified Sample API Requests & Responses (Health, Credential Audit &amp; Dynamic Match)</strong></summary>
+
+```bash
+# 1. Runtime & Subsystem Health
+curl http://localhost:3000/api/health
+```
+```json
+{
+  "service": "SkillBridge Platform",
+  "version": "2.0.0",
+  "status": "operational",
+  "latencyMs": 1,
+  "subsystems": {
+    "database": "fallback-mock",
+    "aiEngine": "curated-fallback",
+    "auth": "jwt-configured"
+  }
+}
+```
+
+```bash
+# 2. Public Credential Audit
+curl http://localhost:3000/api/certificates/ver_abc123
+```
+```json
+{
+  "valid": true,
+  "verificationId": "ver_abc123",
+  "name": "Kenenisa Beyan",
+  "skill": "React Fundamentals Assessment",
+  "score": 85,
+  "issuedAt": "2026-05-15",
+  "source": "registry"
+}
+```
+
+```bash
+# 3. Stateless Dynamic Job Skill Match
+curl "http://localhost:3000/api/match-jobs?skills=Python,Pandas,SQL"
+```
+Returns sorted positions prioritizing matching stacks first (e.g., `Data Analyst — DataSolve Analytics` at `matchScore: 100` with `matchedSkills: ["Python", "Pandas", "SQL"]`).
+
+</details>
 
 ---
 
-## 🗄️ Relational Data Architecture (`prisma/schema.prisma`)
+## 🗄️ Relational Data Schema (`prisma/schema.prisma`)
 
-SkillBridge uses **Prisma 7** (`@prisma/adapter-pg` + `pg.Pool`) over **PostgreSQL (Supabase)** with 14 domain models and 4 enums:
+SkillBridge models **14 relational entities** and **4 enums** over **PostgreSQL (Supabase)** via Prisma 7 (`@prisma/adapter-pg` + `pg`):
 
-*   **Identity & Profiles**: `User` (`Role`: `STUDENT`, `EMPLOYER`, `ADMIN`), `StudentProfile` (`skills[]`, `github`, `linkedin`), `EmployerProfile` (`companyName`, `verified`), `Portfolio` (`slug`, `projects` JSON, `isPublic`).
-*   **Learning & Localization**: `Course`, `Lesson` (`order`, `videoUrl`), `LessonTranslation` (`language`, `title`, `content`), `EnrolledCourse` (`progress`, `completed`).
-*   **Assessment & Credentials**: `Assessment` (`passingScore`), `Question` (`QuestionType`: `MULTIPLE_CHOICE`, `TRUE_FALSE`, `TEXT`; `options` JSON, `points`), `AssessmentResult` (`score`, `passed`, `skillsTagged[]`), `Certificate` (`verificationId` `@unique`, `issuedAt`).
-*   **Employment Pipeline**: `Job` (`JobType`: `FULL_TIME`, `PART_TIME`, `CONTRACT`, `REMOTE`; `requiredSkills[]`, `salaryMin`, `salaryMax`), `JobApplication` (`ApplicationStatus`: `PENDING`, `REVIEWED`, `SHORTLISTED`, `REJECTED`, `HIRED`; `matchScore`).
-
----
-
-## 🛡️ Non-Functional Architecture & Quality Attributes
-
-SkillBridge is engineered for production reliability, strict type safety, low-bandwidth resilience across East Africa, and accessible dark-mode clarity.
-
-### 1. Performance & Low-Bandwidth Engineering (`NFR-PERF`)
-*   **Next.js 16 Turbopack & App Router Splitting**: Server Components (`app/about`, `app/courses/[courseId]`, `app/jobs/[jobId]`, `app/portfolio/[username]`, `app/blog/*`) stream pre-rendered HTML with minimal client hydration (`34/34` static/dynamic routes compiled cleanly).
-*   **Zero-Asset Visual Depth**: Layered elevation surfaces use pure CSS gradients, subtle radial grid illumination (`.sb-page-glow`), and specular top bevels instead of heavy images or background videos, keeping payload weight minimal on 3G/4G connections.
-*   **Dual Self-Hosted Fonts**: Both `Inter` (`--font-inter`) and `JetBrains Mono` (`--font-mono`) are loaded via `next/font/google` in `app/layout.tsx` with `display: "swap"` and `tabular-nums` alignment across KPI metrics, code sandboxes, and scoreboards.
-
-### 2. Security & Integrity Controls (`NFR-SEC`)
-*   **HTTP Security Hardening & Request Tracing**: `next.config.ts` strips `X-Powered-By` (`poweredByHeader: false`) and enforces `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, and strict `Permissions-Policy`. `proxy.ts` propagates unique `X-SkillBridge-Request-Id` tracing headers across `/api/*` traffic.
-*   **Credential Storage**: Passwords are hashed using `bcryptjs` with **12 salt rounds** in both `app/api/auth/register/route.ts` and `prisma/seed.ts`. Emails are trimmed and lowercased prior to lookup/creation.
-*   **Stateless JWT & Role Guards**: NextAuth (`strategy: "jwt"`) binds `user.id` and `user.role` into signed tokens (`lib/auth.tsx`). Sensitive API routes (`POST /api/jobs`, `/api/match-jobs`, `/api/user/profile`, `/api/assessments/[id]/submit`, `/api/jobs/[id]/apply`) enforce server-side session checks (`401` if unauthenticated, role gate for `EMPLOYER`).
-*   **Input Validation & Abuse Limits**: `/api/translate` enforces JSON validation, empty-body rejection, and a **4,000-character upper bound**; `/api/auth/register` validates email format (`/^[^\s@]+@[^\s@]+\.[^\s@]+$/`) and enforces minimum 8-character passwords.
-*   **SQL Injection Prevention & Server Grading**: All database operations use Prisma parameterized queries; exam grading (`submit/route.ts`) computes earned points strictly on the server rather than trusting client-calculated percentages.
-
-### 3. Reliability, Fault Tolerance & Graceful Degradation (`NFR-REL`)
-*   **Zero-DB Evaluation Continuity**: Catalog, assessment, job, lesson, translation, and certificate lookup endpoints wrap database/LLM calls in structured fallbacks to curated datasets (`lib/mock-data/*`) and offline translation logic so pages render cleanly even without active external credentials.
-*   **Global Runtime & 404 Isolation**: Dedicated App Router boundaries (`app/error.tsx` and `app/not-found.tsx`) catch unexpected client runtime exceptions and missing dynamic IDs without crashing navigation chrome.
-*   **Hydration-Safe Client Persistence**: `hooks/useLocalStorage.ts` uses React 19 `useSyncExternalStore` with cached JSON snapshots and stable server snapshots (`getServerSnapshot`) to persist completed lessons, job applications, and portfolio drafts across tabs without SSR hydration mismatches or cascading effect renders.
-
-### 4. Accessibility (`WCAG`), Motion & Multilingual Rendering (`NFR-A11Y`)
-*   **High-Contrast Token Enforcement**: Warm CTAs (`#F59E0B`) and Cool interactive highlights (`#0EA5E9`) strictly pair with `#151B30` foreground ink, while headings (`#FFFFFF`) and body prose (`#F1F4F9`) sit against `#151B30` / `#141A31` / `#0E1325`.
-*   **Reduced Motion Support**: Global `@media (prefers-reduced-motion: reduce)` rule in `app/globals.css` collapses hover transitions and pulse animations safely.
-*   **Keyboard-First Navigation**: Global `⌘K` / `Ctrl+K` shortcut opens `CommandPalette.tsx` with `↑`, `↓`, `Enter`, and `Esc` traversal, explicit `aria-label` attributes, and responsive `390px` mobile navigation with zero horizontal overflow (`overflow-x: clip`).
-*   **Multi-Script & Print Support**: Native rendering of Ethiopic script (`አማርኛ`) alongside Latin orthographies (`Afaan Oromoo`, `Kiswahili`, `Af-Soomaali`); dedicated `@media print` stylesheets in `/resume-builder` and `/verify` convert dark screen sheets to crisp white ink-ready pages on print.
-
-### 5. Maintainability & Static Quality Gates (`NFR-MAINT`)
-*   **Strict TypeScript & Module Augmentation**: `tsconfig.json` runs `"strict": true`; `types/next-auth.d.ts` and `types/index.ts` centralize shared domain & session contracts across client and server layers.
-*   **React 19 & Next.js ESLint Compliance**: Enforces `react-hooks/rules-of-hooks`, purity checks, hook dependency correctness, and Next.js Link/Image best practices cleanly.
+*   **Identity & Access**: `User` (`Role`: `STUDENT`, `EMPLOYER`, `ADMIN`), `StudentProfile`, `EmployerProfile`, `Portfolio`
+*   **Multilingual Learning**: `Course`, `Lesson`, `LessonTranslation`, `EnrolledCourse`
+*   **Proctored Evaluations**: `Assessment`, `Question` (`QuestionType`: `MULTIPLE_CHOICE`, `TRUE_FALSE`, `TEXT`), `AssessmentResult`, `Certificate` (`verificationId` `@unique`)
+*   **Hiring Pipeline**: `Job` (`JobType`: `FULL_TIME`, `PART_TIME`, `CONTRACT`, `REMOTE`), `JobApplication` (`ApplicationStatus`: `PENDING`, `REVIEWED`, `SHORTLISTED`, `REJECTED`, `HIRED`)
 
 ---
 
-## 🎨 Visual Brand & Surface Architecture
+## 🛡️ Non-Functional Architecture
 
-SkillBridge follows a **60-30-10 Dark Mode Surface Hierarchy** built with Tailwind CSS v4 `@layer base` and `@layer components` ordering so layout utilities (`grid`, `hidden`, `px-*`) always win specificity:
+### 1. Performance & Low-Bandwidth Craft (`NFR-PERF`)
+*   **Next.js 16 Turbopack Compilation**: Server Components (`app/about`, `app/courses/[courseId]`, `app/jobs/[jobId]`, `app/portfolio/[username]`, `app/blog/*`) stream pre-rendered HTML (`34/34` static/dynamic pages built cleanly in `~8s`).
+*   **Zero-Image Surface Depth**: Radial illuminations (`.sb-page-glow`), dot/line grid overlays (`.bg-tech-grid`, `.bg-tech-dots`), layered navy gradients, and specular top borders render via pure CSS without heavy raster assets.
+*   **Dual Self-Hosted Typography**: `Inter` (`--font-inter`) and `JetBrains Mono` (`--font-mono`) load at compile time through `next/font/google` in `app/layout.tsx` (`display: "swap"`) with `tabular-nums` alignment across telemetry and scoreboards.
 
-| Token | Hex Code | Architecture Role | Mandatory Contrast Rule |
-| :--- | :--- | :--- | :--- |
-| **Midnight Navy** | `#151B30` | **60% Base Canvas** — Global backdrop & primary surface floor | Deep canvas anchor |
-| **Elevated Slate-Navy** | `#161D33` / `#1C2543` | **Elevated Workbenches** — `.sb-workbench`, `.sb-card`, `.sb-panel` | Layered gradient + top hairline specular rim |
-| **Inset Obsidian Well** | `#0E1325` | **Recessed Code & Filter Wells** — `.sb-well`, `.sb-segment-bar`, `.sb-input` | Inner top shadow separation |
-| **Slate Blue** | `#3B4D7A` | **30% Structural Borders** — Crisp hairline rules & seams | Subtle low-alpha border (`rgba(59, 77, 122, 0.34–0.56)`) |
-| **Soft Mist** | `#F1F4F9` | **Body Copy & ATS Sheet** — Secondary text & screen resume preview sheet | High contrast readability (`#151B30` ink on ATS paper) |
-| **Electric Amber** | `#F59E0B` | **10% Primary Action Accent** — `.btn-amber-cta`, pass thresholds, rank #1 | **Foreground text MUST be `#151B30`** |
-| **Vibrant Cyan** | `#0EA5E9` | **10% Interactive Accent** — Links, active segments, verified pills, focus rings | **Foreground text on Cyan MUST be `#151B30`** |
-| **Pure White** | `#FFFFFF` | **Display Typography** — Hero titles, KPIs, card headings | Maximum visual hierarchy |
+### 2. Security, Validation & Request Tracing (`NFR-SEC`)
+*   **Hardened HTTP Headers & Middleware Proxy**: [`next.config.ts`](next.config.ts) disables `X-Powered-By` and sets `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, and strict `Permissions-Policy`. [`proxy.ts`](proxy.ts) injects unique `X-SkillBridge-Request-Id` correlation headers on requests.
+*   **Password Hashing & RBAC Guards**: Password registration normalizes emails and hashes via `bcryptjs` (`12` rounds). Protected write/profile APIs enforce session authentication (`401`) and `EMPLOYER` role authorization.
+*   **Server-Authoritative Scoring & Bounds**: Assessment submission (`submit/route.ts`) computes final percentages strictly server-side; `/api/translate` bounds text payloads (`<= 4000` chars).
 
-### 💎 Component Layering Architecture (`app/globals.css`)
+### 3. Resilience, Accessibility & Motion Safety (`NFR-REL` / `NFR-A11Y`)
+*   **Offline & Zero-DB Continuity**: Public routes and interactive labs fall back cleanly to typed mock datasets and [`hooks/useLocalStorage.ts`](hooks/useLocalStorage.ts) (`useSyncExternalStore` with stable SSR snapshot) so every user journey stays runnable offline or without PostgreSQL keys.
+*   **Mobile Overflow Guard & Keyboard Navigation**: `html, body { overflow-x: clip }` ensures zero horizontal scrolling down to `390x844` mobile viewports; `⌘K` opens keyboard-navigable `CommandPalette`; dedicated error boundaries ([`app/error.tsx`](app/error.tsx), [`app/not-found.tsx`](app/not-found.tsx)) isolate unexpected routes.
+*   **Reduced Motion & Clean Print Media**: `@media (prefers-reduced-motion: reduce)` in `app/globals.css` collapses motion transitions automatically; `@media print` in `/resume-builder` converts the Soft Mist `#F1F4F9` sheet to pure white `#FFFFFF` ink-ready output.
+
+---
+
+## 🎨 Visual Brand & Surface System
+
+SkillBridge enforces a disciplined **Dark Midnight Navy** token hierarchy built inside Tailwind CSS v4 `@layer base` and `@layer components` ([`app/globals.css`](app/globals.css)) so utility overrides (`hidden`, `grid`, `grid-cols-*`, `px-*`) always preserve cascade precedence:
+
+| Token | Preview | Hex Value | Visual & Contrast Function |
+| :--- | :---: | :--- | :--- |
+| **Midnight Navy** | ![#151B30](https://img.shields.io/badge/-%20-151B30?style=flat-square) | `#151B30` | **Primary Canvas** — Global body floor (`60%` surface budget) |
+| **Elevated Slate** | ![#161D33](https://img.shields.io/badge/-%20-161D33?style=flat-square) | `#161D33` – `#1C2543` | **Workbenches & Cards** — `.sb-workbench`, `.sb-card`, `.sb-panel` gradient surfaces |
+| **Obsidian Well** | ![#0E1325](https://img.shields.io/badge/-%20-0E1325?style=flat-square) | `#0E1325` | **Recessed Wells & Editors** — `.sb-well`, `.sb-segment-bar`, `.sb-input`, code sandboxes |
+| **Slate Blue** | ![#3B4D7A](https://img.shields.io/badge/-%20-3B4D7A?style=flat-square) | `#3B4D7A` | **Structural Hairline Borders** — Crisp seam dividers (`0.28–0.56` alpha) |
+| **Soft Mist** | ![#F1F4F9](https://img.shields.io/badge/-%20-F1F4F9?style=flat-square) | `#F1F4F9` | **Body Copy & ATS Sheet** — Secondary prose on dark (`#151B30` ink on CV sheet) |
+| **Electric Amber** | ![#F59E0B](https://img.shields.io/badge/-%20-F59E0B?style=flat-square) | `#F59E0B` | **Primary Conversion CTA** — `.btn-amber-cta`, pass thresholds (`#151B30` ink) |
+| **Vibrant Cyan** | ![#0EA5E9](https://img.shields.io/badge/-%20-0EA5E9?style=flat-square) | `#0EA5E9` | **Interactive Focus & Identity** — Active pills, links, verification badges (`#151B30` ink) |
+| **Pure White** | ![#FFFFFF](https://img.shields.io/badge/-%20-FFFFFF?style=flat-square) | `#FFFFFF` | **Display Headings** — `<h1>`–`<h3>` titles, key KPI values |
+
+<details>
+<summary><strong>Surface Layering & CSS Elevation Diagram (<code>app/globals.css</code>)</strong></summary>
 
 ```
-┌────────────────────────────────────────────────────────────────────────┐  ◄── Specular Rim (9–11% white top hairline)
-│  ✦ .sb-workbench / .sb-card / .sb-page-glow       [Verified Pill]      │
+┌────────────────────────────────────────────────────────────────────────┐  ◄── Top Specular Hairline (9–11% white bevel)
+│  ✦ .sb-workbench / .sb-card / .sb-page-glow      [Verified Pill]       │
 │                                                                        │
-│  Layered Surface Elevation:                                            │
+│  Layered Elevation Gradient:                                           │
 │  #1C2543 / #19213C ──► #141A31 / #13192F                               │
 │                                                                        │
-│  ┌──────────────────────────────────────────────────────────────────┐  │  ◄── .sb-well (#0E1325)
-│  │ >_ Inset IDE Editor / Segment Bar / Spec Matrix (inset shadow)   │  │
+│  ┌──────────────────────────────────────────────────────────────────┐  │  ◄── .sb-well (#0E1325 + inset shadow)
+│  │ >_ Inset IDE Gutter / Segment Bar / Spec Strip                   │  │
 │  └──────────────────────────────────────────────────────────────────┘  │
 │                                                                        │
-│  [  ⚡ Primary CTA (.btn-amber-cta)  ]   [ Inspect (.btn-cyan-outline) ]│
-└────────────────────────────────────────────────────────────────────────┘  ◄── Hover Cyan Edge Glow (64% alpha)
+│  [ ⚡ Primary Action (.btn-amber-cta) ]   [ Secondary (.btn-cyan-outline) ]
+└────────────────────────────────────────────────────────────────────────┘  ◄── Hover Cyan Edge Glow (rgba 0.64 border)
 ```
+
+</details>
 
 ---
 
 ## 📂 Project Structure & Route Directory
 
-```
+```text
 edot-bridge/
 ├── app/
-│   ├── (auth)/                  # login/ & register/ illuminated auth portals + 1-click Demos
+│   ├── (auth)/                  # login/ & register/ illuminated portals + Candidate/Employer Demo buttons
 │   ├── (dashboard)/             # dashboard/, my-courses/, my-certificates/, my-portfolio/, job-applications/
-│   ├── api/                     # REST Route Handlers (Auth, Courses, Assessments, Certificates, Jobs, Match, AI, Health)
-│   ├── api-docs/                # Interactive API Reference & live endpoint tester
-│   ├── assessments/             # 4 domain evaluations & [assessmentId] timed quiz runner + breakdown
-│   ├── blog/                    # Engineering Journal & [slug] article reader
-│   ├── career-coach/            # AI Career Studio (Roadmap, Mock Interviewer, Salary Benchmarks)
-│   ├── contact/                 # Enterprise partnership & direct dispatch portal
-│   ├── courses/                 # Filterable tracks, [courseId] syllabus, learn/[lessonId] browser JS sandbox IDE
-│   ├── employer/dashboard/      # Recruiter hub (Audit IDs, post roles, candidate talent roster)
-│   ├── forum/                   # Peer Engineering Forum with formatted inline code pills & replies
-│   ├── jobs/                    # Filterable Job Marketplace & [jobId] skill readiness diagnostics
-│   ├── leaderboard/             # Verified Contributors Merit & Consistency Ledger
-│   ├── learning-paths/          # Structured Progression Matrices across 3 engineering tracks
-│   ├── portfolio/[username]/    # Public shareable candidate portfolio dossier
+│   ├── api/                     # 15 Next.js Route Handlers (Auth, Courses, Assessments, Verify, Jobs, Match, AI, Health)
+│   ├── api-docs/                # Interactive REST Explorer & live endpoint response inspector
+│   ├── assessments/             # 4 domain exams & [assessmentId] timed quiz runner + breakdown
+│   ├── blog/                    # Engineering Journal index & [slug] long-form article view
+│   ├── career-coach/            # AI Career Studio (Roadmap, Mock Interviewer, Salary Benchmarks + starter cards)
+│   ├── contact/                 # Enterprise hiring partnership dispatch form
+│   ├── courses/                 # Track catalog, [courseId] syllabus, learn/[lessonId] runnable JS sandbox IDE
+│   ├── employer/dashboard/      # Recruiter console (Audit verification hashes, publish roles, inspect talent)
+│   ├── forum/                   # Peer Engineering Forum with monospace inline code pills & nested replies
+│   ├── jobs/                    # Filterable Job Marketplace & [jobId] personal skill readiness breakdown
+│   ├── leaderboard/             # Verified Contributors merit & consistency ledger
+│   ├── learning-paths/          # 3 structured career roadmaps linking modules to target exams
+│   ├── portfolio/[username]/    # Shareable public candidate portfolio dossier
 │   ├── resume-builder/          # Live ATS Resume Studio (#F1F4F9 preview / #FFFFFF print PDF)
-│   ├── verify/                  # Public Credential Registry & [verificationId] audit record view
-│   ├── error.tsx                # Runtime error recovery boundary
-│   ├── not-found.tsx            # Branded 404 recovery page
+│   ├── verify/                  # Employer audit portal & [verificationId] public lookup view
+│   ├── error.tsx & not-found.tsx# Branded error & 404 isolation boundaries
 │   ├── globals.css              # Design tokens, @layer base/components primitives, reduced-motion accessibility
 │   ├── layout.tsx               # Root layout with Inter + JetBrains Mono fonts, AuthProvider, Header, Footer
-│   └── page.tsx                 # Flagship landing page (Interactive Hero Workbench, Studio Hub, Pipeline, Matrix)
-├── components/                  # Feature-scoped UI modules, SVG icons, PageHeader, Breadcrumbs, CommandPalette
-├── hooks/useLocalStorage.ts     # SSR-safe useSyncExternalStore persistence hook
-├── lib/                         # Prisma singleton, NextAuth config, OpenAI client, skill-match.ts, language-context.tsx
-├── prisma/                      # schema.prisma (PostgreSQL relational model) & seed.ts
-├── proxy.ts                     # Next.js 16 Proxy attaching X-SkillBridge-Request-Id tracing headers
-└── types/                       # Shared domain types & next-auth.d.ts session augmentation
+│   └── page.tsx                 # Flagship Landing Page (Interactive Hero Workbench, Studio Hub, Pipeline, FAQ)
+├── components/                  # UI primitives (PageHeader, Breadcrumbs, Icons), Studio, Quiz, Job, Course modules
+├── hooks/useLocalStorage.ts     # SSR-safe useSyncExternalStore persistence across tabs
+├── lib/                         # Prisma singleton, NextAuth config, OpenAI client, skill-match.ts, language-context
+├── prisma/                      # schema.prisma (14 models, 4 enums) & seed.ts
+├── proxy.ts                     # Next.js 16 Proxy attaching X-SkillBridge-Request-Id headers
+└── types/                       # Shared domain contracts & next-auth module augmentation
 ```
-
----
-
-## 🛠️ Technology Stack
-
-| Layer | Technology |
-| :--- | :--- |
-| **Framework & Bundler** | Next.js 16.2.7 (`App Router` + `Turbopack`), React 19.2.4 |
-| **Language & Styling** | TypeScript 5 (`strict: true`), Tailwind CSS v4, custom CSS design tokens |
-| **Database & ORM** | PostgreSQL (Supabase), Prisma 7.8.0 (`@prisma/adapter-pg`, `pg`) |
-| **Authentication** | NextAuth.js 4.24.14 (`CredentialsProvider`, `GoogleProvider`, `@auth/prisma-adapter`, `bcryptjs`) |
-| **Artificial Intelligence** | OpenAI SDK 6.42.0 (`gpt-4o-mini` translation + Copilot workflows) |
-| **Code Quality** | ESLint 9 (`eslint-config-next`), TypeScript Compiler (`tsc --noEmit`) |
 
 ---
 
 ## 🚀 Quickstart & Development Guide
 
 ### 📋 Prerequisites
-*   **Node.js**: v20.0.0 or higher
-*   **Package Manager**: `npm` (or `pnpm`)
+*   **Node.js** `v20.0.0+` and **npm**
 
-### 1. Clone & Install Dependencies
+### 1. Clone & Install
 ```bash
 git clone https://github.com/kenenisabeyan/edot-bridge.git
 cd edot-bridge
 npm install
 ```
 
-### 2. Configure Environment Variables
-Copy the environment template to `.env.local` (all catalog, assessment, quiz, portfolio, and job features also run gracefully in local demo mode if optional DB/AI keys are unset):
+### 2. Configure Optional Environment Variables (`.env.local`)
+SkillBridge boots cleanly in **zero-database demo mode** with all courses, coding labs, exams, dynamic job matching, and credential checks working immediately. Add keys below to enable live PostgreSQL persistence, Google SSO, or OpenAI neural completions:
 
 ```env
-# Database Credentials (Supabase / PostgreSQL)
+# PostgreSQL / Supabase
 DATABASE_URL="postgresql://postgres:[PASSWORD]@[HOST]:5432/postgres?pgbouncer=true"
 DIRECT_URL="postgresql://postgres:[PASSWORD]@[HOST]:5432/postgres"
 
-# Supabase Client Configuration
-NEXT_PUBLIC_SUPABASE_URL="https://[PROJECT-ID].supabase.co"
-NEXT_PUBLIC_SUPABASE_ANON_KEY="[YOUR-ANON-KEY]"
-SUPABASE_SERVICE_ROLE_KEY="[YOUR-SERVICE-ROLE-KEY]"
-
-# NextAuth Session & OAuth Security
+# NextAuth & OAuth
 NEXTAUTH_URL="http://localhost:3000"
-NEXTAUTH_SECRET="[YOUR-SECURE-SECRET-STRING]"
-GOOGLE_CLIENT_ID="[OPTIONAL-GOOGLE-OAUTH-CLIENT-ID]"
-GOOGLE_CLIENT_SECRET="[OPTIONAL-GOOGLE-OAUTH-CLIENT-SECRET]"
+NEXTAUTH_SECRET="[YOUR-SECURE-SECRET]"
+GOOGLE_CLIENT_ID="[OPTIONAL]"
+GOOGLE_CLIENT_SECRET="[OPTIONAL]"
 
-# OpenAI Intelligence API (Optional — falls back to curated local layer if omitted)
-OPENAI_API_KEY="sk-[YOUR-OPENAI-KEY]"
+# OpenAI Integration (Optional — uses deterministic curated fallbacks if unset)
+OPENAI_API_KEY="sk-[OPTIONAL]"
 ```
 
-### 3. Generate Prisma Client & Seed Database (Optional with Live DB)
+### 3. Database Setup (When Connected to PostgreSQL)
 ```bash
 npm run db:generate
 npx prisma db push
 npx prisma db seed
 ```
 
-### 4. Run Local Development or Production Build
+### 4. Validate & Launch Locally
 ```bash
-# Development server (Turbopack)
-npm run dev
-
-# Static validation & production build
 npx tsc --noEmit
 npm run lint
 npm run build
-npm run start
+npm run dev
 ```
 
-Open **[http://localhost:3000](http://localhost:3000)** in your browser.
+Visit **[http://localhost:3000](http://localhost:3000)** (or jump directly into **[Demo Login](http://localhost:3000/login)** with 1-click **Candidate Demo** and **Employer Demo** accounts).
 
 ---
 
-## 📜 Available NPM Scripts
+## 📜 NPM Scripts
 
-| Command | Purpose |
+| Script | Description |
 | :--- | :--- |
-| `npm run dev` | Launches the Next.js 16 Turbopack dev server on `http://localhost:3000` |
-| `npm run build` | Compiles production server and static routes via Turbopack (`next build`) |
-| `npm run start` | Serves the compiled production build |
-| `npm run lint` | Runs ESLint 9 across the entire project |
-| `npm run db:generate` | Generates Prisma Client types from `prisma/schema.prisma` |
-| `npm run db:migrate` | Runs Prisma development migrations against PostgreSQL |
-| `npm run db:studio` | Opens Prisma Studio visual database explorer |
+| `npm run dev` | Starts Next.js 16 Turbopack dev server on `http://localhost:3000` |
+| `npm run build` | Compiles TypeScript and generates production bundle across all `34` App Router routes |
+| `npm run start` | Serves the production build |
+| `npm run lint` | Runs ESLint 9 checks across TypeScript and React 19 rules |
+| `npm run db:generate` | Generates Prisma 7 Client types from `prisma/schema.prisma` |
+| `npm run db:migrate` | Runs Prisma schema migrations |
+| `npm run db:studio` | Opens Prisma Studio visual database viewer |
 
 ---
 
-## 👨‍💻 Founder & Leadership
+## 👨‍💻 Author & Leadership
 
 <div align="center">
 
 ### **Kenenisa Beyan**
-*Founder, Chief Architect & Product Builder*
+*Founder, Chief Architect & Product Engineer*
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-0A66C2?style=flat-square&logo=linkedin)](https://linkedin.com)
-[![GitHub](https://img.shields.io/badge/GitHub-kenenisabeyan-181717?style=flat-square&logo=github)](https://github.com/kenenisabeyan)
-[![Email](https://img.shields.io/badge/Email-kenenisa%40skillbridge.com-0EA5E9?style=flat-square&logo=gmail&logoColor=white)](mailto:kenenisa@skillbridge.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-0EA5E9?style=for-the-badge&labelColor=151B30&logo=linkedin&logoColor=0EA5E9)](https://linkedin.com)
+[![GitHub](https://img.shields.io/badge/GitHub-kenenisabeyan-F1F4F9?style=for-the-badge&labelColor=151B30&logo=github&logoColor=F1F4F9)](https://github.com/kenenisabeyan)
+[![Email](https://img.shields.io/badge/Contact-hello%40skillbridge.dev-F59E0B?style=for-the-badge&labelColor=151B30&logo=gmail&logoColor=F59E0B)](mailto:hello@skillbridge.dev)
 
 > *"SkillBridge was built to prove that talent is universal when language barriers and credential trust deficits are removed by clean engineering."*
 
-</div>
-
 ---
 
-## 📄 License
+Copyright © 2026 **SkillBridge Inc.** Built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, and Prisma 7.
 
-Copyright © 2026 **SkillBridge Inc.** All rights reserved.
+</div>
