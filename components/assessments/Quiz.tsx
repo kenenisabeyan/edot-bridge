@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Assessment } from "@/lib/mock-data/assessments";
 import type { QuizReviewItem } from "@/types";
 import { IconArrowRight, IconCheck, IconClock, IconTerminal } from "@/components/ui/Icons";
@@ -13,89 +13,157 @@ interface QuizProps {
 const OPTION_KEYS = ["A", "B", "C", "D", "E"];
 
 function formatSeconds(totalSeconds: number) {
-  const mins = Math.floor(totalSeconds / 60);
-  const secs = totalSeconds % 60;
+  const safe = Math.max(0, totalSeconds);
+  const mins = Math.floor(safe / 60);
+  const secs = safe % 60;
   return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
 }
 
 export function Quiz({ assessment, onComplete }: QuizProps) {
+  const totalBudgetSeconds = Math.max(60, (assessment.durationMinutes || 15) * 60);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+  const [remainingSeconds, setRemainingSeconds] = useState(totalBudgetSeconds);
+  const submittedRef = useRef(false);
+  const answersRef = useRef(answers);
+
+  useEffect(() => {
+    answersRef.current = answers;
+  }, [answers]);
+
+  const gradeAndFinish = useCallback(
+    (finalAnswers: Record<string, string>) => {
+      if (submittedRef.current) return;
+      submittedRef.current = true;
+
+      let earnedPoints = 0;
+      let totalPoints = 0;
+      const review: QuizReviewItem[] = [];
+
+      for (const q of assessment.questions) {
+        totalPoints += q.points;
+        const chosen = finalAnswers[q.id] || "No response";
+        const correctOption = q.options.find((opt) => opt.isCorrect);
+        const correctText = correctOption ? correctOption.text : "";
+        const isCorrect = Boolean(correctOption && chosen === correctOption.text);
+        if (isCorrect) {
+          earnedPoints += q.points;
+        }
+        review.push({
+          question: q.text,
+          chosen,
+          correct: correctText,
+          isCorrect,
+        });
+      }
+
+      const score = totalPoints > 0 ? Math.round((earnedPoints / totalPoints) * 100) : 0;
+      const passed = score >= assessment.passingScore;
+      onComplete(score, passed, review);
+    },
+    [assessment.passingScore, assessment.questions, onComplete]
+  );
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setElapsedSeconds((prev) => prev + 1);
+      setRemainingSeconds((prev) => {
+        if (prev <= 1) {
+          clearInterval(timer);
+          setTimeout(() => gradeAndFinish(answersRef.current), 0);
+          return 0;
+        }
+        return prev - 1;
+      });
     }, 1000);
     return () => clearInterval(timer);
-  }, []);
+  }, [gradeAndFinish]);
 
   const currentQuestion = assessment.questions[currentIndex];
-  if (!currentQuestion) return null;
-
-  const selectedAnswer = answers[currentQuestion.id] || "";
+  const selectedAnswer = currentQuestion ? answers[currentQuestion.id] || "" : "";
   const isLast = currentIndex === assessment.questions.length - 1;
   const progressPct = Math.round(((currentIndex + 1) / assessment.questions.length) * 100);
+  const lowTime = remainingSeconds <= 120;
 
-  function selectOption(optionText: string) {
+  const selectOption = useCallback((questionId: string, optionText: string) => {
     setAnswers((prev) => ({
       ...prev,
-      [currentQuestion.id]: optionText,
+      [questionId]: optionText,
     }));
-  }
+  }, []);
 
-  function handleNextOrSubmit() {
-    if (!selectedAnswer) return;
+  const handleNextOrSubmit = useCallback(() => {
+    if (!currentQuestion || !answersRef.current[currentQuestion.id]) return;
 
     if (!isLast) {
       setCurrentIndex((prev) => prev + 1);
       return;
     }
 
-    let earnedPoints = 0;
-    let totalPoints = 0;
-    const review: QuizReviewItem[] = [];
+    gradeAndFinish(answersRef.current);
+  }, [currentQuestion, gradeAndFinish, isLast]);
 
-    for (const q of assessment.questions) {
-      totalPoints += q.points;
-      const chosen = answers[q.id] || "No response";
-      const correctOption = q.options.find((opt) => opt.isCorrect);
-      const correctText = correctOption ? correctOption.text : "";
-      const isCorrect = Boolean(correctOption && chosen === correctOption.text);
-      if (isCorrect) {
-        earnedPoints += q.points;
+  useEffect(() => {
+    if (!currentQuestion) return;
+
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (target && ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) return;
+
+      const keyUpper = e.key.toUpperCase();
+      const numIdx = Number(e.key) - 1;
+      const alphaIdx = OPTION_KEYS.indexOf(keyUpper);
+      const optionIdx = numIdx >= 0 && numIdx < currentQuestion.options.length
+        ? numIdx
+        : alphaIdx >= 0 && alphaIdx < currentQuestion.options.length
+          ? alphaIdx
+          : -1;
+
+      if (optionIdx >= 0) {
+        e.preventDefault();
+        selectOption(currentQuestion.id, currentQuestion.options[optionIdx].text);
+        return;
       }
-      review.push({
-        question: q.text,
-        chosen,
-        correct: correctText,
-        isCorrect,
-      });
+
+      if ((e.key === "Enter" || e.key === "ArrowRight") && answersRef.current[currentQuestion.id]) {
+        e.preventDefault();
+        handleNextOrSubmit();
+      } else if (e.key === "ArrowLeft" && currentIndex > 0) {
+        e.preventDefault();
+        setCurrentIndex((prev) => Math.max(0, prev - 1));
+      }
     }
 
-    const score = totalPoints > 0 ? Math.round((earnedPoints / totalPoints) * 100) : 0;
-    const passed = score >= assessment.passingScore;
-    onComplete(score, passed, review);
-  }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [currentIndex, currentQuestion, handleNextOrSubmit, selectOption]);
+
+  if (!currentQuestion) return null;
 
   return (
     <div className="sb-workbench p-6 sm:p-8">
       {/* Evaluation Status Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#3B4D7A]/24 pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#3B4D7A]/26 pb-5">
         <div className="flex items-center gap-3">
-          <span className="inline-flex items-center gap-1.5 rounded border border-[#3B4D7A]/32 bg-[#12182B] px-3 py-1 font-mono text-xs font-bold tabular-nums text-[#0EA5E9]">
+          <span className="inline-flex items-center gap-1.5 rounded border border-[#3B4D7A]/38 bg-[#0E1325] px-3 py-1 font-mono text-xs font-bold tabular-nums text-[#0EA5E9]">
             <IconTerminal className="h-3.5 w-3.5" />
             Question {String(currentIndex + 1).padStart(2, "0")}/
             {String(assessment.questions.length).padStart(2, "0")}
           </span>
-          <span className="text-xs font-medium text-[#F1F4F9]/60">
+          <span className="text-xs font-medium text-[#F1F4F9]/62">
             {currentQuestion.points} pts · {currentQuestion.type}
           </span>
         </div>
 
-        <div className="inline-flex items-center gap-2 rounded-lg border border-[#3B4D7A]/32 bg-[#12182B] px-3 py-1.5 font-mono text-xs font-semibold tabular-nums text-white">
-          <IconClock className="h-3.5 w-3.5 text-[#0EA5E9]" />
-          {formatSeconds(elapsedSeconds)}
+        <div
+          className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold tabular-nums ${
+            lowTime
+              ? "border-[#F59E0B]/60 bg-[#F59E0B]/12 text-[#F59E0B]"
+              : "border-[#3B4D7A]/38 bg-[#0E1325] text-white"
+          }`}
+        >
+          <IconClock className={`h-3.5 w-3.5 ${lowTime ? "text-[#F59E0B]" : "text-[#0EA5E9]"}`} />
+          <span>{formatSeconds(remainingSeconds)}</span>
         </div>
       </div>
 
@@ -126,7 +194,7 @@ export function Quiz({ assessment, onComplete }: QuizProps) {
             <button
               key={opt.text}
               type="button"
-              onClick={() => selectOption(opt.text)}
+              onClick={() => selectOption(currentQuestion.id, opt.text)}
               className={`group flex w-full cursor-pointer items-center justify-between gap-4 rounded-xl border p-4 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-all ${
                 isSelected
                   ? "border-[#0EA5E9]/85 bg-[#0EA5E9]/14 text-white shadow-[0_0_0_1px_rgba(14,165,233,0.22)]"
@@ -153,7 +221,7 @@ export function Quiz({ assessment, onComplete }: QuizProps) {
       </div>
 
       {/* Pagination Footer */}
-      <div className="mt-8 flex items-center justify-between border-t border-[#3B4D7A]/24 pt-5">
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#3B4D7A]/26 pt-5">
         <button
           type="button"
           disabled={currentIndex === 0}
@@ -162,6 +230,10 @@ export function Quiz({ assessment, onComplete }: QuizProps) {
         >
           Previous
         </button>
+
+        <span className="hidden font-mono text-[11px] text-[#F1F4F9]/50 sm:inline">
+          1–{currentQuestion.options.length} choose · Enter next
+        </span>
 
         <button
           type="button"

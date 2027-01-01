@@ -122,6 +122,18 @@ export default function ResumeBuilderPage() {
     .map((s) => s.trim())
     .filter(Boolean);
 
+  const readinessChecks = [
+    Boolean(resume.fullName.trim() && resume.headline.trim()),
+    Boolean(resume.email.trim() && resume.phone.trim() && resume.location.trim()),
+    resume.summary.trim().length >= 80,
+    parsedSkills.length >= 5,
+    resume.experience.some((e) => e.bullets.trim().length >= 40),
+    resume.verificationNotes.length > 0,
+  ];
+  const readinessScore = Math.round(
+    (readinessChecks.filter(Boolean).length / readinessChecks.length) * 100
+  );
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <style jsx global>{`
@@ -189,6 +201,28 @@ export default function ResumeBuilderPage() {
       <div className="grid grid-cols-1 gap-8 xl:grid-cols-12">
         {/* Editor Form */}
         <section className="no-print sb-panel space-y-5 p-6 xl:col-span-5">
+          {/* 6-Factor ATS Readiness Meter */}
+          <div className="sb-well p-4">
+            <div className="mb-2 flex items-center justify-between text-xs">
+              <span className="font-semibold uppercase tracking-wider text-[#0EA5E9]">
+                ATS Completeness
+              </span>
+              <span className="font-mono font-bold tabular-nums text-[#F59E0B]">
+                {readinessScore}% ({readinessChecks.filter(Boolean).length}/
+                {readinessChecks.length})
+              </span>
+            </div>
+            <div className="h-2 w-full overflow-hidden rounded-full border border-[#3B4D7A]/30 bg-[#141A30]">
+              <div
+                className="h-full rounded-full transition-all"
+                style={{
+                  width: `${readinessScore}%`,
+                  backgroundColor: readinessScore >= 80 ? "#0EA5E9" : "#F59E0B",
+                }}
+              />
+            </div>
+          </div>
+
           <div>
             <label className="mb-1 block text-xs font-semibold text-[#F1F4F9]/75">
               Full Name
