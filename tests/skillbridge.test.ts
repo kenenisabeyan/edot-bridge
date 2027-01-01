@@ -25,8 +25,8 @@ test("Every course track links to a valid assessment and has runnable passing co
         for (const t of lesson.playground.tests) {
           const evaluator = new Function(
             `"use strict";\n${lesson.playground.solutionCode}\nreturn (${t.callExpression});`
-          );
-          const actual = JSON.stringify(evaluator());
+          ) as () => unknown;
+          const actual: string | undefined = JSON.stringify(evaluator());
           assert.equal(
             actual,
             t.expectedJson,

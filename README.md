@@ -107,13 +107,13 @@ Every platform module connects end-to-end across learning, verification, career 
 | ID | Domain | Verified Functional Capabilities | Primary Implementation |
 | :--- | :--- | :--- | :--- |
 | **FR-01** | **Auth & Instant Demo Workspaces** | Credentials login (`bcryptjs` 12 salt rounds), Google OAuth, `STUDENT`/`EMPLOYER` registration, JWT sessions (`id`, `role`), and 1-click **Candidate Demo** / **Employer Demo** sessions seeding starter skills. | [`app/(auth)/login`](app/(auth)/login/page.tsx), [`app/(auth)/register`](app/(auth)/register/page.tsx), [`lib/use-auth.tsx`](lib/use-auth.tsx), [`lib/auth.tsx`](lib/auth.tsx) |
-| **FR-02** | **Interactive Tracks & Browser Labs** | 3 engineering tracks (`React`, `Python Data Science`, `Core JS`), **7 runnable JS browser labs**, synchronized `1..N` code gutter, `Tab` indentation, stdout capture, and persistent module tracking. | [`app/courses`](app/courses/page.tsx), [`LessonCodePlayground.tsx`](components/courses/LessonCodePlayground.tsx), [`lib/mock-data/courses.ts`](lib/mock-data/courses.ts) |
+| **FR-02** | **Interactive Tracks & Browser Labs** | 3 engineering tracks (`React`, `Python Data Science`, `Core JS`), **7 runnable JS browser labs**, synchronized `1..N` code gutter, `Tab` indentation, stdout capture, and live syllabus progress tracking (`CourseSyllabusList`). | [`app/courses`](app/courses/page.tsx), [`CourseSyllabusList.tsx`](components/courses/CourseSyllabusList.tsx), [`LessonCodePlayground.tsx`](components/courses/LessonCodePlayground.tsx), [`lib/mock-data/courses.ts`](lib/mock-data/courses.ts) |
 | **FR-03** | **Native-Language Localization** | Instant UI & lesson localization across `en`, `om`, `am`, `sw`, and `so` via `LanguageProvider`, `TranslationButton`, Web Speech API narration (`SpeechSynthesisUtterance`), and `/api/translate`. | [`lib/language-context.tsx`](lib/language-context.tsx), [`TranslationButton.tsx`](components/courses/TranslationButton.tsx), [`app/api/translate`](app/api/translate/route.ts) |
-| **FR-04** | **Proctored Timed Evaluations** | 4 domain exams (`15 min` window, `70%` pass bar) with countdown timer, syntax snippets, itemized answer breakdown (`ScoreGaugeRing`), and automated certificate generation. | [`app/assessments`](app/assessments/page.tsx), [`Quiz.tsx`](components/assessments/Quiz.tsx), [`lib/mock-data/assessments.ts`](lib/mock-data/assessments.ts) |
+| **FR-04** | **Proctored Timed Evaluations** | 4 domain exams (`15 min` live countdown timer with auto-grade on expiry, `70%` pass bar), keyboard shortcuts (`1–4`/`A–D`, `Enter`/`ArrowRight`), syntax snippets, itemized review (`ScoreGaugeRing`), and certificate issuance. | [`app/assessments`](app/assessments/page.tsx), [`Quiz.tsx`](components/assessments/Quiz.tsx), [`lib/mock-data/assessments.ts`](lib/mock-data/assessments.ts) |
 | **FR-05** | **Credential Registry & Public Audit** | Digital badge locker (`My Certificates`), custom `CertificateSeal`, instant mock/DB lookup resolution on `/verify/[verificationId]`, printable record layout, and 1-click URL sharing. | [`my-certificates`](app/(dashboard)/my-certificates/page.tsx), [`VerifyLookup.tsx`](components/verify/VerifyLookup.tsx), [`app/api/certificates`](app/api/certificates/[verificationId]/route.ts) |
 | **FR-06** | **Job Board & Dynamic Match Engine** | Role filtering (`Full-Time`, `Remote`, `Contract`, `Part-Time`), search, real-time `computeJobSkillMatch` overlap scoring driven by completed labs + certificates + portfolio stack, and 1-click apply. | [`app/jobs`](app/jobs/page.tsx), [`lib/skill-match.ts`](lib/skill-match.ts), [`JobCard.tsx`](components/jobs/JobCard.tsx), [`OneClickApplyButton.tsx`](components/jobs/OneClickApplyButton.tsx) |
 | **FR-07** | **Employer Talent & Hiring Portal** | Publish engineering requisitions directly to the public job board, filter pre-verified candidates by skill/score, audit certificate hashes, and inspect candidate portfolios. | [`employer/dashboard`](app/employer/dashboard/page.tsx), [`app/api/jobs`](app/api/jobs/route.ts) |
-| **FR-08** | **ATS Resume & Portfolio Studio** | Interactive CV editor with `#F1F4F9` Soft Mist preview sheet (switching to crisp `#FFFFFF` in `@media print`), badge sync, persistent `My Portfolio`, and sharable `/portfolio/[username]` routes. | [`resume-builder`](app/resume-builder/page.tsx), [`my-portfolio`](app/(dashboard)/my-portfolio/page.tsx), [`portfolio/[username]`](app/portfolio/[username]/page.tsx) |
+| **FR-08** | **ATS Resume & Portfolio Studio** | Interactive CV editor with **6-Factor ATS Completeness Meter**, `#F1F4F9` Soft Mist preview sheet (`#FFFFFF` in `@media print`), badge sync, persistent `My Portfolio`, and sharable `/portfolio/[username]` routes. | [`resume-builder`](app/resume-builder/page.tsx), [`my-portfolio`](app/(dashboard)/my-portfolio/page.tsx), [`portfolio/[username]`](app/portfolio/[username]/page.tsx) |
 | **FR-09** | **Career Copilot, Forum, Docs & `⌘K`** | Interactive Career Coach (Roadmap, Mock Interviewer, Salary modes), Community Leaderboard, Engineering Forum with syntax pills, live REST Explorer (`/api-docs`), and global `⌘K` Command Palette (`25` routes). | [`career-coach`](app/career-coach/page.tsx), [`forum`](app/forum/page.tsx), [`leaderboard`](app/leaderboard/page.tsx), [`api-docs`](app/api-docs/page.tsx), [`CommandPalette.tsx`](components/layout/CommandPalette.tsx) |
 
 ### Candidate-to-Hiring Verification Pipeline
@@ -298,6 +298,7 @@ edot-bridge/
 ├── lib/                         # Prisma singleton, NextAuth config, OpenAI client, skill-match.ts, language-context
 ├── prisma/                      # schema.prisma (14 models, 4 enums) & seed.ts
 ├── proxy.ts                     # Next.js 16 Proxy attaching X-SkillBridge-Request-Id headers
+├── tests/                       # Node test runner validating coding labs, exams, and Skill Match math
 └── types/                       # Shared domain contracts & next-auth module augmentation
 ```
 
@@ -344,6 +345,7 @@ npx prisma db seed
 ```bash
 npx tsc --noEmit
 npm run lint
+npm test
 npm run build
 npm run dev
 ```
@@ -360,6 +362,7 @@ Visit **[http://localhost:3000](http://localhost:3000)** (or jump directly into 
 | `npm run build` | Compiles TypeScript and generates production bundle across all `34` App Router routes |
 | `npm run start` | Serves the production build |
 | `npm run lint` | Runs ESLint 9 checks across TypeScript and React 19 rules |
+| `npm test` | Executes native Node domain tests verifying coding lab solutions, exams, and Skill Match logic |
 | `npm run db:generate` | Generates Prisma 7 Client types from `prisma/schema.prisma` |
 | `npm run db:migrate` | Runs Prisma schema migrations |
 | `npm run db:studio` | Opens Prisma Studio visual database viewer |
