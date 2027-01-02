@@ -1,0 +1,108 @@
+<svg width="1200" height="360" viewBox="0 0 1200 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#151B30"/>
+      <stop offset="55%" stop-color="#141A31"/>
+      <stop offset="100%" stop-color="#0E1325"/>
+    </linearGradient>
+    <radialGradient id="cyanGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(460 -20) rotate(90) scale(280 560)">
+      <stop stop-color="#0EA5E9" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#0EA5E9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="workbenchGrad" x1="650" y1="36" x2="650" y2="324" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1B2340"/>
+      <stop offset="100%" stop-color="#12182B"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="140" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#3B4D7A" stroke-opacity="0.16" stroke-width="1"/>
+    </pattern>
+    <clipPath id="frameClip">
+      <rect width="1200" height="360" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frameClip)">
+    <rect width="1200" height="360" fill="url(#bgGrad)"/>
+    <rect width="1200" height="360" fill="url(#grid)"/>
+    <rect width="1200" height="360" fill="url(#cyanGlow)"/>
+    <rect x="0.75" y="0.75" width="1198.5" height="358.5" rx="17.25" stroke="#3B4D7A" stroke-opacity="0.52" stroke-width="1.5"/>
+
+    <!-- Top Specular Highlight -->
+    <line x1="160" y1="1" x2="1040" y2="1" stroke="#0EA5E9" stroke-opacity="0.55" stroke-width="1.5"/>
+
+    <!-- Left Brand Pill -->
+    <rect x="52" y="42" width="38" height="38" rx="10" fill="#0EA5E9"/>
+    <path d="M62 67L68.5 60.5L73.5 65.5L80 56" stroke="#151B30" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="104" y="46" width="294" height="28" rx="7" fill="#0EA5E9" fill-opacity="0.1" stroke="#0EA5E9" stroke-opacity="0.36"/>
+    <circle cx="120" cy="60" r="3.5" fill="#0EA5E9"/>
+    <text x="132" y="64" fill="#0EA5E9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1.4">SKILLBRIDGE 2.0 • EDOT-BRIDGE</text>
+
+    <!-- Main Title -->
+    <text x="52" y="128" fill="#FFFFFF" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="38" font-weight="800" letter-spacing="-1">Learn in your language.</text>
+    <text x="52" y="174" fill="#0EA5E9" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="38" font-weight="800" letter-spacing="-1">Certify skill. Get hired.</text>
+
+    <!-- Subtitle -->
+    <text x="52" y="214" fill="#F1F4F9" fill-opacity="0.82" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="15.5">Multilingual TypeScript &amp; Python labs in Afaan Oromoo, አማርኛ,</text>
+    <text x="52" y="238" fill="#F1F4F9" fill-opacity="0.82" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="15.5">Kiswahili, and English backed by auditable credentials &amp; job fit.</text>
+
+    <!-- CTA + Metadata Chips -->
+    <rect x="52" y="268" width="166" height="40" rx="10" fill="url(#amberGrad)"/>
+    <text x="74" y="293" fill="#151B30" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800">Next.js 16 + Prisma</text>
+
+    <rect x="230" y="268" width="132" height="40" rx="10" fill="#19213C" stroke="#3B4D7A" stroke-opacity="0.7"/>
+    <text x="252" y="293" fill="#F1F4F9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12.5" font-weight="600">4 Native Langs</text>
+
+    <rect x="374" y="268" width="132" height="40" rx="10" fill="#19213C" stroke="#3B4D7A" stroke-opacity="0.7"/>
+    <text x="396" y="293" fill="#0EA5E9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12.5" font-weight="700">ver_abc123 • OK</text>
+
+    <!-- Right Workbench Window -->
+    <rect x="596" y="34" width="552" height="292" rx="14" fill="url(#workbenchGrad)" stroke="#3B4D7A" stroke-opacity="0.6"/>
+    <line x1="650" y1="34.5" x2="1090" y2="34.5" stroke="#0EA5E9" stroke-opacity="0.6" stroke-width="1.2"/>
+
+    <!-- Workbench Top Bar -->
+    <rect x="597" y="35" width="550" height="40" rx="13" fill="#0E1325"/>
+    <rect x="597" y="64" width="550" height="12" fill="#0E1325"/>
+    <line x1="597" y1="75" x2="1147" y2="75" stroke="#3B4D7A" stroke-opacity="0.38"/>
+
+    <rect x="614" y="45" width="76" height="22" rx="6" fill="#1E2747"/>
+    <text x="627" y="60" fill="#0EA5E9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">App.tsx</text>
+    <text x="706" y="60" fill="#F1F4F9" fill-opacity="0.58" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">SkillMatch.ts</text>
+    <text x="814" y="60" fill="#F1F4F9" fill-opacity="0.58" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">ver_abc123.json</text>
+    <circle cx="1032" cy="56" r="3.5" fill="#0EA5E9"/>
+    <text x="1043" y="60" fill="#0EA5E9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="600">Runtime Ready</text>
+
+    <!-- Code Pane + Divider -->
+    <rect x="612" y="90" width="320" height="218" rx="10" fill="#0E1325" stroke="#3B4D7A" stroke-opacity="0.4"/>
+    <text x="628" y="114" fill="#0EA5E9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">// Haala haaromsuu &amp; verify</text>
+    <text x="628" y="138" fill="#F59E0B" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">import</text>
+    <text x="676" y="138" fill="#F1F4F9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">{ useState } from </text>
+    <text x="802" y="138" fill="#0EA5E9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">&quot;react&quot;</text>
+    <text x="628" y="162" fill="#F59E0B" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">const</text>
+    <text x="668" y="162" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">[score] = useState(98);</text>
+    <text x="628" y="186" fill="#0EA5E9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">function</text>
+    <text x="690" y="186" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">verifyCredential() {</text>
+    <text x="642" y="208" fill="#F1F4F9" fill-opacity="0.88" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">return { valid: true };</text>
+    <text x="628" y="230" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">}</text>
+
+    <line x1="628" y1="256" x2="916" y2="256" stroke="#3B4D7A" stroke-opacity="0.32"/>
+    <text x="628" y="280" fill="#0EA5E9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="700">PASS 3/3 assertions</text>
+    <text x="836" y="280" fill="#F59E0B" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="700">98% • 0.2ms</text>
+
+    <!-- Right Match / Registry Mini Column -->
+    <rect x="946" y="90" width="186" height="102" rx="10" fill="#0E1325" stroke="#3B4D7A" stroke-opacity="0.4"/>
+    <text x="960" y="114" fill="#0EA5E9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" font-weight="700" letter-spacing="1">SKILL MATCH %</text>
+    <text x="960" y="140" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Frontend Engineer</text>
+    <text x="960" y="158" fill="#F1F4F9" fill-opacity="0.6" font-family="ui-monospace, monospace" font-size="10.5">React • TS • Tailwind</text>
+    <rect x="960" y="170" width="156" height="7" rx="3.5" fill="#19213C"/>
+    <rect x="960" y="170" width="156" height="7" rx="3.5" fill="#0EA5E9"/>
+
+    <rect x="946" y="206" width="186" height="102" rx="10" fill="#0E1325" stroke="#F59E0B" stroke-opacity="0.45"/>
+    <text x="960" y="230" fill="#F59E0B" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" font-weight="700" letter-spacing="1">PUBLIC AUDIT ID</text>
+    <text x="960" y="258" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, monospace" font-size="16" font-weight="800">ver_abc123</text>
+    <text x="960" y="280" fill="#0EA5E9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">HTTP 200 • 85% Score</text>
+  </g>
+</svg>
