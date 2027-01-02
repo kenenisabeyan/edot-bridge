@@ -1,15 +1,17 @@
 <div align="center">
 
-<br />
+<a href="http://localhost:3000">
+  <img src="./public/readme-hero.svg" alt="SkillBridge 2.0 Multilingual Learning &amp; Credential Infrastructure" width="100%" />
+</a>
 
-[![SkillBridge](https://img.shields.io/badge/SKILLBRIDGE_2.0-MULTILINGUAL_LEARNING_%26_CREDENTIAL_INFRASTRUCTURE-151B30?style=for-the-badge&labelColor=0EA5E9&color=151B30)](http://localhost:3000)
+<br /><br />
 
 # ⚡ SkillBridge (`edot-bridge`)
 
 ### Learn in your language. Certify real skill. Get hired directly.
 
 <p align="center">
-  <strong>Full-stack multilingual software engineering platform, browser execution sandbox, timed proctored assessments, public credential verification ledger, and dynamic skill-matched hiring pipeline.</strong>
+  <strong>Full-stack multilingual software engineering platform, runnable browser sandbox, proctored assessments, public credential verification registry, and dynamic skill-match hiring pipeline.</strong>
 </p>
 
 [![Next.js 16](https://img.shields.io/badge/Next.js-16.2.7_Turbopack-0EA5E9?style=for-the-badge&labelColor=151B30&logo=next.js&logoColor=0EA5E9)](https://nextjs.org/)
@@ -25,10 +27,10 @@
 <p align="center">
   <a href="#-executive-summary">Executive Summary</a> •
   <a href="#-platform-architecture">Architecture</a> •
-  <a href="#-functional-matrix">Functional Specs</a> •
+  <a href="#-functional-matrix">Functional Matrix</a> •
   <a href="#-rest-api-endpoint-reference">REST APIs</a> •
-  <a href="#-non-functional-architecture">NFR & Security</a> •
-  <a href="#-visual-brand--surface-system">Brand System</a> •
+  <a href="#-non-functional-architecture">Security &amp; NFR</a> •
+  <a href="#-visual-brand--surface-system">Design System</a> •
   <a href="#-quickstart--development-guide">Quickstart</a>
 </p>
 
@@ -38,9 +40,22 @@
 
 ## 🌐 Executive Summary
 
-**SkillBridge** (`edot-bridge`) is an end-to-end educational technology and workforce verification platform architected by **Kenenisa Beyan**. It solves two bottlenecks in global developer ecosystems: high-cognitive-load English-only technical onboarding, and low-trust self-reported resumes.
+**SkillBridge** (`edot-bridge`) is an end-to-end educational technology and workforce verification platform architected by **Kenenisa Beyan**. It closes two structural gaps in modern tech talent pipelines: high-cognitive-load English-only developer training, and unverified keyword-stuffed resumes.
 
-Learners study modern **React, Python/Pandas, and Core JavaScript** with synchronized explanations in **Afaan Oromoo, አማርኛ (Amharic), Kiswahili, Af-Soomaali, and English** while keeping code syntax verbatim, validate mastery inside runnable browser labs and timed assessments, and route directly to employers through shareable verification hashes and dynamic Skill Match scoring.
+> [!TIP]
+> **Zero-Database Instant Walkthrough:** All 3 curriculum tracks, 7 browser JS coding labs, 4 timed evaluations, public `/verify` lookup, ATS resume studio, and 1-click **Candidate &amp; Employer Demo** workspaces run immediately without external database credentials.
+
+> [!IMPORTANT]
+> **Syntax-Preserving Localization:** Technical prose adapts dynamically across **Afaan Oromoo, አማርኛ (Amharic), Kiswahili, Af-Soomaali, and English**, while compiler identifiers (`useState`, `async/await`, SQL clauses) stay strictly intact.
+
+<div align="center">
+
+| Active Curriculum | Native UI &amp; Audio | Domain Benchmarks | Verified Surface Map |
+| :---: | :---: | :---: | :---: |
+| **3 Tracks · 7 Code Labs** | **4 Languages** | **4 Timed Exams** | **34 Routes · 15 APIs** |
+| Browser Assertions + Stdout | EN · OM · AM · SW Sync | Auto-Syncs Job Match % | Next.js 16 Turbopack Build |
+
+</div>
 
 <table>
   <tr>
@@ -104,17 +119,17 @@ flowchart LR
 
 Every platform module connects end-to-end across learning, verification, career tooling, and employer screening:
 
-| ID | Domain | Verified Functional Capabilities | Primary Implementation |
+| ID | Domain | Verified Capabilities | Primary Source |
 | :--- | :--- | :--- | :--- |
-| **FR-01** | **Auth & Instant Demo Workspaces** | Credentials login (`bcryptjs` 12 salt rounds), Google OAuth, `STUDENT`/`EMPLOYER` registration, JWT sessions (`id`, `role`), and 1-click **Candidate Demo** / **Employer Demo** sessions seeding starter skills. | [`app/(auth)/login`](app/(auth)/login/page.tsx), [`app/(auth)/register`](app/(auth)/register/page.tsx), [`lib/use-auth.tsx`](lib/use-auth.tsx), [`lib/auth.tsx`](lib/auth.tsx) |
-| **FR-02** | **Interactive Tracks & Browser Labs** | 3 engineering tracks (`React`, `Python Data Science`, `Core JS`), **7 runnable JS browser labs**, synchronized `1..N` code gutter, `Tab` indentation, stdout capture, and live syllabus progress tracking (`CourseSyllabusList`). | [`app/courses`](app/courses/page.tsx), [`CourseSyllabusList.tsx`](components/courses/CourseSyllabusList.tsx), [`LessonCodePlayground.tsx`](components/courses/LessonCodePlayground.tsx), [`lib/mock-data/courses.ts`](lib/mock-data/courses.ts) |
-| **FR-03** | **Native-Language Localization** | Instant UI & lesson localization across `en`, `om`, `am`, `sw`, and `so` via `LanguageProvider`, `TranslationButton`, Web Speech API narration (`SpeechSynthesisUtterance`), and `/api/translate`. | [`lib/language-context.tsx`](lib/language-context.tsx), [`TranslationButton.tsx`](components/courses/TranslationButton.tsx), [`app/api/translate`](app/api/translate/route.ts) |
-| **FR-04** | **Proctored Timed Evaluations** | 4 domain exams (`15 min` live countdown timer with auto-grade on expiry, `70%` pass bar), keyboard shortcuts (`1–4`/`A–D`, `Enter`/`ArrowRight`), syntax snippets, itemized review (`ScoreGaugeRing`), and certificate issuance. | [`app/assessments`](app/assessments/page.tsx), [`Quiz.tsx`](components/assessments/Quiz.tsx), [`lib/mock-data/assessments.ts`](lib/mock-data/assessments.ts) |
-| **FR-05** | **Credential Registry & Public Audit** | Digital badge locker (`My Certificates`), custom `CertificateSeal`, instant mock/DB lookup resolution on `/verify/[verificationId]`, printable record layout, and 1-click URL sharing. | [`my-certificates`](app/(dashboard)/my-certificates/page.tsx), [`VerifyLookup.tsx`](components/verify/VerifyLookup.tsx), [`app/api/certificates`](app/api/certificates/[verificationId]/route.ts) |
-| **FR-06** | **Job Board & Dynamic Match Engine** | Role filtering (`Full-Time`, `Remote`, `Contract`, `Part-Time`), search, real-time `computeJobSkillMatch` overlap scoring driven by completed labs + certificates + portfolio stack, and 1-click apply. | [`app/jobs`](app/jobs/page.tsx), [`lib/skill-match.ts`](lib/skill-match.ts), [`JobCard.tsx`](components/jobs/JobCard.tsx), [`OneClickApplyButton.tsx`](components/jobs/OneClickApplyButton.tsx) |
-| **FR-07** | **Employer Talent & Hiring Portal** | Publish engineering requisitions directly to the public job board, filter pre-verified candidates by skill/score, audit certificate hashes, and inspect candidate portfolios. | [`employer/dashboard`](app/employer/dashboard/page.tsx), [`app/api/jobs`](app/api/jobs/route.ts) |
-| **FR-08** | **ATS Resume & Portfolio Studio** | Interactive CV editor with **6-Factor ATS Completeness Meter**, `#F1F4F9` Soft Mist preview sheet (`#FFFFFF` in `@media print`), badge sync, persistent `My Portfolio`, and sharable `/portfolio/[username]` routes. | [`resume-builder`](app/resume-builder/page.tsx), [`my-portfolio`](app/(dashboard)/my-portfolio/page.tsx), [`portfolio/[username]`](app/portfolio/[username]/page.tsx) |
-| **FR-09** | **Career Copilot, Forum, Docs & `⌘K`** | Interactive Career Coach (Roadmap, Mock Interviewer, Salary modes), Community Leaderboard, Engineering Forum with syntax pills, live REST Explorer (`/api-docs`), and global `⌘K` Command Palette (`25` routes). | [`career-coach`](app/career-coach/page.tsx), [`forum`](app/forum/page.tsx), [`leaderboard`](app/leaderboard/page.tsx), [`api-docs`](app/api-docs/page.tsx), [`CommandPalette.tsx`](components/layout/CommandPalette.tsx) |
+| **FR-01** | **Auth & Demo Workspaces** | Credentials login (`bcryptjs` 12 rounds), Google SSO, JWT RBAC, plus 1-click **Candidate &amp; Employer Demos** seeding starter skills. | [`login`](app/(auth)/login/page.tsx) · [`register`](app/(auth)/register/page.tsx) · [`use-auth.tsx`](lib/use-auth.tsx) · [`auth.tsx`](lib/auth.tsx) |
+| **FR-02** | **Tracks &amp; Code Sandboxes** | **3 tracks · 7 JS browser labs** with `1..N` gutter, <kbd>Tab</kbd> editing, `console.log()` stdout, assertion runner, &amp; live syllabus status. | [`courses`](app/courses/page.tsx) · [`CourseSyllabusList`](components/courses/CourseSyllabusList.tsx) · [`LessonCodePlayground`](components/courses/LessonCodePlayground.tsx) |
+| **FR-03** | **Native Localization** | Synced UI/lesson switching across `EN`, `OM`, `AM`, `SW`, `SO`, Web Speech API narration, &amp; OpenAI / glossary fallback translation. | [`language-context`](lib/language-context.tsx) · [`TranslationButton`](components/courses/TranslationButton.tsx) · [`api/translate`](app/api/translate/route.ts) |
+| **FR-04** | **Timed Domain Exams** | **4 exams** (`15m` countdown timer, auto-submit on `00:00`, `>=70%` pass bar), <kbd>1</kbd>–<kbd>4</kbd> / <kbd>Enter</kbd> hotkeys, &amp; SVG score gauge. | [`assessments`](app/assessments/page.tsx) · [`Quiz.tsx`](components/assessments/Quiz.tsx) · [`mock-data/assessments`](lib/mock-data/assessments.ts) |
+| **FR-05** | **Credential Registry** | Digital badge vault, vector `CertificateSeal`, instant mock/DB verification on `/verify/[id]`, print sheet, &amp; URL copy. | [`my-certificates`](app/(dashboard)/my-certificates/page.tsx) · [`VerifyLookup`](components/verify/VerifyLookup.tsx) · [`api/certificates`](app/api/certificates/[verificationId]/route.ts) |
+| **FR-06** | **Job Match Pipeline** | Work-type filtering, `computeJobSkillMatch` overlap engine driven by passed labs/certs/portfolio, &amp; 1-click profile apply. | [`jobs`](app/jobs/page.tsx) · [`skill-match.ts`](lib/skill-match.ts) · [`JobCard`](components/jobs/JobCard.tsx) · [`OneClickApplyButton`](components/jobs/OneClickApplyButton.tsx) |
+| **FR-07** | **Employer Portal** | Requisition publisher posting live to `/jobs`, skill-filtered verified candidate roster, &amp; direct credential hash audit links. | [`employer/dashboard`](app/employer/dashboard/page.tsx) · [`api/jobs`](app/api/jobs/route.ts) |
+| **FR-08** | **ATS Resume &amp; Portfolio** | Interactive CV editor with **6-Factor ATS Completeness Meter**, `#F1F4F9` sheet (`#FFFFFF` print PDF), &amp; public `/portfolio/[username]`. | [`resume-builder`](app/resume-builder/page.tsx) · [`my-portfolio`](app/(dashboard)/my-portfolio/page.tsx) · [`portfolio/[username]`](app/portfolio/[username]/page.tsx) |
+| **FR-09** | **Coach, Forum, Docs &amp; <kbd>⌘K</kbd>** | Career Copilot (Roadmap/Interview/Salary modes), Forum inline code pills, XP Leaderboard, live REST console, &amp; 25-route <kbd>⌘</kbd>+<kbd>K</kbd> palette. | [`career-coach`](app/career-coach/page.tsx) · [`forum`](app/forum/page.tsx) · [`api-docs`](app/api-docs/page.tsx) · [`CommandPalette`](components/layout/CommandPalette.tsx) |
 
 ### Candidate-to-Hiring Verification Pipeline
 
@@ -231,6 +246,10 @@ SkillBridge models **14 relational entities** and **4 enums** over **PostgreSQL 
 ---
 
 ## 🎨 Visual Brand & Surface System
+
+<p align="center">
+  <img src="./public/readme-design-system.svg" alt="SkillBridge 60-30-10 Dark Mode Visual System &amp; Primitives" width="100%" />
+</p>
 
 SkillBridge enforces a disciplined **Dark Midnight Navy** token hierarchy built inside Tailwind CSS v4 `@layer base` and `@layer components` ([`app/globals.css`](app/globals.css)) so utility overrides (`hidden`, `grid`, `grid-cols-*`, `px-*`) always preserve cascade precedence:
 
